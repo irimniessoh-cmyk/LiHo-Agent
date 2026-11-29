@@ -58,3 +58,6 @@ These files are prepared for upload. No GitHub commit or push has been made from
 - Removed the duplicate typed numeric date from income/expense forms; the Jalali date picker and time input remain.
 - Added an explicit Toman/Rial, USD, and USDT selector beside the income/expense amount. Choosing USD/USDT automatically selects a matching digital wallet; amounts cannot be posted into a wallet in a different currency.
 - Removed foreign balances from the Toman/Rial total card. Added a swipeable 3D card reverse with separate USD and USDT balances in a crypto-inspired design, plus buttons to flip back and forth.
+
+## 2026-11-23 — crypto card logo cleanup
+- Removed the Bitcoin mark and inset glass-square outline from the digital-wallet card reverse; the header now uses a single Tether mark.
