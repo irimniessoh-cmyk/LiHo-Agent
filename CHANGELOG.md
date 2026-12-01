@@ -61,3 +61,25 @@ These files are prepared for upload. No GitHub commit or push has been made from
 
 ## 2026-11-23 — crypto card logo cleanup
 - Removed the Bitcoin mark and inset glass-square outline from the digital-wallet card reverse; the header now uses a single Tether mark.
+
+## 2026-11-23 — per-change backup prompts
+- Added an opt-in JSON backup prompt after each data save. It is disabled by default. On iPhone it opens the system share sheet so the user can confirm “Save to Files”; on browsers with the File System Access API it opens a save picker.
+- Kept Liho's local storage save immediate and independent; canceling the file prompt does not lose data in Liho. Each external backup is a separate timestamped, unencrypted JSON file. Added a Settings toggle to disable the prompts.
+
+## 2026-11-23 — SMS transaction labels and installment amount wording
+- SMS transaction history now shows the purpose and the source/destination account instead of the generic “تراکنش پیامکی” label.
+- Renamed the installment-card amount to “مبلغ هر قسط” in both installment registration and installment details.
+- Confirmed the income/expense transaction form contains one date control (the Jalali picker) and no separate manually typed date field.
+
+## 2026-11-23 — cryptocurrency wallets
+- Added a practical cryptocurrency catalog for the commonly used assets found across Nobitex, Wallex, Bitpin, and Ramzinex; the list is intentionally not represented as a complete or live exchange feed.
+- Added name/ticker search, custom ticker entry, and editing/persistence for non-listed wallet currencies.
+- Extended foreign-asset precision and formatting to crypto amounts (Latin digits, comma grouping, dot decimals, up to 8 fractional digits, trailing zeroes trimmed). Existing USD handling remains two decimal places.
+- Kept every non-local wallet balance and transaction separate from toman/rial totals, budgets, reports, and charts. Cross-currency transfers remain blocked.
+- Updated the preview with fictional BTC and ETH wallet/transaction examples and bumped the service-worker cache to v40.
+- Validation: JavaScript syntax checks, duplicate-ID checks, and ZIP integrity passed. No GitHub commit or push has been made.
+
+## 2026-11-23 — centered crypto logos
+- Replaced text/emoji coin marks with self-contained vector logo artwork for USD, USDT, BTC, ETH, BNB, SOL, XRP, ADA, DOGE, TRX, TON, and USDC; unknown tickers use a neutral mark instead of a misleading coin logo.
+- Centered each logo with fixed flex alignment and SVG sizing inside the circular coin badge, and reused the currency mark for digital-wallet account tiles.
+- Bumped service-worker cache to v41.
