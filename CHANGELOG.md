@@ -83,3 +83,35 @@ These files are prepared for upload. No GitHub commit or push has been made from
 - Replaced text/emoji coin marks with self-contained vector logo artwork for USD, USDT, BTC, ETH, BNB, SOL, XRP, ADA, DOGE, TRX, TON, and USDC; unknown tickers use a neutral mark instead of a misleading coin logo.
 - Centered each logo with fixed flex alignment and SVG sizing inside the circular coin badge, and reused the currency mark for digital-wallet account tiles.
 - Bumped service-worker cache to v41.
+
+## 2026-11-23 — SMS transaction date control
+- Removed the extra numeric/manual date input from the SMS transaction form, leaving one Persian-calendar date picker. The SMS parser still uses a date found in the message; when none is found, users choose one in the same picker.
+- Kept manual time entry when the SMS text has no time and updated the form hints.
+- Bumped service-worker cache to v42.
+
+## 2026-11-23 — SMS clipboard paste and larger coin marks
+- Enhanced the SMS paste action to read clipboard text through `readText()` and the `text/plain` Clipboard API fallback, then populate the message box and immediately parse it. If the browser/preview blocks clipboard permission, a clear manual-paste fallback remains.
+- Increased SVG coin-logo size to 82% of its circular badge while preserving exact flex centering, including wallet-account icons.
+- Bumped service-worker cache to v43.
+
+## 2026-11-23 — clearer clipboard fallback in embedded preview
+- Clipboard-read failures now distinguish the sandboxed preview iframe from a normal Safari page and explain that the preview cannot grant clipboard access; manual long-press paste remains available.
+
+## 2026-11-23 — simple swipe-out and success message
+- Replaced the trash/crumple effect with a simple left swipe: the installment card follows the finger, then slides out of the row and fades when released past the threshold.
+- Restored the lightweight encouraging on-screen success card after payment (title, amount, and supportive message).
+- Kept reduced-motion support and bumped the service-worker cache to v55.
+
+## 2026-11-23 — prize-style installment success card
+- Restyled the post-payment message as a small achievement/reward card with a gold trophy, “آفرین، تو بردی!”, installment details, amount, and an encouraging note. The swipe animation remains simple.
+- Bumped the service-worker cache to v56.
+
+## 2026-11-23 — persistent prize celebration
+- The achievement card now stays on screen until the user taps it (or presses Enter/Escape), with a clear “tap anywhere to continue” hint.
+- Upgraded the reward presentation with a full-screen gold spotlight, trophy medal, foil sweep, and celebratory confetti; the swipe itself stays simple.
+- Bumped the service-worker cache to v57.
+
+## 2026-11-23 — congratulatory card with falling ribbons
+- Reworked the payment celebration to feel like a polished congratulations moment, without calling it a prize or award. Colorful ribbon streamers fall down both sides around the card.
+- The message remains until tapped, as requested; the installment swipe stays a simple leftward slide and fade.
+- Bumped the service-worker cache to v58.
