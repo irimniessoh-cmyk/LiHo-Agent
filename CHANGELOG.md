@@ -264,3 +264,22 @@ These files are prepared for upload. No GitHub commit or push has been made from
 ## 2026-11-23 — Reminder time
 - Added an optional time picker to the new-reminder form, saved the time on reminder records, and displayed it in reminder cards and global-search results.
 - Bumped the service-worker shell cache to v148.
+
+## 2026-11-23 — Report chart spacing
+- Reworked PDF and image-report expense legends so category amount, label, and percentage have dedicated columns beside (not over) the donut; resized/repositioned the image donut and vertically centered its legend rows to prevent collisions.
+- Bumped the service-worker shell cache to v149.
+
+## 2026-11-23 — PDF export reliability
+- Reworked the PDF category chart to stack its donut above a full-width, aligned legend so amount labels cannot overlap chart lines or slices on narrow screens.
+- Replaced the iOS print-only PDF button with a prebuilt multi-page A4 PDF file and a direct Files/share/download save flow; the button stays disabled until generation finishes and reports progress/errors.
+- Bumped the service-worker shell cache to v150.
+
+## 2026-11-23 — Statistics export toolbar
+- Moved Excel, PDF, and image export controls into the same top row as the Back button on the statistics view.
+- Removed the permanent purple highlight from Excel; all export actions now use the same neutral style, with feedback only while pressed.
+- Export controls are exposed only while the statistics view is active; bumped the service-worker shell cache to v151.
+
+## 2026-11-23 — Excel range picker parity
+- Excel export now opens the same date-range selection page as PDF/image export, and the generated workbook includes only transactions inside the chosen dates.
+- The settings export row explicitly resets Excel to the same neutral appearance as PDF and image, including after focus/selection.
+- Bumped the service-worker shell cache to v152.
