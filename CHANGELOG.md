@@ -1,6 +1,7 @@
 # Liho — changes prepared for GitHub
 
 ## Latest update
+- Removed image export/share/download/ZIP actions and the extra confirmation prompt. The generated report image is shown directly with Persian instructions to press and hold the image, then choose “Save Image”; page navigation remains for multi-page reports. Cache bumped to v171.
 - Reused the clipped Persian-digit time-picker shell for transaction, transfer, crypto-trade, and SMS forms; centered all Jalali date labels, vertically aligned calendar icons, and hid redundant chevrons. Cache bumped to v136.
 - Simplified native account-picker option labels to “account name · balance” (shortened very long names, omitted redundant local currency words, retained digital-asset codes) and added a small legend under affected selectors. Cache bumped to v135.
 - Replaced the task modal's overflowing native time-input visual with a clipped full-width shell; the transparent native picker remains interactive and its value is mirrored in Persian digits. Vertically centered the calendar icon. Cache bumped to v134.
@@ -319,3 +320,65 @@ These files are prepared for upload. No GitHub commit or push has been made from
 ## 2026-11-23 — Stable manual backup names
 - Encrypted JSON backups now use `liho-encrypted-backup.json` instead of a date-stamped name; manual backup confirmations explain replacement/deletion of the prior Files copy.
 - Bumped the service-worker shell cache to v159.
+
+## 2026-11-23 — Selected-range chart caption
+- Replaced the misleading fixed “last three months” trend caption with wording that reflects the selected range; when a report spans more than three calendar months it explicitly says the final three months of that selected range.
+- Bumped the service-worker shell cache to v160.
+
+## 2026-11-23 — Multi-month report picker
+- Replaced date-range fields with a Persian calendar month checklist and year selector (11 recent Jalali years); users can select any set of months, including across years.
+- PDF, image, and Excel reports now include only checked Jalali months; gaps between selected months are excluded. The selected month names are shown in the report header and chart buckets align to Jalali months.
+- Bumped the service-worker shell cache to v161.
+
+## 2026-11-23 — Phone-sized report image pages
+- Replaced the PDF export control with a single multi-page report-image action; each PNG uses a phone portrait canvas (1170×2532) and a `page n of total` footer.
+- Redesigned the first image page for readable phone layout: summary cards, trend chart, cost-category donut/legend, and transactions; continuation pages fit full-width transaction cards.
+- The existing batch share flow prepares every page and sends all PNGs together to the iOS share sheet so Photos can save them in one action; the confirmation shows page count before sharing.
+- Bumped the service-worker shell cache to v162.
+
+## 2026-11-23 — آماده‌سازی پیشاپیش گزارش تصویری
+
+- همهٔ صفحات PNG گزارش بلافاصله پس از ساخت گزارش در پس‌زمینه آماده می‌شوند؛ شمارندهٔ پیشرفت، غیرفعال‌بودن کنترل‌ها تا پایان و پیام خطای روشن افزوده شد.
+- ذخیرهٔ همه، فایل‌های آماده‌شده را در یک فراخوانی Web Share می‌فرستد؛ پیام لغو/عدم پشتیبانی نیز مسیر جایگزین را روشن می‌کند.
+- PNGها نام ترتیبیِ دارای شمارهٔ صفحه می‌گیرند و Canvas پس از تبدیل آزاد می‌شود؛ cache shell به v163 ارتقا یافت.
+
+## 2026-11-23 — هماهنگ‌سازی قالب گزارش تصویری با PDF
+
+- اصلاح برداشت قبلی: تصویرها اکنون همان قالب تأییدشدهٔ PDF را دنبال می‌کنند، نه طراحی مستقل قبلی. سربرگ سبز و طلایی، کارت‌های خلاصه، نمودار روند، دونات دسته‌ها، جدول موجودی حساب‌ها، کارت‌های تراکنش و پاورقی از همان زبان بصری PDF بازآفرینی شده‌اند.
+- صفحه‌بندی برای بوم عمودی ۱۱۷۰×۲۵۳۲ انجام می‌شود؛ بخش‌های نمودار در صفحهٔ نخست و ادامهٔ تراکنش‌ها در صفحه‌های بعد می‌آیند؛ شمارهٔ صفحه حفظ شده است.
+- نسخهٔ cache برنامه به v164 ارتقا یافت.
+
+## 2026-11-23 — برش‌های هم‌اندازهٔ صفحه از خود گزارش
+
+- خروجی تصویر از طراحی جداگانه به برش‌های پیوستهٔ DOM همان گزارش تأییدشدهٔ PDF تغییر کرد؛ تصویرها در عرض CSS گوشی رندر و با مقیاس مناسب به ۱۱۷۰×۲۵۳۲ تبدیل می‌شوند، بنابراین متنِ یک گزارش بلند کوچک‌نمایی نمی‌شود.
+- برش‌ها تا حد امکان بین اجزای گزارش/کارت‌های تراکنش قرار می‌گیرند؛ هر تصویر پایین‌نویس شمارهٔ صفحه دارد. در حالت گزارش تصویری نیز خود گزارش PDF روی صفحه برای تطبیق بصری دیده می‌شود.
+- cache shell به v165 ارتقا یافت.
+
+## 2026-11-23 — سازگاری رندر تصویر و تلاش مجدد
+
+- برای مرورگر/قاب‌هایی که Blob SVG را نمی‌خوانند، منبع SVG با data URL نیز امتحان می‌شود؛ اگر برش DOM باز هم در دسترس نباشد، مسیر Canvas سازگار به‌عنوان fallback اجرا می‌شود.
+- دکمهٔ «تلاش دوباره» در خطای ساخت، اکنون واقعاً آماده‌سازی گزارش را از نو شروع می‌کند؛ شمار صفحه‌ها در صورت استفاده از fallback نیز هماهنگ می‌شود.
+- cache shell به v166 ارتقا یافت.
+
+## 2026-11-23 — مقیاس واقعیِ صفحهٔ گوشی برای هر تصویر
+
+- علت ریزشدن متن مشخص شد: مسیر ناسازگارِ SVG به رندر Canvas فشرده برمی‌گشت. آن مسیر حذف شد.
+- تصویرها اکنون در دستگاه مختصات CSS گوشی (عرض ۳۹۰ و مقیاس خروجی ۳ برابر) رندر و از گزارش به برش‌های عمودیِ پیوسته تقسیم می‌شوند؛ دیگر کل گزارش در یک تصویر جا داده یا کوچک‌نمایی نمی‌شود. هر برش ۱۱۷۰×۲۵۳۲ پیکسل است و پایین آن شماره دارد.
+- پیش‌نمایش گزارش PDF در حالت خروجی تصویر همچنان دیده می‌شود؛ cache shell به v167 ارتقا یافت.
+
+## 2026-11-23 — مسیرهای جایگزین ذخیرهٔ تصویر
+
+- دکمهٔ «انتخاب صفحه» اکنون واقعاً پیش‌نمایش همان عکس را باز و به آن اسکرول می‌کند؛ لمس طولانی در پیش‌نمایش غیرفعال نشده است.
+- پس از شکست/نبود Web Share، گزارش به صفحهٔ اول برمی‌گردد و سه مسیر روشن دارد: بازکردن PNG در صفحهٔ جدا برای Save to Photos، دانلود PNG منفرد، یا دانلود ZIP شامل همهٔ صفحه‌ها برای استخراج در Files.
+- خطای لغو یا عدم پشتیبانی اشتراک‌گذاری دیگر عکس‌ها را بی‌دسترسی نمی‌گذارد؛ دکمه‌های جایگزین در حالت آماده‌سازی نیز درست غیرفعال/فعال می‌شوند.
+- ZIP باینری تصاویر با CRC و ورودی‌های PNG smoke-test شد؛ cache shell به v168 ارتقا یافت.
+
+## 2026-11-23 — یکسان‌سازی ظاهر دکمهٔ ZIP
+
+- تأکید رنگی از انتخابگر عمومیِ آخرین دکمه به دکمهٔ ارسال همه منتقل شد؛ «دانلود همه در ZIP» اکنون قاب و ظاهر عادیِ هم‌ردیف‌هایش را دارد.
+- cache shell به v169 ارتقا یافت.
+
+## 2026-11-23 — بازخورد فشاری دکمه‌ها
+
+- دکمهٔ «ارسال همه به گالری» دیگر بنفشِ ثابت نیست؛ همهٔ دکمه‌های ابزار تصویر در حالت عادی هم‌ظاهرند و هنگام لمس فقط برای لحظه‌ای بنفش می‌شوند، سپس به حالت عادی بازمی‌گردند.
+- همین بازخورد فشاری در تم تیره نیز اعمال شد؛ cache shell به v170 ارتقا یافت.
