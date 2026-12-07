@@ -288,3 +288,34 @@ These files are prepared for upload. No GitHub commit or push has been made from
 - Replaced the raster-image PDF download with the browser's native print-to-PDF flow, so report text remains selectable/searchable and SVG charts stay vector-based.
 - The print layout uses the same HTML report and print stylesheet as the on-screen report preview; iPhone guidance now explains saving the print preview to Files.
 - Bumped the service-worker shell cache to v153.
+
+## 2026-11-23 — Report chart axis labels
+- Shortened trend-chart ticks to compact Persian units (million `م`, thousand `ه`) and aligned the labels just before the gridline start so they cannot sit underneath the green bars.
+- Applied the same axis treatment to both the vector/HTML PDF chart and the high-resolution image report.
+- Bumped the service-worker shell cache to v154.
+
+## 2026-11-23 — iOS standalone PDF fallback
+- Detects when Liho is launched from the iPhone Home Screen; avoids entering the print-only full-screen CSS state when iOS suppresses the print dialog.
+- Shows a clear Safari handoff and copy-link action in standalone mode; normal Safari keeps the native text/vector print-to-PDF path.
+- Bumped the service-worker shell cache to v155.
+
+## 2026-11-23 — Stable PDF filename
+- Native print-to-PDF now sets the document title to the fixed `LiHo-Report` name for every report and restores the app title afterward.
+- Added guidance to replace the existing `Liho-Report.pdf` in Files; iOS Safari does not expose a writable file picker, so the browser cannot silently overwrite a Files document.
+- Bumped the service-worker shell cache to v156.
+
+## 2026-11-23 — Rolling settings backup and Safari handoff
+- Automatic settings backup now writes one rolling `latest` snapshot into IndexedDB (with localStorage fallback) instead of prompting Files/Share or creating another external file after every change.
+- Manual JSON backup keeps the stable `liho-backup.json` name and the settings text explains replacement; iOS still requires explicit user replacement because Safari does not offer writable file handles.
+- The PDF help modal now offers a direct iOS `x-safari-https` handoff attempt plus a copy-link fallback.
+- Bumped the service-worker shell cache to v157.
+
+## 2026-11-23 — One rolling automatic backup
+- Replaced repeated automatic file exports with one `latest` backup record in IndexedDB, overwritten on each save (localStorage fallback); no duplicate Files documents are made by automatic backup.
+- Added a restore action for the last internal snapshot; manual JSON export remains available for moving data to another device.
+- Added a Safari handoff button with copy-link fallback for PDF export from Home Screen mode.
+- Bumped the service-worker shell cache to v158.
+
+## 2026-11-23 — Stable manual backup names
+- Encrypted JSON backups now use `liho-encrypted-backup.json` instead of a date-stamped name; manual backup confirmations explain replacement/deletion of the prior Files copy.
+- Bumped the service-worker shell cache to v159.
