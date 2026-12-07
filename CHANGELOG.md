@@ -1,6 +1,19 @@
 # Liho — changes prepared for GitHub
 
 ## Latest update
+- Reused the clipped Persian-digit time-picker shell for transaction, transfer, crypto-trade, and SMS forms; centered all Jalali date labels, vertically aligned calendar icons, and hid redundant chevrons. Cache bumped to v136.
+- Simplified native account-picker option labels to “account name · balance” (shortened very long names, omitted redundant local currency words, retained digital-asset codes) and added a small legend under affected selectors. Cache bumped to v135.
+- Replaced the task modal's overflowing native time-input visual with a clipped full-width shell; the transparent native picker remains interactive and its value is mirrored in Persian digits. Vertically centered the calendar icon. Cache bumped to v134.
+- Fixed task date/time sizing across viewport widths by placing both fields in the same single-column grid and constraining the native time input to its parent. Date text is absolutely centered with reserved space for the calendar icon. Cache bumped to v133.
+- Aligned the task time input to exactly fill the same parent width as the date control and centered the date label; also hides any stale date chevron. Cache bumped to v132.
+- Matched the task time field's width to the full-width date field (instead of the prior compact width); cache bumped to v131.
+- Centered the task time picker in a compact 260px field on mobile; fixed the task date renderer/reset helper so the removed chevron is not reinserted when choosing or clearing a date. Cache bumped to v130.
+- Fixed the task form's mobile time input sizing so it stays inside the content card, and removed the chevron beside its date field. Cache bumped to v129.
+- Corrected the reverse choice direction: cheque/debt/crypto toggles have green-first on the right and red-second on the left, with the indicator and white active label now bound to the selected option. Cache bumped to v128.
+- Standardized all green/red financial choice toggles to use the same animated sliding indicator and white active label: cheques, debt direction, and crypto buy/sell, alongside the existing expense/income toggle. Cache bumped to v127.
+- Fixed the income selector state: the income button now has its expected `.in` class, so when selected its label turns white over the green active background. Cache bumped to v126.
+- Form-page headers now scroll away with form content instead of staying sticky. Closing a modal with its back button (or tapping the backdrop) restores the underlying page's prior scroll position, including safe nested-modal behavior. Cache bumped to v125.
+- Standardized every form modal to the PDF/photo report page frame: compact centered title toolbar, small return button, and a separate centered form card below it. Normalizes older standalone return buttons instead of skipping them; keeps PDF/photo-specific toolbars intact. Updated full-page spacing and cache version to v124.
 - Replaced bullet-dot separators with dashes across installment cards, installment history, schedule details, and installment report rows for clearer reading.
 - Centered the PIN-setup keypad and styled savings accounts as a digital vault: no account-holder field on the card, “پس‌انداز” at the lower right, and LIHO branding at the lower left.
 - Added an on-screen numeric keypad to the PIN setup modal, matching the PIN unlock keypad; digits appear as four progress dots and can be removed with backspace.
@@ -115,3 +128,139 @@ These files are prepared for upload. No GitHub commit or push has been made from
 - Reworked the payment celebration to feel like a polished congratulations moment, without calling it a prize or award. Colorful ribbon streamers fall down both sides around the card.
 - The message remains until tapped, as requested; the installment swipe stays a simple leftward slide and fade.
 - Bumped the service-worker cache to v58.
+
+## 2026-11-23 — reuse a stable autosave backup filename
+- Automatic backup files now always use `liho-autosave.json` instead of a unique timestamped filename, so the browser/Files app can replace the previous copy. Safari still requires the user to confirm replacement.
+- Clarified that ordinary app saves already update local browser storage; the optional file backup is separate. Bumped the service-worker cache to v59.
+
+## 2026-11-23 — use one filename for all plain backups
+- Manual JSON backup and automatic JSON backup now both use the stable filename `liho-backup.json`, instead of date/time-based names. In Safari, choose Replace when Files asks.
+- Bumped the service-worker cache to v60.
+
+## 2026-11-23 — improve bank SMS amount/date/time extraction
+- Exclude standalone sender IDs and date/time digits from amount candidates; heavily down-rank balances labelled «مانده» or «موجودی».
+- Prefer grouped transaction amounts and interpret a trailing/leading minus as an expense and plus as income. This covers the supplied multi-line bank SMS sample while keeping the date and time extraction.
+- Updated the same parser in the main app and full preview, and bumped the service-worker cache to v61.
+
+## 2026-11-23 — focused currency cards and searchable USDT trades
+- Dashboard forex tiles now show only USDT, USD, EUR, and IRR. Added EUR to the searchable wallet/transaction currency catalog; other digital assets remain searchable.
+- Added searchable asset/USDT buy-sell entry. Each trade is one editable/deletable history record and atomically debits one digital wallet and credits the other with quantity and USDT value. User-entered price; no live quote/API.
+- Bumped the service-worker cache to v62.
+
+- Added an example EUR wallet to the preview and made pair search select the first filtered result when the current pair is outside the query. Cache version is v63.
+
+## 2026-11-23 — refine currency tiles and trade search
+- Updated the card subtitle to list the four fixed currencies; pair search now filters cleanly to matching results. The preview includes a sample EUR wallet, while its sample installments remain unpaid.
+
+## 2026-11-23 — remove the duplicate IRR tile
+- Removed the IRR tile from the currency-card reverse side because local balances already have the toman/rial switch. Dashboard foreign currency tiles are now USDT, USD, and EUR only.
+- Bumped the service-worker cache to v64.
+
+## 2026-11-23 — long-press editing transition
+- On touch devices, editable rows/cards no longer show pencil/trash controls. A ~470 ms press starts a short originating ripple, subtle screen shake/blur, and item fade/exit before the existing edit form opens. Desktop controls remain available.
+- For editable items, delete is moved into the edit form; added deletion for budgets to support the same flow. Installments can be long-pressed directly from their card.
+- Uses a brief CSS transform/opacity animation and respects reduced-motion. Bumped the service-worker cache to v65.
+
+- Removed the old pencil/trash controls from editable records on both touch and pointer interfaces; press-and-hold remains the edit gesture. Bumped the cache to v66.
+
+- Removed the empty action gutters left by the hidden controls on editable rows/cards. Cache version v67.
+
+## 2026-11-23 — replace hold gesture with per-item menu
+- Removed the long-press/shake/exit transition after the user found it awkward. Each editable item now has a three-dot button; tapping it opens a polished two-action sheet for Edit and Delete.
+- Delete action invokes the existing confirmation and handling. Reduced-motion support remains. Bumped the service-worker cache to v68.
+
+- Added the same three-dot menu to deletable rows, so the trash icon is removed throughout; when a record has no edit form yet, Edit is shown disabled and Delete remains available. Cache version v69.
+
+## 2026-11-23 — make frequent shortcuts title/category only
+- Frequent shortcuts now save only their title, transaction type, and category; saving no longer requires a filled amount or account.
+- Selecting a shortcut fills its title and category only, leaving the amount and account untouched. Bumped the service-worker cache to v70.
+
+## 2026-11-23 — expand quick actions upward from the home button
+- Replaced the quick-action modal with an inline vertical speed dial that opens above the purple home button, connected by a subtle upward rail.
+- Expense, income, transfer, SMS, and crypto-trade choices open their forms directly; tap the button again, outside the menu, or press Escape to close. Bumped cache to v71.
+
+- Refined the home quick-action reveal with a softer spring and bottom-to-top cascade. Account-card swipes now use a clean, steady horizontal handoff without the previous heavy blur/fade/tilt, with smoother snap-back and reduced-motion support. Cache v72.
+
+## 2026-11-23 — prevent account-card overlap during switching
+- Reworked account switching to animate the current card out first, then render the next account as the sole card and slide it in. Removed the overlapping/drag-preview card layer that could leave the previous account visible underneath.
+- Swipe gestures now track a single card and snap it back when released before the threshold; arrow and dot navigation use the same sequential handoff. Cache v73.
+
+## 2026-11-23 — make account switching match the dashboard currency-card flip
+- Replaced horizontal account-card exits with the same Y-axis 3D flip, timing curve, and duration as the toman/foreign-currency dashboard card. The next account is rendered on the reverse face, so it appears as one intentional flip instead of overlapping or lingering cards.
+- Swipe gestures can track the flip and snap back below threshold; arrows and dots use the same effect. Cache v74.
+
+## 2026-11-23 — align account flip direction and indicators
+- Reversed the Y-axis rotation mapping so a swipe rotates in the direction of the finger. The selected account number, dots, and edit label now update at the point the reverse face becomes visible, rather than after the flip completes.
+- Cache v75.
+
+- Fixed the live-drag rotation sign to match the released flip animation, removing the brief reversal at the end of a swipe. Cache v76.
+
+- Account counter and active dot now switch on the same frame that the 3D flip starts, eliminating any delayed indicator change. Cache v77.
+
+## 2026-11-23 — password modes, PDF reports, and settings refresh
+- App lock setup now offers a four-digit keypad or a native keyboard password with letters and digits; lock editing and confirmed removal are available. Existing four-digit locks remain compatible.
+- Added a print-ready PDF report with financial summary, account balances, and all transaction types for the selected reporting period; available from Settings and Statistics (browser print sheet can save as PDF).
+- Reorganized Settings into polished sections for personalization, security, reports/backups, and destructive actions. Cache v78.
+
+- Simplified PDF report launching to a standalone HTML Blob tab (no document.write into the app window), preventing the report flow from disturbing the main app view. Cache v79.
+
+- Escaped literal HTML tag openers inside the PDF builder's JavaScript source so embedded preview parsers cannot mistake report-template strings for page markup. Cache v80.
+
+## 2026-11-23 — show PDF report in-app, refresh Tools layout
+- Replaced popup PDF generation with an in-app printable report, so the preview's popup restrictions no longer block the action. The report remains visible and offers a print/save-to-PDF control.
+- Reorganized Tools into grouped, polished tiles for finance, planning, and personalization. Cache v81.
+
+
+## 2026-11-23 — Persian category icon suggestions and selectable color themes
+- Added an offline Persian keyword-to-emoji catalog in category creation/editing; typing category names recommends relevant icons, and the searchable emoji bank lets users choose another.
+- Added six saved palettes in Settings: classic lilac, pastel rose, blossom, mint, sky, and peach. Theme choice works with dark mode and migrates existing profiles safely.
+- Updated the service-worker shell cache to v137.
+
+
+## 2026-11-23 — add a real offline SVG category icon library
+- Expanded category icons from emoji-only suggestions to a 73-item built-in line-icon library, rendered as inline SVGs with Persian search terms and name-based recommendations (including café, restaurant, groceries, transport, health, home, shopping, and more).
+- Kept emoji as a separate optional picker tab. Stored vector icon IDs render throughout transaction rows, category tiles, category management, budgets, and reports; old emoji categories remain compatible.
+- Updated the preview with sample café/restaurant categories and bumped the app-shell cache to v138.
+
+
+## 2026-11-23 — make color themes harmonized and multi-tone
+- Expanded the rose, blossom, mint, sky, and peach themes beyond a single accent: each now coordinates the page canvas, translucent header, cards, balance card, navigation, form controls, and buttons using complementary pastel hues.
+- Added matching dark-mode palettes and multi-color swatches so theme previews show their coordinated palette. Cache v139.
+
+
+- Increased the visual distinction of the coordinated palettes after review: stronger, still-pastel canvas and card colors with more visible complementary gradients; dark mode stays readable. Cache v140.
+
+
+- Raised contrast for the dashboard balance hero and its white labels while keeping the surrounding theme vivid and pastel; mobile theme colors now follow the stronger canvas shades. Cache v141.
+
+
+- Corrected the theme cascade by moving palette rules after all component styles; made the rose palette unmistakably pink/lilac/blue, strengthened all palette surfaces, and improved contrast for white dashboard labels. Cache v142.
+
+
+## 2026-11-23 — editable custom colors and celebratory installment payment success
+- Added a saved manual palette mode with native color controls for the page background, primary accent, and complementary color. It generates coordinated pastel surfaces and darker high-contrast hero colors; presets remain available and custom settings survive profile loading.
+- Rebuilt the installment payment celebration with vivid confetti, a colorful success badge, paid amount, progress toward full settlement, upbeat completion copy, a continue button, and stronger haptics; final installments get a special payoff message.
+- Bumped the service-worker app shell to v143.
+
+
+- Set the preview profile to the factory-default classic lilac palette and fixed inline category SVGs without a context class to use a compact icon size (prevents chart legends from expanding to the browser's default 300×150 SVG box). Cache v144.
+
+
+- Show every expense category in the on-screen donut legend, PDF charts, and exported report images; removed the image-report top-six-plus-“other” aggregation and expanded report chart colors to 20 distinct swatches. Cache v145.
+
+## 2026-11-23
+- Added an always-available global search button in the app header (also opened with Ctrl/⌘+K), with normalized Persian/Arabic digits, transaction and amount search, and results across accounts, categories, installments, debts/contacts, cheques, reminders, tasks/notes, and recurring transactions.
+- Expanded transaction-page search to match account, category, date, amount, asset, and note/description fields.
+- Added each category's total spending amount alongside its percentage in the dashboard/statistics donut legends and the PDF/image report category chart. Mixed-currency report percentages remain count-based and the legend shows amounts per currency rather than adding unlike currencies.
+- Bumped the service-worker app shell cache to v146.
+
+## 2026-11-23 — Theme Studio
+- Expanded theme settings with five editable color roles (background, primary, complementary, card surface, text), live application preview, hex entry, and eight coordinated multi-color pastel palettes.
+- Added adjustable background-gradient strength, named custom-theme saving/applying/deletion, JSON theme export/import, and WCAG-style text/button contrast feedback with one-tap contrast correction.
+- Replaced the binary light/dark control with light, dark, and system-following modes; system mode tracks device appearance changes.
+- Added persistent theme preferences and bumped the service-worker shell cache to v147.
+- Added complementary, analogous, and triadic palette generation from the chosen primary color; named-theme saving and export/import are available alongside every built-in theme.
+
+## 2026-11-23 — Reminder time
+- Added an optional time picker to the new-reminder form, saved the time on reminder records, and displayed it in reminder cards and global-search results.
+- Bumped the service-worker shell cache to v148.
