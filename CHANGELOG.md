@@ -283,3 +283,8 @@ These files are prepared for upload. No GitHub commit or push has been made from
 - Excel export now opens the same date-range selection page as PDF/image export, and the generated workbook includes only transactions inside the chosen dates.
 - The settings export row explicitly resets Excel to the same neutral appearance as PDF and image, including after focus/selection.
 - Bumped the service-worker shell cache to v152.
+
+## 2026-11-23 — Text/vector PDF output
+- Replaced the raster-image PDF download with the browser's native print-to-PDF flow, so report text remains selectable/searchable and SVG charts stay vector-based.
+- The print layout uses the same HTML report and print stylesheet as the on-screen report preview; iPhone guidance now explains saving the print preview to Files.
+- Bumped the service-worker shell cache to v153.
