@@ -1354,6 +1354,24 @@ html,body,.view{overflow-anchor:none}
 #view-stats .t1-stage #pDayTx .dt-in .dt-amt{color:#14804F}
 #view-stats .t1-stage #pDayTx .dt-tr .dt-amt{color:#A8650A}
 #view-stats .t1-stage #pDayTx .dt-empty{font-size:8.2px;opacity:.7;padding:6px 4px;text-align:center}
+#view-stats .t1-stage[data-theme="dark"] #pDayTx .dt-row,
+body.dark #view-stats .t1-stage #pDayTx .dt-row{background:rgba(28,34,58,.82);border-color:rgba(148,163,184,.18)}
+#view-stats .t1-stage[data-theme="dark"] #pDayTx .dt-main b,
+body.dark #view-stats .t1-stage #pDayTx .dt-main b{color:#f1f5f9}
+#view-stats .t1-stage[data-theme="dark"] #pDayTx .dt-main small,
+body.dark #view-stats .t1-stage #pDayTx .dt-main small{color:rgba(203,213,225,.78);opacity:1}
+#view-stats .t1-stage[data-theme="dark"] #pDayTx .dt-out .dt-tag,
+body.dark #view-stats .t1-stage #pDayTx .dt-out .dt-tag{background:rgba(244,63,94,.20);color:#fda4af}
+#view-stats .t1-stage[data-theme="dark"] #pDayTx .dt-in .dt-tag,
+body.dark #view-stats .t1-stage #pDayTx .dt-in .dt-tag{background:rgba(16,185,129,.20);color:#6ee7b7}
+#view-stats .t1-stage[data-theme="dark"] #pDayTx .dt-tr .dt-tag,
+body.dark #view-stats .t1-stage #pDayTx .dt-tr .dt-tag{background:rgba(245,158,11,.22);color:#fcd34d}
+#view-stats .t1-stage[data-theme="dark"] #pDayTx .dt-out .dt-amt,
+body.dark #view-stats .t1-stage #pDayTx .dt-out .dt-amt{color:#fb7185}
+#view-stats .t1-stage[data-theme="dark"] #pDayTx .dt-in .dt-amt,
+body.dark #view-stats .t1-stage #pDayTx .dt-in .dt-amt{color:#34d399}
+#view-stats .t1-stage[data-theme="dark"] #pDayTx .dt-tr .dt-amt,
+body.dark #view-stats .t1-stage #pDayTx .dt-tr .dt-amt{color:#fbbf24}
 /* هزینه به تفکیک حساب: همه‌ی حساب‌های دارای خرج مثل «کارت روزمره» باز و کامل نمایش داده می‌شوند */
 #view-stats .t1-stage .t6-slab .t6-detail{display:block!important}
 /* تطبیق حساب‌ها با کل ماه: ردیف‌های جدا به‌جای یک پاراگراف فشرده */
@@ -9661,7 +9679,7 @@ html body #view-stats .t1-stage .polar-hub .sa-hub-icon { display: none !importa
 </style>
 <!-- LIHO:V18:CSS:END -->
 <!-- LIHO:STEP6:CSS:START -->
-<style id="lihoStep6Styles" data-stitch-css-vh="f65d28a832e4a0c3===
+<style id="lihoStep6Styles" data-stitch-css-vh="3fce5139a897618d===
 /* ---- prism_materials.css (scoped) ---- */
 #view-stats .t1-stage{
   --prism-v1:#6E4CFF;
@@ -12199,20 +12217,20 @@ body.dark #txModal .tx-field-ico{
 }
 #txModal .tx-calc-pill:active{transform:scale(.92)}
 #txModal .tx-calc-pill svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-#txModal .tx-cat-section{display:flex;flex-direction:column;gap:8px;padding:2px 0}
+#txModal .tx-cat-section,.modal.tx-sheet-modal .tx-cat-section{display:flex;flex-direction:column;gap:8px;padding:2px 0}
 #txModal .tx-cat-head{display:flex;align-items:center;justify-content:space-between;padding:0 4px}
 #txModal .tx-cat-head span{font-size:12px;font-weight:850;color:var(--text)}
 #txModal .tx-cat-head button{
   border:0;background:transparent;color:var(--tx-accent);
   font:750 11px Vazirmatn,sans-serif;cursor:pointer;padding:2px 6px;
 }
-#txModal #catGrid.cat-grid{
+#txModal #catGrid.cat-grid,.modal.tx-sheet-modal .cat-grid.tx-cat-suggest-grid{
   display:grid!important;
   grid-template-columns:repeat(5,minmax(0,1fr))!important;
   gap:8px!important;
 }
-#txModal #catGrid .cat-choice{position:relative;min-width:0}
-#txModal #catGrid .cat-btn{
+#txModal #catGrid .cat-choice,.modal.tx-sheet-modal .cat-grid.tx-cat-suggest-grid .cat-choice{position:relative;min-width:0}
+#txModal #catGrid .cat-btn,.modal.tx-sheet-modal .cat-grid.tx-cat-suggest-grid .cat-btn{
   width:100%!important;min-height:70px!important;
   padding:8px 3px 9px!important;
   border-radius:17px!important;
@@ -12224,24 +12242,24 @@ body.dark #txModal .tx-field-ico{
   gap:5px!important;
   position:relative;
 }
-#txModal #catGrid .cat-btn .ci{
+#txModal #catGrid .cat-btn .ci,.modal.tx-sheet-modal .cat-grid.tx-cat-suggest-grid .cat-btn .ci{
   width:30px!important;height:30px!important;
   border-radius:10px!important;
   background:transparent!important;box-shadow:none!important;
   color:var(--text)!important;font-size:18px!important;
 }
-#txModal #catGrid .cat-btn.selected{
+#txModal #catGrid .cat-btn.selected,.modal.tx-sheet-modal .cat-grid.tx-cat-suggest-grid .cat-btn.selected{
   background:linear-gradient(155deg,var(--tx-accent),var(--tx-accent2))!important;
   border-color:rgba(255,255,255,.35)!important;
   color:#fff!important;
   box-shadow:0 8px 20px var(--tx-glow),inset 0 1px 0 rgba(255,255,255,.36)!important;
   transform:translateY(-1px);
 }
-#txModal #catGrid .cat-btn.selected .ci{
+#txModal #catGrid .cat-btn.selected .ci,.modal.tx-sheet-modal .cat-grid.tx-cat-suggest-grid .cat-btn.selected .ci{
   background:rgba(255,255,255,.16)!important;
   color:#fff!important;
 }
-#txModal #catGrid .cat-btn.selected::after{
+#txModal #catGrid .cat-btn.selected::after,.modal.tx-sheet-modal .cat-grid.tx-cat-suggest-grid .cat-btn.selected::after{
   content:&#34;&#34;;
   position:absolute;bottom:-7px;left:50%;transform:translateX(-50%);
   width:5px;height:5px;border-radius:50%;
@@ -12250,7 +12268,7 @@ body.dark #txModal .tx-field-ico{
 }
 #txModal .tx-datetime-card{
   display:grid!important;
-  grid-template-columns:minmax(0,1.2fr) 1px minmax(0,.85fr);
+  grid-template-columns:minmax(0,1.4fr) 1px minmax(0,.85fr);
   align-items:center;
   gap:10px;
   padding:10px 14px;
@@ -12264,16 +12282,21 @@ body.dark #txModal .tx-field-ico{
   color:var(--text)!important;font-size:12.5px!important;font-weight:800!important;
   text-align:right;cursor:pointer;
 }
+#txModal .tx-dt-col .jalali-date span{
+  position:static!important;transform:none!important;width:auto!important;max-width:100%!important;
+  white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;text-align:right!important;
+}
 #txModal .tx-dt-col .jalali-date svg,
 #txModal .tx-dt-col .jalali-date b{display:none!important}
+#txModal .tx-dt-col:last-child .tx-field-body label{text-align:center!important}
 #txModal .tx-dt-col .time-picker-control{
   position:relative;width:100%;min-height:24px!important;
   border:0!important;background:transparent!important;box-shadow:none!important;
-  padding:0!important;display:flex;align-items:center;justify-content:flex-start;
+  padding:0!important;display:flex!important;align-items:center!important;justify-content:center!important;
 }
 #txModal .tx-dt-col .time-picker-display{
-  padding:0!important;font-size:13.5px!important;font-weight:850!important;
-  color:var(--text)!important;direction:ltr;text-align:right;
+  width:100%!important;padding:0!important;font-size:13.5px!important;font-weight:850!important;
+  color:var(--text)!important;direction:ltr;text-align:center!important;
   font-variant-numeric:tabular-nums;
 }
 #txModal .tx-dt-col #txTime{
@@ -12360,16 +12383,18 @@ body.dark #transferModal .tx-field-ico{background:color-mix(in srgb,var(--tx-acc
 #transferModal .tx-calc-pill{width:38px;height:38px;flex:0 0 38px;border-radius:13px;border:0;background:linear-gradient(135deg,var(--tx-accent),var(--tx-accent2));color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 16px var(--tx-glow)}
 #transferModal .tx-calc-pill.is-soft{background:color-mix(in srgb,var(--tx-accent) 13%,transparent);color:var(--tx-accent);box-shadow:none}
 #transferModal .tx-calc-pill svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-#transferModal .tx-datetime-card{padding:8px 10px!important;gap:0!important}
+#transferModal .tx-datetime-card{display:grid!important;grid-template-columns:minmax(0,1.4fr) 1px minmax(0,.85fr)!important;align-items:center!important;padding:8px 10px!important;gap:0!important}
 #transferModal .tx-dt-half{flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:4px 6px}
 #transferModal .tx-dt-divider{width:1px;align-self:stretch;margin:4px 2px;background:color-mix(in srgb,var(--text) 12%,transparent)}
 #transferModal .tx-dt-half .jalali-date,
 #transferModal .tx-dt-half .time-picker-control{width:100%!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
-#transferModal .tx-dt-half .jalali-date{justify-content:flex-start!important;gap:4px!important;font-size:13px!important;font-weight:850!important;color:var(--text)!important}
+#transferModal .tx-dt-half .jalali-date{justify-content:flex-start!important;gap:4px!important;font-size:12.5px!important;font-weight:850!important;color:var(--text)!important}
+#transferModal .tx-dt-half .jalali-date span{position:static!important;transform:none!important;width:auto!important;max-width:100%!important;white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;text-align:right!important}
 #transferModal .tx-dt-half .jalali-date svg,
 #transferModal .tx-dt-half .jalali-date b{display:none!important}
-#transferModal .tx-dt-half .time-picker-control{display:flex!important;align-items:center!important;justify-content:flex-start!important;position:relative!important}
-#transferModal .tx-dt-half .time-picker-display{font-size:13.5px!important;font-weight:850!important;color:var(--text)!important;padding:0!important;border:0!important;background:transparent!important;min-height:0!important}
+#transferModal .tx-dt-half:last-child .tx-field-body label{text-align:center!important}
+#transferModal .tx-dt-half .time-picker-control{display:flex!important;align-items:center!important;justify-content:center!important;position:relative!important}
+#transferModal .tx-dt-half .time-picker-display{width:100%!important;font-size:13.5px!important;font-weight:850!important;color:var(--text)!important;padding:0!important;border:0!important;background:transparent!important;min-height:0!important;text-align:center!important}
 #transferModal .tx-dt-half input[type=&#34;time&#34;]{position:absolute!important;inset:0!important;opacity:0!important;cursor:pointer!important}
 #transferModal #trSaveButton.btn-primary{position:sticky;bottom:0;z-index:3;min-height:52px!important;margin:4px 0 0!important;border-radius:999px!important;border:1px solid rgba(255,255,255,.28)!important;background:linear-gradient(135deg,var(--tx-accent),var(--tx-accent2))!important;color:#fff!important;font-size:15px!important;font-weight:900!important;box-shadow:0 12px 28px var(--tx-glow),inset 0 1px 0 rgba(255,255,255,.35)!important}
 #transferModal #trSaveButton.btn-primary:active{transform:scale(.98)}
@@ -12427,14 +12452,17 @@ body.dark #view-tx .tx-ledger-summary{background:rgba(255,255,255,.03);border-co
 #view-tx .tx-ledger-sum-val.out{color:#ef4444}
 #view-tx .tx-ledger-sum-lbl{font-size:11px;font-weight:750;color:var(--muted)}
 #view-tx #allTx.card{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important}
-#view-tx #allTx{position:relative;display:flex;flex-direction:column;gap:6px;padding-right:18px!important;overflow:visible!important}
-#view-tx #allTx::before{content:&#39;&#39;;display:block!important;position:absolute;right:6px;top:14px;bottom:14px;width:2px;border-radius:2px;background:color-mix(in srgb,var(--theme-accent,var(--liho-accent,#7c3aed)) 22%,transparent);pointer-events:none}
+#view-tx #allTx{position:relative;display:flex;flex-direction:column;gap:6px;padding-right:0!important;overflow:visible!important}
+#view-tx #allTx::before{display:none!important}
 #view-tx #allTx.is-empty{padding-right:0!important}
 #view-tx #allTx.is-empty::before{display:none!important}
-#view-tx #allTx .tx{--tx-cat-color:var(--theme-accent,var(--liho-accent,#7c3aed));position:relative;display:flex;flex-wrap:nowrap;align-items:center;gap:8px;margin:0!important;padding:7px 9px!important;border-radius:13px!important;border:1.5px solid color-mix(in srgb,var(--tx-cat-color) 32%,transparent)!important;background:linear-gradient(135deg,color-mix(in srgb,var(--tx-cat-color) 16%,#ffffff),color-mix(in srgb,var(--tx-cat-color) 9%,#ffffff))!important;box-shadow:0 4px 12px color-mix(in srgb,var(--tx-cat-color) 14%,rgba(15,23,42,.04))!important;cursor:pointer;transition:transform .12s ease,box-shadow .18s ease;overflow:visible!important}
-body.dark #view-tx #allTx .tx{background:linear-gradient(135deg,color-mix(in srgb,var(--tx-cat-color) 14%,#1E1F24),#1E1F24)!important;border-color:color-mix(in srgb,var(--tx-cat-color) 28%,rgba(255,255,255,.08))!important;box-shadow:0 4px 14px rgba(0,0,0,.34)!important}
+#view-tx #allTx .tx{--tx-cat-color:var(--theme-accent,var(--liho-accent,#7c3aed));position:relative;display:flex;flex-direction:column;align-items:stretch;gap:6px;margin:0!important;padding:8px 10px 7px!important;border-radius:13px!important;border:1.5px solid color-mix(in srgb,var(--tx-cat-color) 32%,transparent)!important;border-right:5px solid var(--tx-cat-color)!important;background:linear-gradient(135deg,color-mix(in srgb,var(--tx-cat-color) 16%,#ffffff),color-mix(in srgb,var(--tx-cat-color) 9%,#ffffff))!important;box-shadow:0 4px 12px color-mix(in srgb,var(--tx-cat-color) 14%,rgba(15,23,42,.04))!important;cursor:pointer;transition:transform .12s ease,box-shadow .18s ease;overflow:hidden!important}
+body.dark #view-tx #allTx .tx{background:linear-gradient(135deg,color-mix(in srgb,var(--tx-cat-color) 14%,#1E1F24),#1E1F24)!important;border-color:color-mix(in srgb,var(--tx-cat-color) 28%,rgba(255,255,255,.08))!important;border-right:5px solid var(--tx-cat-color)!important;box-shadow:0 4px 14px rgba(0,0,0,.34)!important}
 #view-tx #allTx .tx:active{transform:scale(.99)}
-#view-tx #allTx .tx::before{content:&#39;&#39;;position:absolute;right:-16px;top:50%;transform:translateY(-50%);width:8px;height:8px;border-radius:999px;background:var(--tx-cat-color);box-shadow:0 0 0 3px color-mix(in srgb,var(--tx-cat-color) 24%,transparent),0 0 8px var(--tx-cat-color);z-index:2}
+#view-tx #allTx .tx::before{display:none!important}
+#view-tx #allTx .tx .tx-main-row{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;width:100%}
+#view-tx #allTx .tx .tx-footer-row{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding-top:5px;border-top:1px solid color-mix(in srgb,var(--tx-cat-color) 20%,transparent)}
+body.dark #view-tx #allTx .tx .tx-footer-row{border-top-color:color-mix(in srgb,var(--tx-cat-color) 24%,rgba(255,255,255,.08))}
 #view-tx #allTx .tx .tx-icon{width:32px;height:32px;border-radius:9px!important;flex:0 0 32px;background:color-mix(in srgb,var(--tx-cat-color) 24%,#ffffff)!important;color:var(--tx-cat-color)!important;border:1px solid color-mix(in srgb,var(--tx-cat-color) 28%,transparent)!important}
 body.dark #view-tx #allTx .tx .tx-icon{background:color-mix(in srgb,var(--tx-cat-color) 22%,#16171B)!important;color:color-mix(in srgb,var(--tx-cat-color) 92%,#ffffff)!important;border:1px solid color-mix(in srgb,var(--tx-cat-color) 32%,transparent)!important}
 #view-tx #allTx .tx .tx-info{display:flex;flex-direction:column;gap:1px;min-width:0}
@@ -12442,11 +12470,10 @@ body.dark #view-tx #allTx .tx .tx-icon{background:color-mix(in srgb,var(--tx-cat
 body.dark #view-tx #allTx .tx .tx-title{color:#F8FAFC!important}
 #view-tx #allTx .tx .tx-date{font-size:9.8px;margin-top:0;font-weight:750;line-height:1.35;color:color-mix(in srgb,var(--tx-cat-color) 88%,#1e293b)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 body.dark #view-tx #allTx .tx .tx-date{color:color-mix(in srgb,var(--tx-cat-color) 90%,#ffffff)!important}
-.tx .tx-subdate{font-size:9.2px;font-weight:700;line-height:1.35;color:color-mix(in srgb,var(--tx-cat-color,var(--text)) 64%,var(--muted,#64748b));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx .tx-subdate{font-size:9.5px;font-weight:700;line-height:1.35;color:color-mix(in srgb,var(--tx-cat-color,var(--text)) 68%,var(--muted,#64748b));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 body.dark .tx .tx-subdate{color:rgba(226,232,240,.68)}
-.tx .tx-amount-col{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:2px;flex-shrink:0;text-align:left}
-#view-tx #allTx .tx .tx-amount{font-size:12px;font-weight:900;line-height:1.3}
-.tx .tx-subtime{font-size:9.2px;font-weight:700;line-height:1.35;color:color-mix(in srgb,var(--tx-cat-color,var(--text)) 64%,var(--muted,#64748b));white-space:nowrap}
+#view-tx #allTx .tx .tx-amount{font-size:12px;font-weight:900;line-height:1.3;flex-shrink:0}
+.tx .tx-subtime{font-size:9.5px;font-weight:700;line-height:1.35;color:color-mix(in srgb,var(--tx-cat-color,var(--text)) 68%,var(--muted,#64748b));white-space:nowrap;margin-right:auto}
 body.dark .tx .tx-subtime{color:rgba(226,232,240,.68)}
 #view-tx .tx-ledger-pager{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:14px;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--text) 8%,transparent)}
 #view-tx .tx-ledger-pager-txt{font-size:12.5px;font-weight:850;color:var(--text)}
@@ -12626,6 +12653,30 @@ html body.dark #txModal #transactionTypeToggle &gt; button.in.active,
 html body.dark #txModal #transactionTypeToggle &gt; button.in.active .fl-label {
   color: #6EE7B7 !important;
   -webkit-text-fill-color: #6EE7B7 !important;
+}
+html body #txModal #transactionTypeToggle.is-expense &gt; .liho-fluid-thumb {
+  background: linear-gradient(180deg, rgba(244, 63, 94, .18) 0%, rgba(225, 29, 72, .11) 100%) !important;
+  background-color: rgba(244, 63, 94, .14) !important;
+  border: 1.5px solid rgba(225, 29, 72, .58) !important;
+  box-shadow: 0 4px 14px rgba(225, 29, 72, .18), inset 0 1px 0 rgba(255, 255, 255, .45) !important;
+}
+html body.dark #txModal #transactionTypeToggle.is-expense &gt; .liho-fluid-thumb {
+  background: linear-gradient(180deg, rgba(244, 63, 94, .26) 0%, rgba(225, 29, 72, .16) 100%) !important;
+  background-color: rgba(244, 63, 94, .20) !important;
+  border: 1.5px solid rgba(251, 113, 133, .62) !important;
+  box-shadow: 0 4px 14px rgba(225, 29, 72, .28), inset 0 1px 0 rgba(255, 255, 255, .18) !important;
+}
+html body #txModal #transactionTypeToggle.is-income &gt; .liho-fluid-thumb {
+  background: linear-gradient(180deg, rgba(16, 185, 129, .18) 0%, rgba(5, 150, 105, .11) 100%) !important;
+  background-color: rgba(16, 185, 129, .14) !important;
+  border: 1.5px solid rgba(5, 150, 105, .58) !important;
+  box-shadow: 0 4px 14px rgba(5, 150, 105, .18), inset 0 1px 0 rgba(255, 255, 255, .45) !important;
+}
+html body.dark #txModal #transactionTypeToggle.is-income &gt; .liho-fluid-thumb {
+  background: linear-gradient(180deg, rgba(16, 185, 129, .26) 0%, rgba(5, 150, 105, .16) 100%) !important;
+  background-color: rgba(16, 185, 129, .20) !important;
+  border: 1.5px solid rgba(52, 211, 153, .62) !important;
+  box-shadow: 0 4px 14px rgba(5, 150, 105, .28), inset 0 1px 0 rgba(255, 255, 255, .18) !important;
 }
 /* ===== DEBTS &amp; RECEIVABLES CARDS (IMG_0760.png) ===== */
 #view-obligations #debtsList.card {
@@ -12962,23 +13013,38 @@ body.dark .modal.tx-sheet-modal .tx-field-ico { background: color-mix(in srgb, v
 .modal.tx-sheet-modal .tx-amount-divider { width: 1px; height: 34px; background: color-mix(in srgb, var(--text) 12%, transparent); }
 .modal.tx-sheet-modal .tx-calc-pill { width: 38px; height: 38px; border-radius: 13px; border: 1px solid var(--tx-glass-border); background: color-mix(in srgb, var(--tx-accent) 12%, transparent); color: var(--tx-accent); display: grid; place-items: center; cursor: pointer; flex: 0 0 38px; }
 .modal.tx-sheet-modal .tx-calc-pill svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-.modal.tx-sheet-modal .tx-datetime-card { display: grid; grid-template-columns: 1fr 1px 1fr; gap: 10px; align-items: center; padding: 10px 13px!important; }
+.modal.tx-sheet-modal .tx-datetime-card { display: grid; grid-template-columns: minmax(0, 1.4fr) 1px minmax(0, .85fr); gap: 10px; align-items: center; padding: 10px 13px!important; }
 .modal.tx-sheet-modal .tx-dt-col { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .modal.tx-sheet-modal .tx-dt-divider { width: 1px; height: 32px; background: color-mix(in srgb, var(--text) 12%, transparent); }
-.modal.tx-sheet-modal .jalali-date {
-  width: 100%; min-height: 30px!important; padding: 2px 0!important; margin: 0!important;
+.modal.tx-sheet-modal .jalali-date,
+.modal.tx-sheet-modal #taskDateFa {
+  position: static!important;
+  width: 100%!important; min-height: 28px!important; padding: 2px 0!important; margin: 0!important;
   border: 0!important; background: transparent!important; box-shadow: none!important;
-  display: flex!important; align-items: center!important; justify-content: space-between!important;
-  color: var(--text)!important; font-size: 13px!important; font-weight: 800!important; cursor: pointer;
+  display: flex!important; align-items: center!important; justify-content: flex-start!important;
+  color: var(--text)!important; font-size: 12.5px!important; font-weight: 800!important; cursor: pointer;
+}
+.modal.tx-sheet-modal .jalali-date span,
+.modal.tx-sheet-modal #taskDateFa span {
+  position: static!important; transform: none!important; left: auto!important; top: auto!important;
+  width: auto!important; max-width: 100%!important; flex: 1 1 auto!important;
+  white-space: normal!important; overflow: visible!important; text-overflow: clip!important;
+  text-align: right!important; line-height: 1.35!important;
+}
+.modal.tx-sheet-modal .jalali-date svg,
+.modal.tx-sheet-modal .jalali-date b,
+.modal.tx-sheet-modal #taskDateFa svg,
+.modal.tx-sheet-modal #taskDateFa b {
+  display: none!important;
 }
 .modal.tx-sheet-modal .time-picker-control,
 .modal.tx-sheet-modal .task-time-control {
   position: relative; width: 100%; min-height: 28px!important; border: 0!important;
   background: transparent!important; box-shadow: none!important;
-  display: flex!important; align-items: center!important; justify-content: flex-start!important; padding: 0!important;
+  display: flex!important; align-items: center!important; justify-content: center!important; padding: 0!important;
 }
 .modal.tx-sheet-modal .time-picker-display,
-.modal.tx-sheet-modal .task-time-display { font-size: 13px!important; font-weight: 800!important; color: var(--text)!important; padding: 0!important; text-align: right!important; }
+.modal.tx-sheet-modal .task-time-display { width: 100%!important; font-size: 13px!important; font-weight: 800!important; color: var(--text)!important; padding: 0!important; text-align: center!important; }
 .modal.tx-sheet-modal .time-picker-control input[type=&#34;time&#34;],
 .modal.tx-sheet-modal .task-time-control input[type=&#34;time&#34;] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
 .modal.tx-sheet-modal .tx-cta { width: 100%; min-height: 48px; border: 0; border-radius: 18px; background: linear-gradient(135deg, var(--tx-accent), var(--tx-accent2)); color: #fff; font-family: inherit; font-size: 14.5px; font-weight: 900; box-shadow: 0 12px 26px color-mix(in srgb, var(--tx-accent) 36%, transparent); cursor: pointer; }
@@ -13853,6 +13919,7 @@ body.dark .profile-avatar-inner {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 20%;
   display: block;
 }
 .profile-avatar-inner svg {
@@ -13890,23 +13957,31 @@ body.dark .profile-avatar-inner {
   color: var(--text);
 }
 .profile-handle {
-  margin: 3px 0 12px;
+  margin: 4px 0 10px;
   font-size: 12.5px;
   color: var(--muted);
-  direction: ltr;
+  font-weight: 700;
+}
+.profile-hero-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
 }
 .profile-edit-pill {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 18px;
+  gap: 7px;
+  padding: 8px 16px;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, .85);
   background: rgba(255, 255, 255, .72);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   color: var(--text);
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 800;
   font-family: inherit;
   cursor: pointer;
@@ -13916,14 +13991,88 @@ body.dark .profile-edit-pill {
   background: rgba(255, 255, 255, .10);
   border-color: rgba(255, 255, 255, .16);
 }
+.profile-info-glass {
+  position: relative;
+  z-index: 1;
+  border-radius: 22px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  background: rgba(255, 255, 255, .64);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, .82);
+  box-shadow: 0 10px 24px rgba(30, 58, 138, .06);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+body.dark .profile-info-glass {
+  background: rgba(255, 255, 255, .08);
+  border-color: rgba(255, 255, 255, .14);
+}
+.profile-info-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.profile-info-head b {
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--text);
+}
+.profile-info-head button {
+  border: none;
+  background: transparent;
+  color: var(--accent, #5735d7);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+  padding: 2px 6px;
+}
+.profile-info-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(148, 163, 184, .18);
+  font-size: 12px;
+}
+.profile-info-row span {
+  color: var(--muted);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.profile-info-row strong {
+  color: var(--text);
+  font-weight: 800;
+  text-align: left;
+  word-break: break-word;
+}
+.profile-info-bio {
+  padding-top: 8px;
+  border-top: 1px solid rgba(148, 163, 184, .18);
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--text);
+}
+.profile-info-empty {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.7;
+  text-align: center;
+  padding: 6px 4px 2px;
+}
 .profile-stats-glass {
   position: relative;
   z-index: 1;
   display: grid;
   grid-template-columns: 1fr 1fr;
   border-radius: 22px;
-  padding: 14px 10px;
-  margin-bottom: 20px;
+  padding: 6px 8px;
+  margin-bottom: 18px;
   background: rgba(255, 255, 255, .64);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
@@ -13938,20 +14087,88 @@ body.dark .profile-stats-glass {
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: 3px;
+  padding: 10px 6px;
 }
-.profile-stat-col + .profile-stat-col {
-  border-right: 1px solid rgba(148, 163, 184, .28);
+.profile-stat-col:nth-child(2n) {
+  border-right: 1px solid rgba(148, 163, 184, .24);
+}
+.profile-stat-col:nth-child(n+3) {
+  border-top: 1px solid rgba(148, 163, 184, .24);
 }
 .profile-stat-col strong {
-  font-size: 20px;
+  font-size: 17px;
   font-weight: 900;
   color: var(--text);
 }
 .profile-stat-col span {
-  font-size: 11.5px;
+  font-size: 11px;
   color: var(--muted);
   font-weight: 700;
+}
+.avatar-crop-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 6px 0 4px;
+}
+.avatar-crop-circle {
+  position: relative;
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid rgba(255, 255, 255, .92);
+  box-shadow: 0 14px 32px rgba(15, 23, 42, .16), 0 0 0 1px rgba(99, 102, 241, .25);
+  background: linear-gradient(145deg, #e2e8f0, #cbd5e1);
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+}
+.avatar-crop-circle:active {
+  cursor: grabbing;
+}
+body.dark .avatar-crop-circle {
+  background: linear-gradient(145deg, #1e293b, #0f172a);
+  border-color: rgba(255, 255, 255, .24);
+}
+.avatar-crop-circle canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.avatar-crop-hint {
+  font-size: 11.5px;
+  color: var(--muted);
+  text-align: center;
+  margin: 0;
+}
+.avatar-crop-controls {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.avatar-crop-slider-row {
+  display: grid;
+  grid-template-columns: 92px 1fr 44px;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+}
+.avatar-crop-slider-row input[type=&#34;range&#34;] {
+  width: 100%;
+  accent-color: var(--accent, #5735d7);
+  cursor: pointer;
+}
+.avatar-crop-slider-row span:last-child {
+  text-align: left;
+  font-size: 11px;
+  color: var(--muted);
 }
 .profile-activity-head {
   position: relative;
@@ -16566,20 +16783,20 @@ body.dark #txModal .tx-field-ico{
 }
 #txModal .tx-calc-pill:active{transform:scale(.92)}
 #txModal .tx-calc-pill svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-#txModal .tx-cat-section{display:flex;flex-direction:column;gap:8px;padding:2px 0}
+#txModal .tx-cat-section,.modal.tx-sheet-modal .tx-cat-section{display:flex;flex-direction:column;gap:8px;padding:2px 0}
 #txModal .tx-cat-head{display:flex;align-items:center;justify-content:space-between;padding:0 4px}
 #txModal .tx-cat-head span{font-size:12px;font-weight:850;color:var(--text)}
 #txModal .tx-cat-head button{
   border:0;background:transparent;color:var(--tx-accent);
   font:750 11px Vazirmatn,sans-serif;cursor:pointer;padding:2px 6px;
 }
-#txModal #catGrid.cat-grid{
+#txModal #catGrid.cat-grid,.modal.tx-sheet-modal .cat-grid.tx-cat-suggest-grid{
   display:grid!important;
   grid-template-columns:repeat(5,minmax(0,1fr))!important;
   gap:8px!important;
 }
-#txModal #catGrid .cat-choice{position:relative;min-width:0}
-#txModal #catGrid .cat-btn{
+#txModal #catGrid .cat-choice,.modal.tx-sheet-modal .cat-grid.tx-cat-suggest-grid .cat-choice{position:relative;min-width:0}
+#txModal #catGrid .cat-btn,.modal.tx-sheet-modal .cat-grid.tx-cat-suggest-grid .cat-btn{
   width:100%!important;min-height:70px!important;
   padding:8px 3px 9px!important;
   border-radius:17px!important;
@@ -16591,24 +16808,24 @@ body.dark #txModal .tx-field-ico{
   gap:5px!important;
   position:relative;
 }
-#txModal #catGrid .cat-btn .ci{
+#txModal #catGrid .cat-btn .ci,.modal.tx-sheet-modal .cat-grid.tx-cat-suggest-grid .cat-btn .ci{
   width:30px!important;height:30px!important;
   border-radius:10px!important;
   background:transparent!important;box-shadow:none!important;
   color:var(--text)!important;font-size:18px!important;
 }
-#txModal #catGrid .cat-btn.selected{
+#txModal #catGrid .cat-btn.selected,.modal.tx-sheet-modal .cat-grid.tx-cat-suggest-grid .cat-btn.selected{
   background:linear-gradient(155deg,var(--tx-accent),var(--tx-accent2))!important;
   border-color:rgba(255,255,255,.35)!important;
   color:#fff!important;
   box-shadow:0 8px 20px var(--tx-glow),inset 0 1px 0 rgba(255,255,255,.36)!important;
   transform:translateY(-1px);
 }
-#txModal #catGrid .cat-btn.selected .ci{
+#txModal #catGrid .cat-btn.selected .ci,.modal.tx-sheet-modal .cat-grid.tx-cat-suggest-grid .cat-btn.selected .ci{
   background:rgba(255,255,255,.16)!important;
   color:#fff!important;
 }
-#txModal #catGrid .cat-btn.selected::after{
+#txModal #catGrid .cat-btn.selected::after,.modal.tx-sheet-modal .cat-grid.tx-cat-suggest-grid .cat-btn.selected::after{
   content:"";
   position:absolute;bottom:-7px;left:50%;transform:translateX(-50%);
   width:5px;height:5px;border-radius:50%;
@@ -16617,7 +16834,7 @@ body.dark #txModal .tx-field-ico{
 }
 #txModal .tx-datetime-card{
   display:grid!important;
-  grid-template-columns:minmax(0,1.2fr) 1px minmax(0,.85fr);
+  grid-template-columns:minmax(0,1.4fr) 1px minmax(0,.85fr);
   align-items:center;
   gap:10px;
   padding:10px 14px;
@@ -16631,16 +16848,21 @@ body.dark #txModal .tx-field-ico{
   color:var(--text)!important;font-size:12.5px!important;font-weight:800!important;
   text-align:right;cursor:pointer;
 }
+#txModal .tx-dt-col .jalali-date span{
+  position:static!important;transform:none!important;width:auto!important;max-width:100%!important;
+  white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;text-align:right!important;
+}
 #txModal .tx-dt-col .jalali-date svg,
 #txModal .tx-dt-col .jalali-date b{display:none!important}
+#txModal .tx-dt-col:last-child .tx-field-body label{text-align:center!important}
 #txModal .tx-dt-col .time-picker-control{
   position:relative;width:100%;min-height:24px!important;
   border:0!important;background:transparent!important;box-shadow:none!important;
-  padding:0!important;display:flex;align-items:center;justify-content:flex-start;
+  padding:0!important;display:flex!important;align-items:center!important;justify-content:center!important;
 }
 #txModal .tx-dt-col .time-picker-display{
-  padding:0!important;font-size:13.5px!important;font-weight:850!important;
-  color:var(--text)!important;direction:ltr;text-align:right;
+  width:100%!important;padding:0!important;font-size:13.5px!important;font-weight:850!important;
+  color:var(--text)!important;direction:ltr;text-align:center!important;
   font-variant-numeric:tabular-nums;
 }
 #txModal .tx-dt-col #txTime{
@@ -16727,16 +16949,18 @@ body.dark #transferModal .tx-field-ico{background:color-mix(in srgb,var(--tx-acc
 #transferModal .tx-calc-pill{width:38px;height:38px;flex:0 0 38px;border-radius:13px;border:0;background:linear-gradient(135deg,var(--tx-accent),var(--tx-accent2));color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 16px var(--tx-glow)}
 #transferModal .tx-calc-pill.is-soft{background:color-mix(in srgb,var(--tx-accent) 13%,transparent);color:var(--tx-accent);box-shadow:none}
 #transferModal .tx-calc-pill svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-#transferModal .tx-datetime-card{padding:8px 10px!important;gap:0!important}
+#transferModal .tx-datetime-card{display:grid!important;grid-template-columns:minmax(0,1.4fr) 1px minmax(0,.85fr)!important;align-items:center!important;padding:8px 10px!important;gap:0!important}
 #transferModal .tx-dt-half{flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:4px 6px}
 #transferModal .tx-dt-divider{width:1px;align-self:stretch;margin:4px 2px;background:color-mix(in srgb,var(--text) 12%,transparent)}
 #transferModal .tx-dt-half .jalali-date,
 #transferModal .tx-dt-half .time-picker-control{width:100%!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
-#transferModal .tx-dt-half .jalali-date{justify-content:flex-start!important;gap:4px!important;font-size:13px!important;font-weight:850!important;color:var(--text)!important}
+#transferModal .tx-dt-half .jalali-date{justify-content:flex-start!important;gap:4px!important;font-size:12.5px!important;font-weight:850!important;color:var(--text)!important}
+#transferModal .tx-dt-half .jalali-date span{position:static!important;transform:none!important;width:auto!important;max-width:100%!important;white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;text-align:right!important}
 #transferModal .tx-dt-half .jalali-date svg,
 #transferModal .tx-dt-half .jalali-date b{display:none!important}
-#transferModal .tx-dt-half .time-picker-control{display:flex!important;align-items:center!important;justify-content:flex-start!important;position:relative!important}
-#transferModal .tx-dt-half .time-picker-display{font-size:13.5px!important;font-weight:850!important;color:var(--text)!important;padding:0!important;border:0!important;background:transparent!important;min-height:0!important}
+#transferModal .tx-dt-half:last-child .tx-field-body label{text-align:center!important}
+#transferModal .tx-dt-half .time-picker-control{display:flex!important;align-items:center!important;justify-content:center!important;position:relative!important}
+#transferModal .tx-dt-half .time-picker-display{width:100%!important;font-size:13.5px!important;font-weight:850!important;color:var(--text)!important;padding:0!important;border:0!important;background:transparent!important;min-height:0!important;text-align:center!important}
 #transferModal .tx-dt-half input[type="time"]{position:absolute!important;inset:0!important;opacity:0!important;cursor:pointer!important}
 #transferModal #trSaveButton.btn-primary{position:sticky;bottom:0;z-index:3;min-height:52px!important;margin:4px 0 0!important;border-radius:999px!important;border:1px solid rgba(255,255,255,.28)!important;background:linear-gradient(135deg,var(--tx-accent),var(--tx-accent2))!important;color:#fff!important;font-size:15px!important;font-weight:900!important;box-shadow:0 12px 28px var(--tx-glow),inset 0 1px 0 rgba(255,255,255,.35)!important}
 #transferModal #trSaveButton.btn-primary:active{transform:scale(.98)}
@@ -16794,14 +17018,17 @@ body.dark #view-tx .tx-ledger-summary{background:rgba(255,255,255,.03);border-co
 #view-tx .tx-ledger-sum-val.out{color:#ef4444}
 #view-tx .tx-ledger-sum-lbl{font-size:11px;font-weight:750;color:var(--muted)}
 #view-tx #allTx.card{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important}
-#view-tx #allTx{position:relative;display:flex;flex-direction:column;gap:6px;padding-right:18px!important;overflow:visible!important}
-#view-tx #allTx::before{content:'';display:block!important;position:absolute;right:6px;top:14px;bottom:14px;width:2px;border-radius:2px;background:color-mix(in srgb,var(--theme-accent,var(--liho-accent,#7c3aed)) 22%,transparent);pointer-events:none}
+#view-tx #allTx{position:relative;display:flex;flex-direction:column;gap:6px;padding-right:0!important;overflow:visible!important}
+#view-tx #allTx::before{display:none!important}
 #view-tx #allTx.is-empty{padding-right:0!important}
 #view-tx #allTx.is-empty::before{display:none!important}
-#view-tx #allTx .tx{--tx-cat-color:var(--theme-accent,var(--liho-accent,#7c3aed));position:relative;display:flex;flex-wrap:nowrap;align-items:center;gap:8px;margin:0!important;padding:7px 9px!important;border-radius:13px!important;border:1.5px solid color-mix(in srgb,var(--tx-cat-color) 32%,transparent)!important;background:linear-gradient(135deg,color-mix(in srgb,var(--tx-cat-color) 16%,#ffffff),color-mix(in srgb,var(--tx-cat-color) 9%,#ffffff))!important;box-shadow:0 4px 12px color-mix(in srgb,var(--tx-cat-color) 14%,rgba(15,23,42,.04))!important;cursor:pointer;transition:transform .12s ease,box-shadow .18s ease;overflow:visible!important}
-body.dark #view-tx #allTx .tx{background:linear-gradient(135deg,color-mix(in srgb,var(--tx-cat-color) 14%,#1E1F24),#1E1F24)!important;border-color:color-mix(in srgb,var(--tx-cat-color) 28%,rgba(255,255,255,.08))!important;box-shadow:0 4px 14px rgba(0,0,0,.34)!important}
+#view-tx #allTx .tx{--tx-cat-color:var(--theme-accent,var(--liho-accent,#7c3aed));position:relative;display:flex;flex-direction:column;align-items:stretch;gap:6px;margin:0!important;padding:8px 10px 7px!important;border-radius:13px!important;border:1.5px solid color-mix(in srgb,var(--tx-cat-color) 32%,transparent)!important;border-right:5px solid var(--tx-cat-color)!important;background:linear-gradient(135deg,color-mix(in srgb,var(--tx-cat-color) 16%,#ffffff),color-mix(in srgb,var(--tx-cat-color) 9%,#ffffff))!important;box-shadow:0 4px 12px color-mix(in srgb,var(--tx-cat-color) 14%,rgba(15,23,42,.04))!important;cursor:pointer;transition:transform .12s ease,box-shadow .18s ease;overflow:hidden!important}
+body.dark #view-tx #allTx .tx{background:linear-gradient(135deg,color-mix(in srgb,var(--tx-cat-color) 14%,#1E1F24),#1E1F24)!important;border-color:color-mix(in srgb,var(--tx-cat-color) 28%,rgba(255,255,255,.08))!important;border-right:5px solid var(--tx-cat-color)!important;box-shadow:0 4px 14px rgba(0,0,0,.34)!important}
 #view-tx #allTx .tx:active{transform:scale(.99)}
-#view-tx #allTx .tx::before{content:'';position:absolute;right:-16px;top:50%;transform:translateY(-50%);width:8px;height:8px;border-radius:999px;background:var(--tx-cat-color);box-shadow:0 0 0 3px color-mix(in srgb,var(--tx-cat-color) 24%,transparent),0 0 8px var(--tx-cat-color);z-index:2}
+#view-tx #allTx .tx::before{display:none!important}
+#view-tx #allTx .tx .tx-main-row{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;width:100%}
+#view-tx #allTx .tx .tx-footer-row{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding-top:5px;border-top:1px solid color-mix(in srgb,var(--tx-cat-color) 20%,transparent)}
+body.dark #view-tx #allTx .tx .tx-footer-row{border-top-color:color-mix(in srgb,var(--tx-cat-color) 24%,rgba(255,255,255,.08))}
 #view-tx #allTx .tx .tx-icon{width:32px;height:32px;border-radius:9px!important;flex:0 0 32px;background:color-mix(in srgb,var(--tx-cat-color) 24%,#ffffff)!important;color:var(--tx-cat-color)!important;border:1px solid color-mix(in srgb,var(--tx-cat-color) 28%,transparent)!important}
 body.dark #view-tx #allTx .tx .tx-icon{background:color-mix(in srgb,var(--tx-cat-color) 22%,#16171B)!important;color:color-mix(in srgb,var(--tx-cat-color) 92%,#ffffff)!important;border:1px solid color-mix(in srgb,var(--tx-cat-color) 32%,transparent)!important}
 #view-tx #allTx .tx .tx-info{display:flex;flex-direction:column;gap:1px;min-width:0}
@@ -16809,11 +17036,10 @@ body.dark #view-tx #allTx .tx .tx-icon{background:color-mix(in srgb,var(--tx-cat
 body.dark #view-tx #allTx .tx .tx-title{color:#F8FAFC!important}
 #view-tx #allTx .tx .tx-date{font-size:9.8px;margin-top:0;font-weight:750;line-height:1.35;color:color-mix(in srgb,var(--tx-cat-color) 88%,#1e293b)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 body.dark #view-tx #allTx .tx .tx-date{color:color-mix(in srgb,var(--tx-cat-color) 90%,#ffffff)!important}
-.tx .tx-subdate{font-size:9.2px;font-weight:700;line-height:1.35;color:color-mix(in srgb,var(--tx-cat-color,var(--text)) 64%,var(--muted,#64748b));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx .tx-subdate{font-size:9.5px;font-weight:700;line-height:1.35;color:color-mix(in srgb,var(--tx-cat-color,var(--text)) 68%,var(--muted,#64748b));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 body.dark .tx .tx-subdate{color:rgba(226,232,240,.68)}
-.tx .tx-amount-col{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:2px;flex-shrink:0;text-align:left}
-#view-tx #allTx .tx .tx-amount{font-size:12px;font-weight:900;line-height:1.3}
-.tx .tx-subtime{font-size:9.2px;font-weight:700;line-height:1.35;color:color-mix(in srgb,var(--tx-cat-color,var(--text)) 64%,var(--muted,#64748b));white-space:nowrap}
+#view-tx #allTx .tx .tx-amount{font-size:12px;font-weight:900;line-height:1.3;flex-shrink:0}
+.tx .tx-subtime{font-size:9.5px;font-weight:700;line-height:1.35;color:color-mix(in srgb,var(--tx-cat-color,var(--text)) 68%,var(--muted,#64748b));white-space:nowrap;margin-right:auto}
 body.dark .tx .tx-subtime{color:rgba(226,232,240,.68)}
 #view-tx .tx-ledger-pager{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:14px;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--text) 8%,transparent)}
 #view-tx .tx-ledger-pager-txt{font-size:12.5px;font-weight:850;color:var(--text)}
@@ -16993,6 +17219,30 @@ html body.dark #txModal #transactionTypeToggle > button.in.active,
 html body.dark #txModal #transactionTypeToggle > button.in.active .fl-label {
   color: #6EE7B7 !important;
   -webkit-text-fill-color: #6EE7B7 !important;
+}
+html body #txModal #transactionTypeToggle.is-expense > .liho-fluid-thumb {
+  background: linear-gradient(180deg, rgba(244, 63, 94, .18) 0%, rgba(225, 29, 72, .11) 100%) !important;
+  background-color: rgba(244, 63, 94, .14) !important;
+  border: 1.5px solid rgba(225, 29, 72, .58) !important;
+  box-shadow: 0 4px 14px rgba(225, 29, 72, .18), inset 0 1px 0 rgba(255, 255, 255, .45) !important;
+}
+html body.dark #txModal #transactionTypeToggle.is-expense > .liho-fluid-thumb {
+  background: linear-gradient(180deg, rgba(244, 63, 94, .26) 0%, rgba(225, 29, 72, .16) 100%) !important;
+  background-color: rgba(244, 63, 94, .20) !important;
+  border: 1.5px solid rgba(251, 113, 133, .62) !important;
+  box-shadow: 0 4px 14px rgba(225, 29, 72, .28), inset 0 1px 0 rgba(255, 255, 255, .18) !important;
+}
+html body #txModal #transactionTypeToggle.is-income > .liho-fluid-thumb {
+  background: linear-gradient(180deg, rgba(16, 185, 129, .18) 0%, rgba(5, 150, 105, .11) 100%) !important;
+  background-color: rgba(16, 185, 129, .14) !important;
+  border: 1.5px solid rgba(5, 150, 105, .58) !important;
+  box-shadow: 0 4px 14px rgba(5, 150, 105, .18), inset 0 1px 0 rgba(255, 255, 255, .45) !important;
+}
+html body.dark #txModal #transactionTypeToggle.is-income > .liho-fluid-thumb {
+  background: linear-gradient(180deg, rgba(16, 185, 129, .26) 0%, rgba(5, 150, 105, .16) 100%) !important;
+  background-color: rgba(16, 185, 129, .20) !important;
+  border: 1.5px solid rgba(52, 211, 153, .62) !important;
+  box-shadow: 0 4px 14px rgba(5, 150, 105, .28), inset 0 1px 0 rgba(255, 255, 255, .18) !important;
 }
 /* ===== DEBTS & RECEIVABLES CARDS (IMG_0760.png) ===== */
 #view-obligations #debtsList.card {
@@ -17329,23 +17579,38 @@ body.dark .modal.tx-sheet-modal .tx-field-ico { background: color-mix(in srgb, v
 .modal.tx-sheet-modal .tx-amount-divider { width: 1px; height: 34px; background: color-mix(in srgb, var(--text) 12%, transparent); }
 .modal.tx-sheet-modal .tx-calc-pill { width: 38px; height: 38px; border-radius: 13px; border: 1px solid var(--tx-glass-border); background: color-mix(in srgb, var(--tx-accent) 12%, transparent); color: var(--tx-accent); display: grid; place-items: center; cursor: pointer; flex: 0 0 38px; }
 .modal.tx-sheet-modal .tx-calc-pill svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-.modal.tx-sheet-modal .tx-datetime-card { display: grid; grid-template-columns: 1fr 1px 1fr; gap: 10px; align-items: center; padding: 10px 13px!important; }
+.modal.tx-sheet-modal .tx-datetime-card { display: grid; grid-template-columns: minmax(0, 1.4fr) 1px minmax(0, .85fr); gap: 10px; align-items: center; padding: 10px 13px!important; }
 .modal.tx-sheet-modal .tx-dt-col { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .modal.tx-sheet-modal .tx-dt-divider { width: 1px; height: 32px; background: color-mix(in srgb, var(--text) 12%, transparent); }
-.modal.tx-sheet-modal .jalali-date {
-  width: 100%; min-height: 30px!important; padding: 2px 0!important; margin: 0!important;
+.modal.tx-sheet-modal .jalali-date,
+.modal.tx-sheet-modal #taskDateFa {
+  position: static!important;
+  width: 100%!important; min-height: 28px!important; padding: 2px 0!important; margin: 0!important;
   border: 0!important; background: transparent!important; box-shadow: none!important;
-  display: flex!important; align-items: center!important; justify-content: space-between!important;
-  color: var(--text)!important; font-size: 13px!important; font-weight: 800!important; cursor: pointer;
+  display: flex!important; align-items: center!important; justify-content: flex-start!important;
+  color: var(--text)!important; font-size: 12.5px!important; font-weight: 800!important; cursor: pointer;
+}
+.modal.tx-sheet-modal .jalali-date span,
+.modal.tx-sheet-modal #taskDateFa span {
+  position: static!important; transform: none!important; left: auto!important; top: auto!important;
+  width: auto!important; max-width: 100%!important; flex: 1 1 auto!important;
+  white-space: normal!important; overflow: visible!important; text-overflow: clip!important;
+  text-align: right!important; line-height: 1.35!important;
+}
+.modal.tx-sheet-modal .jalali-date svg,
+.modal.tx-sheet-modal .jalali-date b,
+.modal.tx-sheet-modal #taskDateFa svg,
+.modal.tx-sheet-modal #taskDateFa b {
+  display: none!important;
 }
 .modal.tx-sheet-modal .time-picker-control,
 .modal.tx-sheet-modal .task-time-control {
   position: relative; width: 100%; min-height: 28px!important; border: 0!important;
   background: transparent!important; box-shadow: none!important;
-  display: flex!important; align-items: center!important; justify-content: flex-start!important; padding: 0!important;
+  display: flex!important; align-items: center!important; justify-content: center!important; padding: 0!important;
 }
 .modal.tx-sheet-modal .time-picker-display,
-.modal.tx-sheet-modal .task-time-display { font-size: 13px!important; font-weight: 800!important; color: var(--text)!important; padding: 0!important; text-align: right!important; }
+.modal.tx-sheet-modal .task-time-display { width: 100%!important; font-size: 13px!important; font-weight: 800!important; color: var(--text)!important; padding: 0!important; text-align: center!important; }
 .modal.tx-sheet-modal .time-picker-control input[type="time"],
 .modal.tx-sheet-modal .task-time-control input[type="time"] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
 .modal.tx-sheet-modal .tx-cta { width: 100%; min-height: 48px; border: 0; border-radius: 18px; background: linear-gradient(135deg, var(--tx-accent), var(--tx-accent2)); color: #fff; font-family: inherit; font-size: 14.5px; font-weight: 900; box-shadow: 0 12px 26px color-mix(in srgb, var(--tx-accent) 36%, transparent); cursor: pointer; }
@@ -18220,6 +18485,7 @@ body.dark .profile-avatar-inner {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 20%;
   display: block;
 }
 .profile-avatar-inner svg {
@@ -18257,23 +18523,31 @@ body.dark .profile-avatar-inner {
   color: var(--text);
 }
 .profile-handle {
-  margin: 3px 0 12px;
+  margin: 4px 0 10px;
   font-size: 12.5px;
   color: var(--muted);
-  direction: ltr;
+  font-weight: 700;
+}
+.profile-hero-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
 }
 .profile-edit-pill {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 18px;
+  gap: 7px;
+  padding: 8px 16px;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, .85);
   background: rgba(255, 255, 255, .72);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   color: var(--text);
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 800;
   font-family: inherit;
   cursor: pointer;
@@ -18283,14 +18557,88 @@ body.dark .profile-edit-pill {
   background: rgba(255, 255, 255, .10);
   border-color: rgba(255, 255, 255, .16);
 }
+.profile-info-glass {
+  position: relative;
+  z-index: 1;
+  border-radius: 22px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  background: rgba(255, 255, 255, .64);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, .82);
+  box-shadow: 0 10px 24px rgba(30, 58, 138, .06);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+body.dark .profile-info-glass {
+  background: rgba(255, 255, 255, .08);
+  border-color: rgba(255, 255, 255, .14);
+}
+.profile-info-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.profile-info-head b {
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--text);
+}
+.profile-info-head button {
+  border: none;
+  background: transparent;
+  color: var(--accent, #5735d7);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+  padding: 2px 6px;
+}
+.profile-info-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(148, 163, 184, .18);
+  font-size: 12px;
+}
+.profile-info-row span {
+  color: var(--muted);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.profile-info-row strong {
+  color: var(--text);
+  font-weight: 800;
+  text-align: left;
+  word-break: break-word;
+}
+.profile-info-bio {
+  padding-top: 8px;
+  border-top: 1px solid rgba(148, 163, 184, .18);
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--text);
+}
+.profile-info-empty {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.7;
+  text-align: center;
+  padding: 6px 4px 2px;
+}
 .profile-stats-glass {
   position: relative;
   z-index: 1;
   display: grid;
   grid-template-columns: 1fr 1fr;
   border-radius: 22px;
-  padding: 14px 10px;
-  margin-bottom: 20px;
+  padding: 6px 8px;
+  margin-bottom: 18px;
   background: rgba(255, 255, 255, .64);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
@@ -18305,20 +18653,88 @@ body.dark .profile-stats-glass {
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: 3px;
+  padding: 10px 6px;
 }
-.profile-stat-col + .profile-stat-col {
-  border-right: 1px solid rgba(148, 163, 184, .28);
+.profile-stat-col:nth-child(2n) {
+  border-right: 1px solid rgba(148, 163, 184, .24);
+}
+.profile-stat-col:nth-child(n+3) {
+  border-top: 1px solid rgba(148, 163, 184, .24);
 }
 .profile-stat-col strong {
-  font-size: 20px;
+  font-size: 17px;
   font-weight: 900;
   color: var(--text);
 }
 .profile-stat-col span {
-  font-size: 11.5px;
+  font-size: 11px;
   color: var(--muted);
   font-weight: 700;
+}
+.avatar-crop-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 6px 0 4px;
+}
+.avatar-crop-circle {
+  position: relative;
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid rgba(255, 255, 255, .92);
+  box-shadow: 0 14px 32px rgba(15, 23, 42, .16), 0 0 0 1px rgba(99, 102, 241, .25);
+  background: linear-gradient(145deg, #e2e8f0, #cbd5e1);
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+}
+.avatar-crop-circle:active {
+  cursor: grabbing;
+}
+body.dark .avatar-crop-circle {
+  background: linear-gradient(145deg, #1e293b, #0f172a);
+  border-color: rgba(255, 255, 255, .24);
+}
+.avatar-crop-circle canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.avatar-crop-hint {
+  font-size: 11.5px;
+  color: var(--muted);
+  text-align: center;
+  margin: 0;
+}
+.avatar-crop-controls {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.avatar-crop-slider-row {
+  display: grid;
+  grid-template-columns: 92px 1fr 44px;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+}
+.avatar-crop-slider-row input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent, #5735d7);
+  cursor: pointer;
+}
+.avatar-crop-slider-row span:last-child {
+  text-align: left;
+  font-size: 11px;
+  color: var(--muted);
 }
 .profile-activity-head {
   position: relative;
@@ -19342,9 +19758,13 @@ body.dark .profile-activity-pill {
           <span class="profile-avatar-cam" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8a2 2 0 0 1 2-2h2l1.5-2h5L16 6h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"></path><circle cx="12" cy="12.5" r="3"></circle></svg></span>
         </button>
         <h3 class="profile-name" id="profileDisplayName">کاربر لیهو</h3>
-        <p class="profile-handle" id="profileHandle">@liho</p>
-        <button type="button" class="profile-edit-pill" onclick="editProfileInfo()">✏️ <span>|</span> ویرایش پروفایل</button>
+        <p class="profile-handle" id="profileHandle" style="display:none"></p>
+        <div class="profile-hero-actions">
+          <button type="button" class="profile-edit-pill" onclick="openProfileEditModal()">✏️ <span>|</span> ویرایش مشخصات</button>
+          <button type="button" class="profile-edit-pill" id="profileAdjustPhotoBtn" onclick="openProfilePhotoCropModal()" style="display:none">🖼️ <span>|</span> تنظیم کادر عکس</button>
+        </div>
       </div>
+      <div class="profile-info-glass" id="profileInfoCard"></div>
       <div class="profile-stats-glass">
         <div class="profile-stat-col">
           <strong class="num" id="profileStatTxCount">۰</strong>
@@ -19353,6 +19773,14 @@ body.dark .profile-activity-pill {
         <div class="profile-stat-col">
           <strong class="num" id="profileStatAccCount">۰</strong>
           <span>حساب‌ها</span>
+        </div>
+        <div class="profile-stat-col">
+          <strong class="num" id="profileStatTotalBal">۰</strong>
+          <span>موجودی کل (تومان)</span>
+        </div>
+        <div class="profile-stat-col">
+          <strong class="num" id="profileStatGoalsCount">۰</strong>
+          <span>اهداف پس‌انداز</span>
         </div>
       </div>
       <div class="profile-activity-head">
@@ -19778,9 +20206,21 @@ body.dark .profile-activity-pill {
     </div>
 
     <div class="tx-import-row" id="txImportRow">
-      <button type="button" class="btn-secondary sms-import-btn" onclick="closeModal(&#39;txModal&#39;);openSmsModal()"><span class="sms-import-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H8l-4 3zM8 9h8m-8 4h5"></path></svg></span><span><b>از پیامک</b><small>تشخیص خودکار</small></span></button>
+      <button type="button" class="btn-secondary sms-import-btn" onclick="toggleTxSmsBox()"><span class="sms-import-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H8l-4 3zM8 9h8m-8 4h5"></path></svg></span><span><b>از پیامک</b><small>تشخیص خودکار</small></span></button>
       <button type="button" class="btn-secondary sms-import-btn" onclick="document.getElementById(&#39;txReceiptFile&#39;).click()"><span class="sms-import-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"></rect><circle cx="12" cy="12" r="3.5"></circle><path d="M8 5l1.5-2h5L16 5"></path></svg></span><span><b>از عکس رسید</b><small>همراه بانک / فیش</small></span></button>
       <input type="file" id="txReceiptFile" accept="image/*" style="display:none" onchange="handleTxReceiptUpload(event)">
+    </div>
+
+    <div id="txSmsBox" style="display:none;padding:10px 12px;border-radius:18px;border:1px solid var(--tx-glass-border);background:var(--tx-glass);box-shadow:var(--tx-glass-shadow)">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px">
+        <b style="font-size:12px;color:var(--text)">📩 متن پیامک بانکی</b>
+        <div style="display:flex;align-items:center;gap:6px">
+          <button type="button" onclick="pasteSmsToTx()" style="font-size:11px;padding:4px 9px;border-radius:9px;border:1px solid var(--tx-glass-border);background:color-mix(in srgb,var(--tx-accent) 12%,transparent);color:var(--tx-accent);font-weight:750;cursor:pointer">📋 چسباندن</button>
+          <button type="button" onclick="toggleTxSmsBox(false)" aria-label="بستن کادر پیامک" style="background:none;border:none;color:var(--muted);font-size:18px;line-height:1;cursor:pointer;padding:2px 6px">×</button>
+        </div>
+      </div>
+      <textarea id="txSmsText" rows="3" placeholder="پیامک بانک را اینجا بچسبان تا مبلغ، نوع، کارمزد و زمان خودکار پر شود؛ سپس دسته را با آیکن انتخاب کن…" oninput="applySmsToTx(this.value)" onpaste="setTimeout(()=&gt;applySmsToTx(this.value),60)" style="width:100%;font-size:11.5px;padding:8px 10px;border-radius:12px;border:1px solid var(--tx-glass-border);background:var(--bg,transparent);color:var(--text);resize:none"></textarea>
+      <div id="txSmsStatus" style="font-size:11px;color:var(--muted);margin-top:5px;line-height:1.5"></div>
     </div>
 
     <div id="txReceiptBox" style="display:none;padding:10px;border-radius:16px;border:1px solid var(--tx-glass-border);background:var(--tx-glass)">
@@ -19828,11 +20268,14 @@ body.dark .profile-activity-pill {
     </div>
 
     <div class="tx-cat-section">
-      <div class="tx-cat-head">
-        <span>دسته‌بندی</span>
-        <button type="button" onclick="openCategoryModal(txType)">＋ دسته جدید</button>
+      <div class="tx-card-field tx-cat-field">
+        <div class="tx-field-ico" id="txCatSelectedIco"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"></path></svg></div>
+        <div class="tx-field-body">
+          <label for="txCatSearch">دسته‌بندی</label>
+          <input type="text" id="txCatSearch" placeholder="نام دسته را بنویسید (مثلاً غذا، کافه، خرید…)" autocomplete="off" onfocus="openTxCatSuggest()" oninput="onTxCatSearchInput(this.value)">
+        </div>
       </div>
-      <div class="cat-grid" id="catGrid"></div>
+      <div class="cat-grid" id="catGrid" style="display:none"></div>
     </div>
 
     <div class="tx-card-field tx-datetime-card">
@@ -20065,7 +20508,17 @@ body.dark .profile-activity-pill {
   <div class="field"><label>نوع</label><select id="recType" onchange="renderRecurringCategoryOptions()"><option value="out">هزینه</option><option value="in">درآمد</option></select></div>
   <div class="field"><label>عنوان</label><input type="text" id="recTitle" placeholder="مثلاً اجارهٔ خانه"></div>
   <div class="field"><label>مبلغ (تومان)</label><input type="text" class="money-input" id="recAmount" inputmode="numeric" oninput="formatMoneyInput(this)"></div>
-  <div class="field"><label>دسته‌بندی</label><select id="recCategory"></select></div>
+  <div class="tx-cat-section">
+    <div class="tx-card-field tx-cat-field">
+      <div class="tx-field-ico" id="recCatSelectedIco"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"></path></svg></div>
+      <div class="tx-field-body">
+        <label for="recCatSearch">دسته‌بندی</label>
+        <input type="text" id="recCatSearch" placeholder="نام دسته را بنویسید (مثلاً غذا، کافه، خرید…)" autocomplete="off" onfocus="openSharedCatSuggest(&#39;rec&#39;)" oninput="onSharedCatSearchInput(&#39;rec&#39;,this.value)">
+        <input type="hidden" id="recCategory">
+      </div>
+    </div>
+    <div class="cat-grid tx-cat-suggest-grid" id="recCatGrid" style="display:none"></div>
+  </div>
   <div class="field"><label>حساب</label><select id="recAccount"></select><small class="account-option-hint">نام حساب   موجودی فعلی</small></div>
   <div class="field"><label>تناوب</label><select id="recFrequency"><option value="weekly">هفتگی</option><option value="monthly" selected>ماهانه</option><option value="yearly">سالانه</option></select></div>
   <div class="field"><label>اولین موعد (شمسی)</label><input type="hidden" id="recDate"><button type="button" class="jalali-date" id="recDateFa" onclick="openJalaliPicker(&#39;recDate&#39;)"><span>انتخاب تاریخ شمسی</span><b>‹</b></button></div>
@@ -20087,7 +20540,17 @@ body.dark .profile-activity-pill {
     <div class="sms-preview" id="smsPreviewText"></div>
     <div class="field"><label id="smsAmountLabel">مبلغ تشخیص‌داده‌شده (تومان) — قابل اصلاح</label><input type="text" class="money-input" id="smsAmount" inputmode="numeric" oninput="formatSmsAmountInput(this);syncSmsFeePreview()"></div>
     <div class="field"><label id="smsFeeLabel">کارمزد انتقال / کارت به کارت (تومان) — اختیاری</label><input type="text" class="money-input" id="smsFee" inputmode="numeric" placeholder="۰ (در صورت نبودن خالی بگذار)" oninput="formatSmsAmountInput(this);syncSmsFeePreview()"><small class="account-option-hint" id="smsFeeHint">در صورت وارد کردن کارمزد، به عنوان هزینهٔ جداگانه ثبت می‌شود تا موجودی با بانک دقیق بماند.</small></div><div class="field"><label>تاریخ ثبت (شمسی)</label><input type="hidden" id="smsDate"><button type="button" class="jalali-date" id="smsDateFa" onclick="openJalaliPicker(&#39;smsDate&#39;)"><span>انتخاب تاریخ شمسی</span><b>‹</b></button></div><div class="field"><label for="smsTime">ساعت ثبت</label><div class="time-picker-control"><span id="smsTimeDisplay" class="time-picker-display">انتخاب ساعت</span><input type="time" id="smsTime" dir="ltr" aria-label="ساعت ثبت" oninput="syncTimePickerDisplay(&#39;smsTime&#39;,this.value)" onchange="syncTimePickerDisplay(&#39;smsTime&#39;,this.value)"></div><small style="display:block;color:var(--muted);font-size:10px;margin-top:4px">اگر ساعت در متن پیامک نبود، آن را اینجا دستی وارد کن.</small></div>
-    <div class="field"><label>دسته‌بندی</label><select id="smsCategory" onchange="syncSmsTitleHint()"><option value>اول دسته را انتخاب کن</option></select></div>
+    <div class="tx-cat-section">
+      <div class="tx-card-field tx-cat-field">
+        <div class="tx-field-ico" id="smsCatSelectedIco"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"></path></svg></div>
+        <div class="tx-field-body">
+          <label for="smsCatSearch">دسته‌بندی</label>
+          <input type="text" id="smsCatSearch" placeholder="نام دسته را بنویسید (مثلاً غذا، کافه، خرید…)" autocomplete="off" onfocus="openSharedCatSuggest(&#39;sms&#39;)" oninput="onSharedCatSearchInput(&#39;sms&#39;,this.value)">
+          <input type="hidden" id="smsCategory">
+        </div>
+      </div>
+      <div class="cat-grid tx-cat-suggest-grid" id="smsCatGrid" style="display:none"></div>
+    </div>
     <div class="field"><label>عنوان (اختیاری)</label><input type="text" id="smsTitle" maxlength="60" placeholder="بابت چه بوده؟"><small class="account-option-hint" id="smsTitleHint">کنار نام دسته در لیست تراکنش‌ها نشان داده می‌شود.</small></div>
     <div class="field"><label>حساب</label><select id="smsAccount" onchange="syncSmsAmountUI()"></select><small class="account-option-hint">نام حساب   موجودی فعلی</small></div>
     <button class="tx-cta" onclick="confirmSms()">ادامه و ثبت تراکنش ✓</button>
@@ -20111,7 +20574,17 @@ body.dark .profile-activity-pill {
       <circle cx="60" cy="32" r="5" fill="var(--tx-accent)"></circle>
     </svg>
   </div>
-  <div class="field"><label>دسته</label><select id="budgetCat"></select></div>
+  <div class="tx-cat-section">
+    <div class="tx-card-field tx-cat-field">
+      <div class="tx-field-ico" id="budgetCatSelectedIco"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"></path></svg></div>
+      <div class="tx-field-body">
+        <label for="budgetCatSearch">دسته</label>
+        <input type="text" id="budgetCatSearch" placeholder="نام دسته را بنویسید (مثلاً غذا، کافه، خرید…)" autocomplete="off" onfocus="openSharedCatSuggest(&#39;budget&#39;)" oninput="onSharedCatSearchInput(&#39;budget&#39;,this.value)">
+        <input type="hidden" id="budgetCat">
+      </div>
+    </div>
+    <div class="cat-grid tx-cat-suggest-grid" id="budgetCatGrid" style="display:none"></div>
+  </div>
   <div class="field"><label>سقف ماهانه (تومان)</label><input type="text" class="money-input" id="budgetAmount" inputmode="numeric" oninput="formatMoneyInput(this)" placeholder="مثلاً ۳۰۰۰۰۰۰"></div>
   <button class="tx-cta" onclick="saveBudget()">ذخیره ✓</button>
   <button class="tx-cancel-btn" onclick="closeModal(&#39;budgetModal&#39;)">انصراف</button>
@@ -20476,6 +20949,67 @@ body.dark .profile-activity-pill {
   </div>
   <button type="button" class="btn-secondary" style="margin-top:8px" onclick="closeModal(&#39;backupPasteModal&#39;)">بستن</button>
 </div></div>
+<div class="modal-overlay" id="profileEditModal" onclick="if(event.target===this)closeModal(&#39;profileEditModal&#39;)"><div class="modal tx-sheet-modal" onclick="event.stopPropagation()">
+  <div class="modal-head"><b>ویرایش مشخصات فردی</b></div>
+  <div class="tx-card-field">
+    <span class="tx-field-label">نام و نام خانوادگی</span>
+    <input type="text" id="profEditName" placeholder="مثلاً مریم رضایی">
+  </div>
+  <div class="tx-card-field">
+    <span class="tx-field-label">عنوان یا شغل (اختیاری)</span>
+    <input type="text" id="profEditTitle" placeholder="مثلاً طراح محصول / فریلنسر">
+  </div>
+  <div class="tx-card-field">
+    <span class="tx-field-label">شماره موبایل</span>
+    <input type="tel" id="profEditPhone" dir="ltr" placeholder="09120000000">
+  </div>
+  <div class="tx-card-field">
+    <span class="tx-field-label">ایمیل</span>
+    <input type="email" id="profEditEmail" dir="ltr" placeholder="name@example.com">
+  </div>
+  <div class="tx-card-field">
+    <span class="tx-field-label">درباره من / یادداشت</span>
+    <input type="text" id="profEditBio" placeholder="توضیح کوتاه درباره خودت یا اهداف مالی...">
+  </div>
+  <div style="display:flex;gap:8px;margin-top:12px">
+    <button type="button" class="btn-secondary" style="flex:1;margin:0" onclick="closeModal(&#39;profileEditModal&#39;)">انصراف</button>
+    <button type="button" class="btn-primary" style="flex:1.4;margin:0" onclick="saveProfileEdit()">ذخیره مشخصات</button>
+  </div>
+</div></div>
+<div class="modal-overlay" id="profilePhotoCropModal" onclick="if(event.target===this)closeModal(&#39;profilePhotoCropModal&#39;)"><div class="modal tx-sheet-modal" onclick="event.stopPropagation()">
+  <div class="modal-head"><b>تنظیم کادر عکس پروفایل</b></div>
+  <div class="avatar-crop-stage">
+    <div class="avatar-crop-circle" id="avatarCropCircle">
+      <canvas id="avatarCropCanvas" width="210" height="210"></canvas>
+    </div>
+    <p class="avatar-crop-hint">عکس را بکشید یا با نوارهای زیر کادر و بزرگنمایی را تنظیم کنید</p>
+    <div class="avatar-crop-controls">
+      <label class="avatar-crop-slider-row">
+        <span>بزرگنمایی</span>
+        <input type="range" id="avatarCropZoom" min="1" max="2.8" step="0.02" value="1" oninput="onAvatarCropSlider()">
+        <span id="avatarCropZoomVal">۱.۰×</span>
+      </label>
+      <label class="avatar-crop-slider-row">
+        <span>بالا / پایین</span>
+        <input type="range" id="avatarCropY" min="-100" max="100" step="1" value="0" oninput="onAvatarCropSlider()">
+        <span id="avatarCropYVal">۰٪</span>
+      </label>
+      <label class="avatar-crop-slider-row">
+        <span>چپ / راست</span>
+        <input type="range" id="avatarCropX" min="-100" max="100" step="1" value="0" oninput="onAvatarCropSlider()">
+        <span id="avatarCropXVal">۰٪</span>
+      </label>
+    </div>
+  </div>
+  <div style="display:flex;gap:8px;margin-top:12px">
+    <button type="button" class="btn-secondary" style="flex:1;margin:0" onclick="document.getElementById(&#39;profilePhotoInput&#39;)?.click()">انتخاب عکس جدید</button>
+    <button type="button" class="btn-primary" style="flex:1.4;margin:0" onclick="saveProfilePhotoCrop()">ذخیره عکس</button>
+  </div>
+  <div style="display:flex;gap:8px;margin-top:8px">
+    <button type="button" class="btn-secondary" style="flex:1;margin:0;color:#e11d48" onclick="removeProfilePhoto()">حذف عکس</button>
+    <button type="button" class="btn-secondary" style="flex:1;margin:0" onclick="closeModal(&#39;profilePhotoCropModal&#39;)">بستن</button>
+  </div>
+</div></div>
 
 
 <!-- LIHO:SANDBOX-SHIM:START -->
@@ -20593,13 +21127,14 @@ let editingCategoryId=null,categoryGridEditMode=false;
 
 function uid(){ return Date.now()+Math.floor(Math.random()*10000); }
 function defaultState(){
-  return { v:2, txs:[], budgets:{}, goals:[], name:'', pin:'', pinMode:'', dark:false, appearanceMode:'system', theme:'classic', customPalette:{...CUSTOM_THEME_DEFAULTS}, themeSettings:{gradient:70}, savedThemes:[],
+  return { v:2, txs:[], budgets:{}, goals:[], name:'', profileTitle:'', profilePhone:'', profileEmail:'', profileBio:'', profilePhoto:'', profilePhotoRaw:'', profilePhotoCrop:null, pin:'', pinMode:'', dark:false, appearanceMode:'system', theme:'classic', customPalette:{...CUSTOM_THEME_DEFAULTS}, themeSettings:{gradient:70}, savedThemes:[],
     accounts:[],
-    people:[], debts:[], cheques:[], installments:[], reminders:[], tasks:[], customCats:[], categoryOverrides:{}, recurring:[], quickTemplates:[] };
+    people:[], debts:[], cheques:[], installments:[], reminders:[], tasks:[], customCats:[], hiddenCats:[], categoryOverrides:{}, recurring:[], quickTemplates:[] };
 }
-function allCats(){ return [...CATS_OUT, ...CATS_IN, ...state.customCats]; }
-function catsByType(type){ return type==='out' ? [...CATS_OUT, ...state.customCats.filter(c=>c.type==='out')] : [...CATS_IN, ...state.customCats.filter(c=>c.type==='in')]; }
-function catById(id){ const base=allCats().find(c=>c.id===id)||CATS_OUT[CATS_OUT.length-1],override=state?.categoryOverrides?.[String(id)];return override?{...base,...override,id:base.id}:base; }
+function hiddenCatSet(){ return new Set(Array.isArray(state?.hiddenCats)?state.hiddenCats.map(String):[]); }
+function allCats(){ const hidden=hiddenCatSet(); return [...CATS_OUT, ...CATS_IN, ...(state?.customCats||[])].filter(c=>!hidden.has(String(c.id))); }
+function catsByType(type){ const hidden=hiddenCatSet(); return (type==='out' ? [...CATS_OUT, ...(state?.customCats||[]).filter(c=>c.type==='out')] : [...CATS_IN, ...(state?.customCats||[]).filter(c=>c.type==='in')]).filter(c=>!hidden.has(String(c.id))); }
+function catById(id){ const base=[...CATS_OUT, ...CATS_IN, ...(state?.customCats||[])].find(c=>c.id===id)||CATS_OUT[CATS_OUT.length-1],override=state?.categoryOverrides?.[String(id)];return override?{...base,...override,id:base.id}:base; }
 function accById(id){ return state.accounts.find(a=>a.id===id); }
 function normalizeBankName(value){return String(value||'').normalize('NFKC').toLowerCase().replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[\s\u200c\-_.()]/g,'').replace(/^بانک/,'');}
 function findIranianBank(value){const q=normalizeBankName(value);if(!q||q.length<2)return null;return IRANIAN_BANKS.find(b=>[b.fa,b.en,b.id].some(label=>{const n=normalizeBankName(label);return n===q||(q.length>=3&&(n.includes(q)||q.includes(n)));}))||null;}
@@ -20840,14 +21375,15 @@ function transactionDateTimeParts(t){
 }
 function txHTML(t){
   const {dateHtml,timeHtml}=transactionDateTimeParts(t);
-  if(t.type==='transfer'&&t.tradePair){const asset=escapeHtml(t.tradeAsset),side=t.tradeSide==='sell'?'فروش':'خرید',assetAmount=formatAssetNumber(t.tradeQuantity,t.tradeAsset),usdtAmount=formatAssetNumber(t.tradeTotalUsdt,'USDT'),price=formatAssetNumber(t.tradePrice,'USDT');return `<div class="tx"><div class="tx-icon" style="background:#eff6ff">⇄</div><div class="tx-info"><div class="tx-title">${side} ${asset}/USDT</div><div class="tx-date">${assetAmount} ${asset} · ${usdtAmount} USDT · هر واحد ${price} USDT</div>${dateHtml}</div><div class="tx-amount-col"><div class="tx-amount tr">${side==='خرید'?'−':'+'} ${usdtAmount} USDT</div>${timeHtml}</div><div class="tx-actions"><button class="tx-edit" aria-label="ویرایش معامله" onclick="editTransaction(${t.id})">✏️</button><button class="tx-del" aria-label="حذف معامله" onclick="deleteTx(${t.id})">🗑️</button></div></div>`;}
+  const footerHtml=`<div class="tx-footer-row">${dateHtml}${timeHtml}</div>`;
+  if(t.type==='transfer'&&t.tradePair){const asset=escapeHtml(t.tradeAsset),side=t.tradeSide==='sell'?'فروش':'خرید',assetAmount=formatAssetNumber(t.tradeQuantity,t.tradeAsset),usdtAmount=formatAssetNumber(t.tradeTotalUsdt,'USDT'),price=formatAssetNumber(t.tradePrice,'USDT');return `<div class="tx"><div class="tx-main-row"><div class="tx-icon" style="background:#eff6ff">⇄</div><div class="tx-info"><div class="tx-title">${side} ${asset}/USDT</div><div class="tx-date">${assetAmount} ${asset} · ${usdtAmount} USDT · هر واحد ${price} USDT</div></div><div class="tx-amount tr">${side==='خرید'?'−':'+'} ${usdtAmount} USDT</div><div class="tx-actions"><button class="tx-edit" aria-label="ویرایش معامله" onclick="editTransaction(${t.id})">✏️</button><button class="tx-del" aria-label="حذف معامله" onclick="deleteTx(${t.id})">🗑️</button></div></div>${footerHtml}</div>`;}
   if(t.type==='transfer'){
     const from=accById(t.fromId), to=accById(t.toId);
     const noteText=t.note||t.description||'';
-    return `<div class="tx"><div class="tx-icon" style="background:#eff6ff">🔁</div><div class="tx-info"><div class="tx-title">${escapeHtml(t.title||'انتقال')}: ${escapeHtml(from?from.name:'؟')} ← ${escapeHtml(to?to.name:'؟')}</div><div class="tx-date">${noteText?escapeHtml(noteText):'انتقال بین حساب‌ها'}</div>${dateHtml}</div><div class="tx-amount-col"><div class="tx-amount tr">${formatAccountAmountWithUnit(t.amount,accById(t.fromId))}</div>${timeHtml}</div><div class="tx-actions"><button class="tx-edit" aria-label="ویرایش انتقال" onclick="editTransaction(${t.id})">✏️</button><button class="tx-del" aria-label="حذف انتقال" onclick="deleteTx(${t.id})">🗑️</button></div></div>`;
+    return `<div class="tx"><div class="tx-main-row"><div class="tx-icon" style="background:#eff6ff">🔁</div><div class="tx-info"><div class="tx-title">${escapeHtml(t.title||'انتقال')}: ${escapeHtml(from?from.name:'؟')} ← ${escapeHtml(to?to.name:'؟')}</div><div class="tx-date">${noteText?escapeHtml(noteText):'انتقال بین حساب‌ها'}</div></div><div class="tx-amount tr">${formatAccountAmountWithUnit(t.amount,accById(t.fromId))}</div><div class="tx-actions"><button class="tx-edit" aria-label="ویرایش انتقال" onclick="editTransaction(${t.id})">✏️</button><button class="tx-del" aria-label="حذف انتقال" onclick="deleteTx(${t.id})">🗑️</button></div></div>${footerHtml}</div>`;
   }
   const c=catById(t.cat); const acc=accById(t.accountId); const isIn=t.type==='in',displayTitle=(!t.title||t.title==='تراکنش پیامکی')&&t.source==='sms'?c.t:(t.title||c.t),detail=`${c.t}${acc?' · '+escapeHtml(acc.name):''}`;
-  return `<div class="tx"><div class="tx-icon" style="background:${c.bg}">${categoryIconMarkup(c.i)}</div><div class="tx-info"><div class="tx-title">${escapeHtml(displayTitle)}</div><div class="tx-date">${detail}</div>${dateHtml}</div><div class="tx-amount-col"><div class="tx-amount ${isIn?'in':'out'}">${isIn?'+':'−'} ${formatAccountAmountWithUnit(t.amount,acc)}</div>${timeHtml}</div><div class="tx-actions"><button class="tx-edit" aria-label="ویرایش تراکنش" onclick="editTransaction(${t.id})">✏️</button><button class="tx-del" aria-label="حذف تراکنش" onclick="deleteTx(${t.id})">🗑️</button></div></div>`;
+  return `<div class="tx"><div class="tx-main-row"><div class="tx-icon" style="background:${c.bg}">${categoryIconMarkup(c.i)}</div><div class="tx-info"><div class="tx-title">${escapeHtml(displayTitle)}</div><div class="tx-date">${detail}</div></div><div class="tx-amount ${isIn?'in':'out'}">${isIn?'+':'−'} ${formatAccountAmountWithUnit(t.amount,acc)}</div><div class="tx-actions"><button class="tx-edit" aria-label="ویرایش تراکنش" onclick="editTransaction(${t.id})">✏️</button><button class="tx-del" aria-label="حذف تراکنش" onclick="deleteTx(${t.id})">🗑️</button></div></div>${footerHtml}</div>`;
 }
 
 function renderDashboard(){
@@ -21317,10 +21853,16 @@ function renderCalDay(){
 }
 
 function renderCategories(){
-  const renderList=(cats,type)=>cats.map(c=>{ const isCustom=state.customCats.some(x=>x.id===c.id),shown=catById(c.id);
-    return `<div class="tx"><div class="tx-icon" style="background:${shown.bg}">${categoryIconMarkup(shown.i)}</div><div class="tx-info"><div class="tx-title">${escapeHtml(shown.t)}</div><div class="tx-date">${type==='out'?'هزینه':'درآمد'}</div></div><button class="tx-edit" aria-label="ویرایش دسته" onclick='openEditCategoryModal(${JSON.stringify(c.id)})'>✏️</button>${isCustom?`<button class="tx-del" onclick="deleteCategory('${c.id}')">🗑️</button>`:'<span class="badge gray">پیش‌فرض</span>'}</div>`;
+  const listHost=document.getElementById('catsList');
+  if(!listHost)return;
+  listHost.setAttribute('data-no-item-options','1');
+  const renderList=(cats,type)=>cats.map(c=>{ const isCustom=state.customCats.some(x=>x.id===c.id),shown=catById(c.id),idArg=JSON.stringify(String(c.id));
+    return `<div class="tx"><div class="tx-icon" style="background:${shown.bg}">${categoryIconMarkup(shown.i)}</div><div class="tx-info"><div class="tx-title">${escapeHtml(shown.t)}</div><div class="tx-date">${type==='out'?'هزینه':'درآمد'}${!isCustom?' • پیش‌فرض':''}</div></div><div class="tx-actions" style="display:flex;align-items:center;gap:6px"><button type="button" class="tx-edit" aria-label="ویرایش دسته" title="ویرایش" onclick='openEditCategoryModal(${idArg})'>✏️</button><button type="button" class="tx-del" aria-label="حذف دسته" title="حذف" onclick='deleteCategory(${idArg})'>🗑️</button></div></div>`;
   }).join('');
-  document.getElementById('catsList').innerHTML=`<h3 style="font-size:13px;margin-bottom:8px">🔴 دسته‌های هزینه</h3>${renderList(catsByType('out'),'out')}<h3 style="font-size:13px;margin:16px 0 8px">🟢 دسته‌های درآمد</h3>${renderList(catsByType('in'),'in')}`;
+  const outCats=catsByType('out'),inCats=catsByType('in');
+  const hiddenCount=Array.isArray(state?.hiddenCats)?state.hiddenCats.length:0;
+  const restoreHtml=hiddenCount?`<div style="margin-top:14px;text-align:center"><button type="button" class="btn-secondary" style="width:auto;padding:8px 16px;font-size:12px" onclick="restoreDefaultCategories()">↺ بازگردانی دسته‌های پیش‌فرض (${fmtCount(hiddenCount)})</button></div>`:'';
+  listHost.innerHTML=`<h3 style="font-size:13px;margin-bottom:8px">🔴 دسته‌های هزینه</h3>${outCats.length?renderList(outCats,'out'):'<div class="empty" style="padding:14px 0">دسته‌ای برای هزینه باقی نمانده است.</div>'}<h3 style="font-size:13px;margin:16px 0 8px">🟢 دسته‌های درآمد</h3>${inCats.length?renderList(inCats,'in'):'<div class="empty" style="padding:14px 0">دسته‌ای برای درآمد باقی نمانده است.</div>'}${restoreHtml}`;
 }
 
 function getProfilePhoto(){
@@ -21346,22 +21888,62 @@ function syncProfileAvatars(){
   if(profEl){
     profEl.innerHTML=photo?`<img src="${photo}" alt="پروفایل">`:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>';
   }
+  const adjustBtn=document.getElementById('profileAdjustPhotoBtn');
+  if(adjustBtn){
+    adjustBtn.style.display=photo?'inline-flex':'none';
+  }
 }
 function renderProfile(){
   syncProfileAvatars();
   const nameEl=document.getElementById('profileDisplayName');
   const handleEl=document.getElementById('profileHandle');
+  const infoCard=document.getElementById('profileInfoCard');
   const txCountEl=document.getElementById('profileStatTxCount');
   const accCountEl=document.getElementById('profileStatAccCount');
+  const totalBalEl=document.getElementById('profileStatTotalBal');
+  const goalsCountEl=document.getElementById('profileStatGoalsCount');
   const actList=document.getElementById('profileActivityList');
-  const displayName=(typeof state!=='undefined'&&state?.name)||(typeof currentAccount!=='undefined'&&currentAccount?.name)||'کاربر لیهو';
-  const username=(typeof currentAccount!=='undefined'&&(currentAccount?.username||currentAccount?.email))||'liho';
+  const displayName=(typeof state!=='undefined'&&state?.name?.trim())||(typeof currentAccount!=='undefined'&&currentAccount?.name?.trim())||'کاربر لیهو';
+  const profTitle=(typeof state!=='undefined'&&state?.profileTitle?.trim())||'';
+  const profPhone=(typeof state!=='undefined'&&state?.profilePhone?.trim())||'';
+  const profEmail=(typeof state!=='undefined'&&state?.profileEmail?.trim())||'';
+  const profBio=(typeof state!=='undefined'&&state?.profileBio?.trim())||'';
   if(nameEl)nameEl.textContent=displayName;
-  if(handleEl)handleEl.textContent='@'+String(username).replace(/^@/,'');
+  if(handleEl){
+    if(profTitle){
+      handleEl.textContent=profTitle;
+      handleEl.style.display='';
+    }else{
+      handleEl.textContent='';
+      handleEl.style.display='none';
+    }
+  }
+  if(infoCard){
+    const rows=[];
+    rows.push(`<div class="profile-info-row"><span>نام و نام خانوادگی</span><strong>${escapeHtml(displayName)}</strong></div>`);
+    if(profTitle)rows.push(`<div class="profile-info-row"><span>عنوان / شغل</span><strong>${escapeHtml(profTitle)}</strong></div>`);
+    if(profPhone)rows.push(`<div class="profile-info-row"><span>شماره موبایل</span><strong dir="ltr">${escapeHtml(profPhone)}</strong></div>`);
+    if(profEmail)rows.push(`<div class="profile-info-row"><span>ایمیل</span><strong dir="ltr">${escapeHtml(profEmail)}</strong></div>`);
+    if(profBio)rows.push(`<div class="profile-info-bio">${escapeHtml(profBio)}</div>`);
+    const missingHint=(!profPhone&&!profEmail&&!profBio&&!profTitle)
+      ?'<div class="profile-info-empty">برای تکمیل مشخصات فردی (شماره تماس، ایمیل، عنوان و معرفی کوتاه) روی «ویرایش» بزنید.</div>':'';
+    infoCard.innerHTML=`<div class="profile-info-head"><b>مشخصات فردی</b><button type="button" onclick="openProfileEditModal()">ویرایش ✎</button></div>${rows.join('')}${missingHint}`;
+  }
   const txs=(typeof state!=='undefined'&&Array.isArray(state?.txs))?state.txs:[];
   const accs=(typeof state!=='undefined'&&Array.isArray(state?.accounts))?state.accounts:[];
+  const goals=(typeof state!=='undefined'&&Array.isArray(state?.goals))?state.goals:[];
   if(txCountEl)txCountEl.textContent=typeof fmtCount==='function'?fmtCount(txs.length):String(txs.length);
   if(accCountEl)accCountEl.textContent=typeof fmtCount==='function'?fmtCount(accs.length):String(accs.length);
+  if(totalBalEl){
+    const totalToman=accs.reduce((sum,a)=>{
+      if(!a)return sum;
+      const cur=typeof accountCurrencyCode==='function'?accountCurrencyCode(a):'local';
+      if(cur&&cur!=='local'&&cur!=='TOMAN'&&cur!=='IRR')return sum;
+      return sum+(typeof accountBalance==='function'?Number(accountBalance(a.id)||0):Number(a.initial||0));
+    },0);
+    totalBalEl.textContent=typeof fmt==='function'?fmt(totalToman):String(totalToman);
+  }
+  if(goalsCountEl)goalsCountEl.textContent=typeof fmtCount==='function'?fmtCount(goals.length):String(goals.length);
   if(actList){
     const recent=[...txs].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))).slice(0,3);
     if(!recent.length){
@@ -21380,6 +21962,131 @@ function renderProfile(){
     }
   }
 }
+const lihoAvatarCropState={img:null,rawDataUrl:'',zoom:1,x:0,y:0,dragging:false,lastX:0,lastY:0,pointerInited:false};
+function drawAvatarCropCanvas(targetCanvas,img,zoom,panX,panY){
+  if(!targetCanvas||!img)return;
+  const ctx=targetCanvas.getContext('2d');
+  const w=targetCanvas.width,h=targetCanvas.height;
+  ctx.clearRect(0,0,w,h);
+  const iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height;
+  if(!iw||!ih)return;
+  const baseScale=Math.max(w/iw,h/ih);
+  const scale=baseScale*Math.max(1,zoom);
+  const dw=iw*scale,dh=ih*scale;
+  const maxOffsetX=Math.max(0,(dw-w)/2);
+  const maxOffsetY=Math.max(0,(dh-h)/2);
+  const cx=w/2+(panX/100)*maxOffsetX;
+  const cy=h/2+(panY/100)*maxOffsetY;
+  ctx.drawImage(img,cx-dw/2,cy-dh/2,dw,dh);
+}
+function renderAvatarCropPreview(){
+  const canvas=document.getElementById('avatarCropCanvas');
+  if(!canvas||!lihoAvatarCropState.img)return;
+  drawAvatarCropCanvas(canvas,lihoAvatarCropState.img,lihoAvatarCropState.zoom,lihoAvatarCropState.x,lihoAvatarCropState.y);
+  const zEl=document.getElementById('avatarCropZoom');
+  const yEl=document.getElementById('avatarCropY');
+  const xEl=document.getElementById('avatarCropX');
+  if(zEl)zEl.value=String(lihoAvatarCropState.zoom);
+  if(yEl)yEl.value=String(Math.round(lihoAvatarCropState.y));
+  if(xEl)xEl.value=String(Math.round(lihoAvatarCropState.x));
+  const zVal=document.getElementById('avatarCropZoomVal');
+  const yVal=document.getElementById('avatarCropYVal');
+  const xVal=document.getElementById('avatarCropXVal');
+  if(zVal)zVal.textContent=lihoAvatarCropState.zoom.toFixed(1).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])+'×';
+  if(yVal)yVal.textContent=Math.round(lihoAvatarCropState.y)+'٪';
+  if(xVal)xVal.textContent=Math.round(lihoAvatarCropState.x)+'٪';
+}
+function onAvatarCropSlider(){
+  lihoAvatarCropState.zoom=parseFloat(document.getElementById('avatarCropZoom')?.value||'1')||1;
+  lihoAvatarCropState.y=parseFloat(document.getElementById('avatarCropY')?.value||'0')||0;
+  lihoAvatarCropState.x=parseFloat(document.getElementById('avatarCropX')?.value||'0')||0;
+  renderAvatarCropPreview();
+}
+function initAvatarCropPointer(){
+  if(lihoAvatarCropState.pointerInited)return;
+  const circle=document.getElementById('avatarCropCircle');
+  if(!circle)return;
+  lihoAvatarCropState.pointerInited=true;
+  circle.addEventListener('pointerdown',e=>{
+    lihoAvatarCropState.dragging=true;
+    lihoAvatarCropState.lastX=e.clientX;
+    lihoAvatarCropState.lastY=e.clientY;
+    circle.setPointerCapture?.(e.pointerId);
+  });
+  circle.addEventListener('pointermove',e=>{
+    if(!lihoAvatarCropState.dragging)return;
+    const dx=e.clientX-lihoAvatarCropState.lastX;
+    const dy=e.clientY-lihoAvatarCropState.lastY;
+    lihoAvatarCropState.lastX=e.clientX;
+    lihoAvatarCropState.lastY=e.clientY;
+    lihoAvatarCropState.x=Math.max(-100,Math.min(100,lihoAvatarCropState.x+dx*0.9));
+    lihoAvatarCropState.y=Math.max(-100,Math.min(100,lihoAvatarCropState.y+dy*0.9));
+    renderAvatarCropPreview();
+  });
+  const stop=()=>{lihoAvatarCropState.dragging=false;};
+  circle.addEventListener('pointerup',stop);
+  circle.addEventListener('pointercancel',stop);
+}
+function openProfilePhotoCropModal(rawSrc,initialCrop){
+  const src=rawSrc||(typeof state!=='undefined'&&state?.profilePhotoRaw)||getProfilePhoto();
+  if(!src){document.getElementById('profilePhotoInput')?.click();return;}
+  initAvatarCropPointer();
+  const img=new Image();
+  img.onload=()=>{
+    lihoAvatarCropState.img=img;
+    lihoAvatarCropState.rawDataUrl=src;
+    const savedCrop=initialCrop||(typeof state!=='undefined'&&state?.profilePhotoCrop)||null;
+    if(savedCrop&&typeof savedCrop==='object'){
+      lihoAvatarCropState.zoom=Number(savedCrop.zoom)||1;
+      lihoAvatarCropState.x=Number(savedCrop.x)||0;
+      lihoAvatarCropState.y=Number(savedCrop.y)||0;
+    }else{
+      lihoAvatarCropState.zoom=1;
+      lihoAvatarCropState.x=0;
+      // Bias vertical framing toward top on portrait photos so heads/faces aren't cut off
+      lihoAvatarCropState.y=(img.naturalHeight>img.naturalWidth)?45:0;
+    }
+    if(typeof openModal==='function')openModal('profilePhotoCropModal');
+    else document.getElementById('profilePhotoCropModal')?.classList.add('open');
+    renderAvatarCropPreview();
+  };
+  img.src=src;
+}
+function saveProfilePhotoCrop(){
+  if(!lihoAvatarCropState.img)return;
+  try{
+    const out=document.createElement('canvas');
+    out.width=256;out.height=256;
+    drawAvatarCropCanvas(out,lihoAvatarCropState.img,lihoAvatarCropState.zoom,lihoAvatarCropState.x,lihoAvatarCropState.y);
+    const dataUrl=out.toDataURL('image/jpeg',0.85);
+    if(typeof state!=='undefined'&&state){
+      state.profilePhoto=dataUrl;
+      state.profilePhotoRaw=lihoAvatarCropState.rawDataUrl||dataUrl;
+      state.profilePhotoCrop={zoom:lihoAvatarCropState.zoom,x:Math.round(lihoAvatarCropState.x),y:Math.round(lihoAvatarCropState.y)};
+      if(typeof save==='function')save();
+    }
+    try{localStorage.setItem('liho_profile_photo',dataUrl);}catch(_){}
+    syncProfileAvatars();
+    if(typeof closeModal==='function')closeModal('profilePhotoCropModal');
+    else document.getElementById('profilePhotoCropModal')?.classList.remove('open');
+    if(typeof toast==='function')toast('✅ عکس پروفایل با کادر جدید ذخیره شد');
+  }catch(_){
+    if(typeof toast==='function')toast('⚠️ خطا در ذخیره عکس');
+  }
+}
+function removeProfilePhoto(){
+  if(typeof state!=='undefined'&&state){
+    state.profilePhoto='';
+    state.profilePhotoRaw='';
+    state.profilePhotoCrop=null;
+    if(typeof save==='function')save();
+  }
+  try{localStorage.removeItem('liho_profile_photo');}catch(_){}
+  syncProfileAvatars();
+  if(typeof closeModal==='function')closeModal('profilePhotoCropModal');
+  else document.getElementById('profilePhotoCropModal')?.classList.remove('open');
+  if(typeof toast==='function')toast('🗑️ عکس پروفایل حذف شد');
+}
 function handleProfilePhotoUpload(event){
   const file=event?.target?.files?.[0];
   if(!file)return;
@@ -21388,17 +22095,17 @@ function handleProfilePhotoUpload(event){
     const img=new Image();
     img.onload=()=>{
       try{
-        const size=256,canvas=document.createElement('canvas');
-        canvas.width=size;canvas.height=size;
-        const ctx=canvas.getContext('2d');
-        const minSide=Math.min(img.width,img.height);
-        const sx=(img.width-minSide)/2,sy=(img.height-minSide)/2;
-        ctx.drawImage(img,sx,sy,minSide,minSide,0,0,size,size);
-        const dataUrl=canvas.toDataURL('image/jpeg',0.82);
-        if(typeof state!=='undefined'&&state){state.profilePhoto=dataUrl;if(typeof save==='function')save();}
-        try{localStorage.setItem('liho_profile_photo',dataUrl);}catch(_){}
-        syncProfileAvatars();
-        if(typeof toast==='function')toast('✅ عکس پروفایل ذخیره شد');
+        const maxDim=720;
+        let rw=img.naturalWidth||img.width,rh=img.naturalHeight||img.height;
+        if(rw>maxDim||rh>maxDim){
+          const ratio=Math.min(maxDim/rw,maxDim/rh);
+          rw=Math.round(rw*ratio);rh=Math.round(rh*ratio);
+        }
+        const c=document.createElement('canvas');
+        c.width=rw;c.height=rh;
+        c.getContext('2d').drawImage(img,0,0,rw,rh);
+        const rawCompressed=c.toDataURL('image/jpeg',0.88);
+        openProfilePhotoCropModal(rawCompressed,{zoom:1,x:0,y:(rh>rw)?45:0});
       }catch(_){if(typeof toast==='function')toast('⚠️ خطا در پردازش عکس');}
     };
     img.src=reader.result;
@@ -21406,20 +22113,43 @@ function handleProfilePhotoUpload(event){
   reader.readAsDataURL(file);
   event.target.value='';
 }
-async function editProfileInfo(){
-  const current=(typeof state!=='undefined'&&state?.name)||(typeof currentAccount!=='undefined'&&currentAccount?.name)||'';
-  const next=typeof window.lihoPrompt==='function'
-    ? await window.lihoPrompt('نام نمایشی جدید را وارد کنید:',{title:'ویرایش پروفایل',defaultValue:current,okLabel:'ذخیره'})
-    : window.prompt('نام نمایشی جدید:',current);
-  if(next===null)return;
-  const trimmed=String(next).trim();
-  if(!trimmed)return;
-  if(typeof state!=='undefined'&&state){state.name=trimmed;if(typeof save==='function')save();}
+function openProfileEditModal(){
+  const nameVal=(typeof state!=='undefined'&&state?.name)||(typeof currentAccount!=='undefined'&&currentAccount?.name)||'';
+  const setVal=(id,v)=>{const el=document.getElementById(id);if(el)el.value=v||'';};
+  setVal('profEditName',nameVal);
+  setVal('profEditTitle',typeof state!=='undefined'?state?.profileTitle:'');
+  setVal('profEditPhone',typeof state!=='undefined'?state?.profilePhone:'');
+  setVal('profEditEmail',typeof state!=='undefined'?state?.profileEmail:'');
+  setVal('profEditBio',typeof state!=='undefined'?state?.profileBio:'');
+  if(typeof openModal==='function')openModal('profileEditModal');
+  else document.getElementById('profileEditModal')?.classList.add('open');
+}
+function saveProfileEdit(){
+  const getVal=id=>String(document.getElementById(id)?.value||'').trim();
+  const name=getVal('profEditName')||'کاربر لیهو';
+  const title=getVal('profEditTitle');
+  const phone=getVal('profEditPhone');
+  const email=getVal('profEditEmail');
+  const bio=getVal('profEditBio');
+  if(typeof state!=='undefined'&&state){
+    state.name=name;
+    state.profileTitle=title;
+    state.profilePhone=phone;
+    state.profileEmail=email;
+    state.profileBio=bio;
+    if(typeof save==='function')save();
+  }
+  if(typeof currentAccount!=='undefined'&&currentAccount){
+    currentAccount.name=name;
+  }
   if(typeof syncSettingsUI==='function')syncSettingsUI();
   if(typeof updateGreeting==='function')updateGreeting();
   renderProfile();
-  if(typeof toast==='function')toast('✅ پروفایل به‌روزرسانی شد');
+  if(typeof closeModal==='function')closeModal('profileEditModal');
+  else document.getElementById('profileEditModal')?.classList.remove('open');
+  if(typeof toast==='function')toast('✅ مشخصات فردی ذخیره شد');
 }
+function editProfileInfo(){ openProfileEditModal(); }
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',syncProfileAvatars);}else{syncProfileAvatars();}
 
 function renderAll(){ renderHeaderTicker(); renderDashboard(); renderTransactions(); renderAccounts(); renderStats(); renderBudget(); renderGoals(); renderPeople(); renderCheques(); renderInstallments(); renderReminders(); renderRecurring(); renderTasks(); renderCalendar(); renderCategories(); renderProfile(); syncSettingsUI(); applyCurrencyLabels(document.body); }
@@ -21528,44 +22258,261 @@ function openCryptoTradeModal(existing=null){if(!state.accounts.some(a=>a.type==
 function saveCryptoTrade(){if(!manualDateFieldValid('cryptoTradeDate'))return;const asset=document.getElementById('cryptoTradeAsset').value,quantity=parseDecimalInput(document.getElementById('cryptoTradeQuantity').value),price=parseDecimalInput(document.getElementById('cryptoTradePrice').value),total=quantity*price,assetAccountId=Number(document.getElementById('cryptoTradeAssetAccount').value),usdtAccountId=Number(document.getElementById('cryptoTradeUsdtAccount').value),assetAccount=accById(assetAccountId),usdtAccount=accById(usdtAccountId),date=document.getElementById('cryptoTradeDate').value||todayStr(),time=document.getElementById('cryptoTradeTime').value||'';if(!asset||!quantity||!price||!Number.isFinite(total)||total<=0){toast('مقدار و قیمت هر واحد را بررسی کن');return;}if(!assetAccount||assetAccount.type!=='digital'||assetAccount.currency!==asset){toast(`اول کیف ${asset} را بساز یا انتخاب کن`);return;}if(!usdtAccount||usdtAccount.type!=='digital'||usdtAccount.currency!=='USDT'){toast('اول کیف USDT را بساز یا انتخاب کن');return;}const buy=cryptoTradeSide==='buy',fromId=buy?usdtAccountId:assetAccountId,toId=buy?assetAccountId:usdtAccountId,fromAmount=buy?total:quantity,toAmount=buy?quantity:total,fields={id:editingCryptoTradeId||uid(),type:'transfer',tradePair:true,tradeSide:cryptoTradeSide,tradeAsset:asset,tradeQuantity:quantity,tradePrice:price,tradeTotalUsdt:total,pair:`${asset}/USDT`,title:`${buy?'خرید':'فروش'} ${asset}/USDT`,fromId,toId,assetAccountId,usdtAccountId,fromAmount,toAmount,amount:fromAmount,date,time,currency:'USDT'};if(editingCryptoTradeId)state.txs=state.txs.map(t=>t.id===editingCryptoTradeId?{...t,...fields}:t);else state.txs.push(fields);const wasEditing=!!editingCryptoTradeId;editingCryptoTradeId=null;save();closeModal('cryptoTradeModal');renderAll();toast(wasEditing?'معامله به‌روز شد':'معامله ثبت شد؛ هر دو کیف به‌روزرسانی شدند');}
 
 function toggleTxMoreDrawer(force){const drawer=document.getElementById('txMoreDrawer');if(!drawer)return;if(typeof force==='boolean')drawer.classList.toggle('open',force);else drawer.classList.toggle('open');}
-function runQuickAction(action){closeQuickActionMenu();if(action==='out'||action==='in')openAddModal(action);else if(action==='transfer')openTransferModal('transfer');else if(action==='cardToCard')openTransferModal('cardToCard');else if(action==='sms')openSmsModal();else if(action==='cryptoTrade')openCryptoTradeModal();}
+let _txSmsMeta=null;
+function toggleTxSmsBox(force){
+  const box=document.getElementById('txSmsBox');
+  if(!box)return;
+  const show=typeof force==='boolean'?force:box.style.display==='none';
+  box.style.display=show?'block':'none';
+  if(show)document.getElementById('txSmsText')?.focus();
+}
+async function pasteSmsToTx(silent=false){
+  const box=document.getElementById('txSmsText');
+  try{
+    if(!navigator.clipboard)throw new Error('clipboard-unavailable');
+    let text='';
+    if(typeof navigator.clipboard.readText==='function'){
+      try{text=await navigator.clipboard.readText();}catch(_){text='';}
+    }
+    if(!text.trim()&&typeof navigator.clipboard.read==='function'){
+      const items=await navigator.clipboard.read();
+      for(const item of items){if(item.types?.includes('text/plain')){text=await (await item.getType('text/plain')).text();if(text.trim())break;}}
+    }
+    if(!text.trim())throw new Error('clipboard-empty');
+    if(box){box.value=text;box.dispatchEvent(new Event('input',{bubbles:true}));}
+    applySmsToTx(text);
+    toast('📋 پیامک از کلیپ‌بورد چسبانده شد');
+  }catch(_){
+    if(box)box.focus();
+    if(!silent)toast('دسترسی کلیپ‌بورد مسدود است؛ متن پیامک را داخل کادر بچسبان');
+  }
+}
+function applySmsToTx(rawText){
+  const status=document.getElementById('txSmsStatus');
+  const original=String(rawText||'').trim();
+  if(!original){_txSmsMeta=null;if(status)status.textContent='';return;}
+  const text=normalizeSmsDigits(original),dateTime=extractSmsDateTime(text);
+  const tokenRe=/(?<!\d)(?:\d{1,3}(?:[,٬،\s]\d{3})+|\d{4,})(?!\d)/g;
+  const candidates=[];
+  let m;
+  while((m=tokenRe.exec(text))!==null){
+    const raw=m[0].replace(/[\s,٬،]/g,'');
+    if(raw.length<4||raw.length>13)continue;
+    const value=Number(raw);if(!Number.isFinite(value)||value<=0)continue;
+    const before=text.slice(Math.max(0,m.index-48),m.index);
+    const after=text.slice(m.index+m[0].length,m.index+m[0].length+24);
+    const lineStart=text.lastIndexOf('\n',m.index)+1,lineEnd0=text.indexOf('\n',m.index),lineEnd=lineEnd0<0?text.length:lineEnd0,line=text.slice(lineStart,lineEnd);
+    if(dateTime.spans.some(([a,b])=>m.index<b&&m.index+m[0].length>a))continue;
+    if(/^\s*\+?\d{10,15}\s*$/.test(line))continue;
+    if(/(?:\d+[-.]\d+[-.]\d+)/.test(line)&&(text[m.index-1]==='-'||text[m.index-1]==='.'||text[m.index+m[0].length]==='-'||text[m.index+m[0].length]==='.'))continue;
+    if(/^0\d{7,10}$/.test(raw)||/مرکزآوا|تلفن|پشتیبانی|تماس/i.test(before))continue;
+    if(/(?:کارت|شماره|پیگیری|مرجع|شبا|حساب|قرارداد|شناسه|ش\.پ|کد)\s*[:：#-]?\s*$/i.test(before))continue;
+    if(/(?:\d{4}[\/-]\d{1,2}[\/-]\d{1,2}|\d{1,2}[\/-]\d{1,2}[\/-]\d{2,4})/.test(m[0]))continue;
+    const isNegative=/(?:-|−)\s*$/.test(text.slice(Math.max(0,m.index-2),m.index))||/^\s*(?:-|−)/.test(after);
+    const isPositive=/^\s*\+/.test(after)||/(?:\+)\s*$/.test(text.slice(Math.max(0,m.index-2),m.index));
+    let score=0;
+    if(/مبلغ|برداشت|واریز|خرید|پرداخت|انتقال|دریافت|کسر|واریزی|تراکنش/i.test(before))score+=10;
+    if(/تومان|ریال|rial|toman/i.test(after))score+=5;
+    if(/^\d{1,3}(?:[,٬،]\d{3})+$/.test(m[0]))score+=3;
+    if(isNegative)score+=6;
+    if(isPositive)score+=4;
+    if(/مانده|موجودی/i.test(before+' '+line))score-=24;
+    if(/مانده|موجودی/i.test(after))score-=24;
+    if(/کارمزد|هزینه\s*انتقال|هزینه\s*تراکنش|fee/i.test(before+' '+line))score-=30;
+    if(value>=1000)score+=1;
+    candidates.push({value,index:m.index,score,after,isNegative,isPositive});
+  }
+  if(!candidates.length){
+    _txSmsMeta=null;
+    if(status)status.textContent='⚠️ مبلغ مشخصی پیدا نشد؛ متن پیامک را بررسی کن یا مبلغ را دستی بنویس.';
+    return;
+  }
+  candidates.sort((a,b)=>b.score-a.score||a.index-b.index);
+  const sel=candidates[0];
+  let amount=sel.value;
+  const hasToman=/تومان|toman/i.test(sel.after)||(!/ریال|rial/i.test(sel.after)&&/تومان|toman/i.test(text));
+  const rial=!hasToman;
+  if(rial)amount=Math.round(amount/10);
+  const isOut=/برداشت|خرید|پرداخت|کسر|خروجی|انتقال|کارت به کارت|debit|withdraw/i.test(text)||sel.isNegative;
+  const isIn=/واریز|دریافت|ورودی|credit|deposit/i.test(text)||sel.isPositive;
+  const type=isIn&&!isOut?'in':'out';
+  if(txType!==type)setTxType(type);
+  const amtEl=document.getElementById('txAmount');
+  if(amtEl){amtEl.value=fmt(amount);formatTransactionAmountInput(amtEl);}
+  let title='';
+  const titleMatch=original.match(/(?:بابت|شرح|خرید از|درگاه|به نام|مقصد)\s*[:：-]?\s*([^\n،؛,.]{2,45})/i);
+  if(titleMatch)title=titleMatch[1].trim().slice(0,45);
+  const titleEl=document.getElementById('txTitle');
+  if(titleEl&&title&&!titleEl.value.trim())titleEl.value=title;
+  if(dateTime.date)setDateValue('txDate',dateTime.date);
+  if(dateTime.time){const tEl=document.getElementById('txTime');if(tEl){tEl.value=dateTime.time;syncTimePickerDisplay('txTime',dateTime.time);}}
+  const selectedAcc=accById(Number(document.getElementById('txAccount')?.value));
+  const bankBalance=extractSmsBalance(text,rial);
+  let fee=extractSmsFee(text,rial);
+  if(!fee&&bankBalance!=null&&type==='out'&&selectedAcc&&!isForeignDigitalAccount(selectedAcc)){
+    const diff=Math.round((accountBalance(selectedAcc.id)-amount)-bankBalance);
+    if(diff>=100&&diff<=50000)fee=diff;
+  }
+  const feeEl=document.getElementById('txFee');
+  if(feeEl){
+    feeEl.value=fee>0?fmt(fee):'';
+    if(fee>0){formatTransactionAmountInput(feeEl);const fw=document.getElementById('txFeeWrap');if(fw)fw.style.display='';}
+  }
+  _txSmsMeta={bankBalance,source:'sms'};
+  if(status)status.textContent=`✅ ${type==='out'?'هزینه':'درآمد'} ${fmt(amount)} تومان${fee>0?' + کارمزد '+fmt(fee)+' تومان':''} پر شد؛ حالا دسته را با آیکن انتخاب کن.`;
+}
+function runQuickAction(action){closeQuickActionMenu();if(action==='out'||action==='in')openAddModal(action);else if(action==='transfer')openTransferModal('transfer');else if(action==='cardToCard')openTransferModal('cardToCard');else if(action==='sms'){openAddModal('out');toggleTxSmsBox(true);void pasteSmsToTx(true);}else if(action==='cryptoTrade')openCryptoTradeModal();}
 function openAddModal(type){
   if(!state.accounts.length){ toast('اول یک حساب اضافه کن'); openAccountModal(); return; }
-  editingTxId=null;categoryGridEditMode=false;toggleTxMoreDrawer(false);document.getElementById('txSaveButton').textContent='ادامه و ثبت تراکنش ✓';document.getElementById('txImportRow').style.display='flex';if(document.getElementById('txFee'))document.getElementById('txFee').value='';if(document.getElementById('txNote'))document.getElementById('txNote').value='';clearTxReceipt();document.getElementById('txTemplateBox').style.display='';renderQuickTemplates();
+  editingTxId=null;categoryGridEditMode=false;_txSmsMeta=null;_txCatSuggestOpen=false;toggleTxMoreDrawer(false);toggleTxSmsBox(false);if(document.getElementById('txSmsText'))document.getElementById('txSmsText').value='';if(document.getElementById('txSmsStatus'))document.getElementById('txSmsStatus').textContent='';document.getElementById('txSaveButton').textContent='ادامه و ثبت تراکنش ✓';document.getElementById('txImportRow').style.display='flex';if(document.getElementById('txFee'))document.getElementById('txFee').value='';if(document.getElementById('txNote'))document.getElementById('txNote').value='';clearTxReceipt();document.getElementById('txTemplateBox').style.display='';renderQuickTemplates();
   txType=type||'out';
   document.getElementById('txModal').classList.add('open');
   document.getElementById('txAmount').value=''; document.getElementById('txTitle').value='';
+  if(document.getElementById('txCatSearch'))document.getElementById('txCatSearch').value='';
   setDateValue('txDate',todayStr());document.getElementById('txTime').value=currentTimeValue();syncTimePickerDisplay('txTime',document.getElementById('txTime').value);
   document.getElementById('txAccount').innerHTML=accountOptions(state.accounts[0]?state.accounts[0].id:null);syncTxAmountUI();
   setTxType(txType);
 }
-function setTxType(type){ txType=type;const fw=document.getElementById('txFeeWrap');if(fw)fw.style.display=(type==='out'||(document.getElementById('txFee')?.value||'').trim())?'':'none'; document.getElementById('btnOut').classList.toggle('active',type==='out'); document.getElementById('btnIn').classList.toggle('active',type==='in'); const toggle=document.getElementById('transactionTypeToggle');toggle.classList.toggle('is-expense',type==='out');toggle.classList.toggle('is-income',type==='in');document.getElementById('txModalTitle').textContent=editingTxId?'ویرایش تراکنش':'ثبت تراکنش'; selectedCat=type==='out'?'food':'salary'; renderCatGrid(); }
-function renderCatGrid(){ const cats=catsByType(txType); document.getElementById('catGrid').innerHTML=cats.map(c=>{const shown=catById(c.id);return `<div class="cat-choice"><button type="button" class="cat-btn ${c.id===selectedCat?'selected':''}" onclick="selectCat('${escapeHtml(c.id)}')"><span class="ci">${categoryIconMarkup(shown.i)}</span>${escapeHtml(shown.t)}</button>${categoryGridEditMode?`<button type="button" class="cat-edit-mini" aria-label="ویرایش ${escapeHtml(shown.t)}" onclick='openEditCategoryModal(${JSON.stringify(c.id)})'>✏️</button>`:''}</div>`;}).join('');const toggle=document.getElementById('catGridEditToggle');if(toggle)toggle.textContent=categoryGridEditMode?'✓ پایان ویرایش':'✏️ ویرایش دسته‌بندی‌ها'; }
+let _txCatSuggestOpen=false;
+function openTxCatSuggest(){_txCatSuggestOpen=true;renderCatGrid();}
+function onTxCatSearchInput(val){_txCatSuggestOpen=true;renderCatGrid();}
+function pickTxCat(id){
+  selectedCat=id;
+  _txCatSuggestOpen=false;
+  const inp=document.getElementById('txCatSearch');
+  if(inp)inp.value=catById(id).t||'';
+  renderCatGrid();
+}
+function pickTxSuggestedIcon(iconId){
+  const inp=document.getElementById('txCatSearch');
+  const name=(inp?.value||'').trim()||(categoryIconName('liho-icon:'+iconId)||'دسته جدید');
+  const norm=typeof normalizeBankName==='function'?normalizeBankName(name):name.toLocaleLowerCase();
+  const existing=catsByType(txType).find(c=>(typeof normalizeBankName==='function'?normalizeBankName(catById(c.id).t):catById(c.id).t.toLocaleLowerCase())===norm);
+  let targetId=existing?.id;
+  if(!targetId){
+    targetId='custom_'+uid();
+    state.customCats.push({id:targetId,t:name,i:'liho-icon:'+iconId,c:customCategoryColor(state.customCats.length),bg:'#f5f3ff',type:txType});
+    save();
+    renderCategories();
+  }
+  selectedCat=targetId;
+  _txCatSuggestOpen=false;
+  if(inp)inp.value=name;
+  renderCatGrid();
+}
+function setTxType(type){ txType=type;const fw=document.getElementById('txFeeWrap');if(fw)fw.style.display=(type==='out'||(document.getElementById('txFee')?.value||'').trim())?'':'none'; document.getElementById('btnOut').classList.toggle('active',type==='out'); document.getElementById('btnIn').classList.toggle('active',type==='in'); const toggle=document.getElementById('transactionTypeToggle');toggle.classList.toggle('is-expense',type==='out');toggle.classList.toggle('is-income',type==='in');document.getElementById('txModalTitle').textContent=editingTxId?'ویرایش تراکنش':'ثبت تراکنش'; selectedCat=type==='out'?'food':'salary'; _txCatSuggestOpen=false; renderCatGrid(); }
+function renderCatGrid(){
+  const grid=document.getElementById('catGrid');if(!grid)return;
+  const inp=document.getElementById('txCatSearch');
+  const q=(inp?.value||'').trim();
+  if(!_txCatSuggestOpen||!q){grid.innerHTML='';grid.style.display='none';return;}
+  const norm=typeof normalizeBankName==='function'?normalizeBankName(q):q.toLocaleLowerCase();
+  const cats=catsByType(txType);
+  const matchedCats=cats.filter(c=>{const shown=catById(c.id);const tNorm=typeof normalizeBankName==='function'?normalizeBankName(shown.t):shown.t.toLocaleLowerCase();return tNorm.includes(norm);});
+  const vecs=(typeof vectorIconMatches==='function'?vectorIconMatches(q):[]).slice(0,8);
+  const usedIcons=new Set(matchedCats.map(c=>lihoNormalizeIconValue(catById(c.id).i)));
+  const catHtml=matchedCats.map(c=>{const shown=catById(c.id);return `<div class="cat-choice"><button type="button" class="cat-btn ${c.id===selectedCat?'selected':''}" onclick="pickTxCat('${escapeHtml(c.id)}')"><span class="ci">${categoryIconMarkup(shown.i)}</span>${escapeHtml(shown.t)}</button></div>`;}).join('');
+  const vecHtml=vecs.filter(v=>!usedIcons.has('liho-icon:'+v.id)).map(v=>`<div class="cat-choice"><button type="button" class="cat-btn" onclick="pickTxSuggestedIcon('${escapeHtml(v.id)}')"><span class="ci">${categoryIconMarkup('liho-icon:'+v.id)}</span>${escapeHtml(v.label)}</button></div>`).join('');
+  const html=catHtml+vecHtml;
+  if(!html){grid.innerHTML='';grid.style.display='none';return;}
+  grid.innerHTML=html;
+  grid.style.display='grid';
+}
 function toggleCategoryGridEditMode(){categoryGridEditMode=!categoryGridEditMode;renderCatGrid();}
-function selectCat(id){ selectedCat=id; renderCatGrid(); }
+function selectCat(id){ selectedCat=id; _txCatSuggestOpen=false; const inp=document.getElementById('txCatSearch'); if(inp)inp.value=catById(id).t||''; renderCatGrid(); }
+const _sharedCatSuggestState={budget:{open:false,type:'out'},rec:{open:false,type:'out'},sms:{open:false,type:'out'}};
+function _sharedCatCfg(scope){
+  if(scope==='budget')return {valId:'budgetCat',searchId:'budgetCatSearch',gridId:'budgetCatGrid',icoId:'budgetCatSelectedIco',type:'out'};
+  if(scope==='rec')return {valId:'recCategory',searchId:'recCatSearch',gridId:'recCatGrid',icoId:'recCatSelectedIco',type:document.getElementById('recType')?.value||'out'};
+  return {valId:'smsCategory',searchId:'smsCatSearch',gridId:'smsCatGrid',icoId:'smsCatSelectedIco',type:_sharedCatSuggestState.sms.type||'out'};
+}
+function setSharedCatValue(scope,catId,opts){
+  const cfg=_sharedCatCfg(scope);
+  const valEl=document.getElementById(cfg.valId),searchEl=document.getElementById(cfg.searchId),icoEl=document.getElementById(cfg.icoId);
+  const c=catId?catById(catId):null;
+  if(valEl)valEl.value=catId||'';
+  if(searchEl&&(!opts||!opts.keepSearch))searchEl.value=c?(c.t||''):'';
+  if(icoEl)icoEl.innerHTML=c?categoryIconMarkup(c.i):'<svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>';
+  if(scope==='sms'&&typeof syncSmsTitleHint==='function')syncSmsTitleHint();
+}
+function openSharedCatSuggest(scope){_sharedCatSuggestState[scope].open=true;renderSharedCatGrid(scope);}
+function onSharedCatSearchInput(scope,val){_sharedCatSuggestState[scope].open=true;renderSharedCatGrid(scope);}
+function pickSharedCat(scope,id){
+  _sharedCatSuggestState[scope].open=false;
+  setSharedCatValue(scope,id);
+  renderSharedCatGrid(scope);
+}
+function pickSharedSuggestedIcon(scope,iconId){
+  const cfg=_sharedCatCfg(scope),inp=document.getElementById(cfg.searchId);
+  const name=(inp?.value||'').trim()||(categoryIconName('liho-icon:'+iconId)||'دسته جدید');
+  const norm=typeof normalizeBankName==='function'?normalizeBankName(name):name.toLocaleLowerCase();
+  const existing=catsByType(cfg.type).find(c=>(typeof normalizeBankName==='function'?normalizeBankName(catById(c.id).t):catById(c.id).t.toLocaleLowerCase())===norm);
+  let targetId=existing?.id;
+  if(!targetId){
+    targetId='custom_'+uid();
+    state.customCats.push({id:targetId,t:name,i:'liho-icon:'+iconId,c:customCategoryColor(state.customCats.length),bg:'#f5f3ff',type:cfg.type});
+    save();
+    renderCategories();
+  }
+  _sharedCatSuggestState[scope].open=false;
+  setSharedCatValue(scope,targetId);
+  renderSharedCatGrid(scope);
+}
+function renderSharedCatGrid(scope){
+  const cfg=_sharedCatCfg(scope),grid=document.getElementById(cfg.gridId),inp=document.getElementById(cfg.searchId),valEl=document.getElementById(cfg.valId);
+  if(!grid)return;
+  const q=(inp?.value||'').trim();
+  if(!_sharedCatSuggestState[scope]?.open||!q){grid.innerHTML='';grid.style.display='none';return;}
+  const norm=typeof normalizeBankName==='function'?normalizeBankName(q):q.toLocaleLowerCase();
+  const cats=catsByType(cfg.type);
+  const selectedId=valEl?.value||'';
+  const matchedCats=cats.filter(c=>{const shown=catById(c.id);const tNorm=typeof normalizeBankName==='function'?normalizeBankName(shown.t):shown.t.toLocaleLowerCase();return tNorm.includes(norm);});
+  const vecs=(typeof vectorIconMatches==='function'?vectorIconMatches(q):[]).slice(0,8);
+  const usedIcons=new Set(matchedCats.map(c=>lihoNormalizeIconValue(catById(c.id).i)));
+  const catHtml=matchedCats.map(c=>{const shown=catById(c.id);return `<div class="cat-choice"><button type="button" class="cat-btn ${String(c.id)===String(selectedId)?'selected':''}" onclick="pickSharedCat('${scope}','${escapeHtml(c.id)}')"><span class="ci">${categoryIconMarkup(shown.i)}</span>${escapeHtml(shown.t)}</button></div>`;}).join('');
+  const vecHtml=vecs.filter(v=>!usedIcons.has('liho-icon:'+v.id)).map(v=>`<div class="cat-choice"><button type="button" class="cat-btn" onclick="pickSharedSuggestedIcon('${scope}','${escapeHtml(v.id)}')"><span class="ci">${categoryIconMarkup('liho-icon:'+v.id)}</span>${escapeHtml(v.label)}</button></div>`).join('');
+  const html=catHtml+vecHtml;
+  if(!html){grid.innerHTML='';grid.style.display='none';return;}
+  grid.innerHTML=html;
+  grid.style.display='grid';
+}
 function editTransaction(id){
   const t=state.txs.find(x=>x.id===id);if(!t)return;
   if(t.type==='transfer'){if(t.tradePair){openCryptoTradeModal(t);return;}openEditTransfer(t);return;}
-  editingTxId=t.id;categoryGridEditMode=false;toggleTxMoreDrawer(false);txType=t.type==='in'?'in':'out';
+  editingTxId=t.id;categoryGridEditMode=false;_txSmsMeta=null;_txCatSuggestOpen=false;toggleTxMoreDrawer(false);toggleTxSmsBox(false);if(document.getElementById('txSmsText'))document.getElementById('txSmsText').value='';if(document.getElementById('txSmsStatus'))document.getElementById('txSmsStatus').textContent='';txType=t.type==='in'?'in':'out';
   document.getElementById('txAccount').innerHTML=accountOptions(t.accountId);document.getElementById('txAccount').value=String(t.accountId);setAmountInputForAccount('txAmount',t.amount,accById(t.accountId));syncTxAmountUI();document.getElementById('txTitle').value=t.title||'';if(document.getElementById('txNote'))document.getElementById('txNote').value=t.note||'';
-  setDateValue('txDate',t.date||todayStr());document.getElementById('txTime').value=t.time||'';syncTimePickerDisplay('txTime',document.getElementById('txTime').value);setTxType(txType);selectedCat=t.cat|| (txType==='out'?'food':'salary');renderCatGrid();
+  setDateValue('txDate',t.date||todayStr());document.getElementById('txTime').value=t.time||'';syncTimePickerDisplay('txTime',document.getElementById('txTime').value);setTxType(txType);selectedCat=t.cat|| (txType==='out'?'food':'salary');if(document.getElementById('txCatSearch'))document.getElementById('txCatSearch').value=catById(selectedCat).t||'';renderCatGrid();
   document.getElementById('txSaveButton').textContent='ذخیرهٔ تغییرات ✓';document.getElementById('txImportRow').style.display='none';if(document.getElementById('txFee'))document.getElementById('txFee').value='';clearTxReceipt();document.getElementById('txTemplateBox').style.display='none';document.getElementById('txModal').classList.add('open');
 }
-function saveTransaction(){
+async function saveTransaction(){
   if(!manualDateFieldValid('txDate'))return;
 
   if(!state.accounts.length){ toast('اول یک حساب اضافه کن'); openAccountModal(); return; }
   const accountId=Number(document.getElementById('txAccount').value),account=accById(accountId),selectedCurrency=document.getElementById('txCurrency')?.value||'local',amount=readAmountForAccount('txAmount',account);
   const title=document.getElementById('txTitle').value.trim();
+  const typedCatName=(document.getElementById('txCatSearch')?.value||'').trim();
+  if(typedCatName){
+    const normTyped=typeof normalizeBankName==='function'?normalizeBankName(typedCatName):typedCatName.toLocaleLowerCase();
+    const matched=catsByType(txType).find(c=>(typeof normalizeBankName==='function'?normalizeBankName(catById(c.id).t):catById(c.id).t.toLocaleLowerCase())===normTyped);
+    if(matched){selectedCat=matched.id;}
+    else{
+      const newId='custom_'+uid();
+      state.customCats.push({id:newId,t:typedCatName,i:lihoNormalizeIconValue('',typedCatName),c:customCategoryColor(state.customCats.length),bg:'#f5f3ff',type:txType});
+      selectedCat=newId;
+    }
+  }
   const note=document.getElementById('txNote')?.value.trim()||'';
   const date=document.getElementById('txDate').value||todayStr(),time=document.getElementById('txTime').value||'';
   if(!Number.isFinite(accountId)){ toast('⚠️ یک حساب انتخاب کن'); return; }
   if(selectedCurrency!==accountCurrencyCode(account)){toast('⚠️ ارز مبلغ و کیف انتخاب‌شده باید یکی باشند');return;}
   if(!amount||amount<=0){ toast('⚠️ مبلغ را وارد کنید'); return; }
+  const smsMeta=_txSmsMeta;
   const fields={type:txType,amount,title:title||catById(selectedCat).t,note,cat:selectedCat,date,time,accountId,currency:isForeignDigitalAccount(account)?account.currency:''};
+  if(smsMeta?.source)fields.source=smsMeta.source;
   const txFeeVal=!editingTxId?Math.max(0,readAmountForAccount('txFee',account)||0):0;
   if(editingTxId){state.txs=state.txs.map(t=>t.id===editingTxId?{...t,...fields}:t);}else{state.txs.push({id:uid(),...fields});if(txFeeVal>0){const outCats=catsByType('out');const feeCat=txType==='out'?selectedCat:(outCats.find(c=>c.id==='bills')?.id||outCats[0]?.id||selectedCat);state.txs.push({id:uid()+1,type:'out',amount:txFeeVal,title:title?`کارمزد ${title}`:'کارمزد کارت به کارت',cat:feeCat,date,time,accountId,currency:isForeignDigitalAccount(account)?account.currency:'',source:'receipt-fee'});}}
-  const wasEditing=!!editingTxId;editingTxId=null;save();closeModal('txModal');renderAll();toast(wasEditing?'✏️ تغییرات ذخیره شد':(txType==='out'?'✅ هزینه ثبت شد':'✅ درآمد ثبت شد'));
+  const wasEditing=!!editingTxId;editingTxId=null;_txSmsMeta=null;save();closeModal('txModal');renderAll();toast(wasEditing?'✏️ تغییرات ذخیره شد':(txType==='out'?'✅ هزینه ثبت شد':'✅ درآمد ثبت شد'));
+  if(!wasEditing&&smsMeta?.bankBalance!=null){try{await reconcileWithBank(account,smsMeta.bankBalance);}catch(_){}}
 }
 async function deleteTx(id){ if(!await window.lihoConfirm('این تراکنش حذف شود؟')) return; state.txs=state.txs.filter(t=>t.id!==id); save(); renderAll(); toast('🗑️ حذف شد'); }
 
@@ -21818,6 +22765,10 @@ function saveTransfer(){
 // ---------- SMS Parser ----------
 function openSmsModal(){
   if(!state.accounts.length){toast('اول یک حساب اضافه کن');openAccountModal();return;}
+  openAddModal('out');
+  toggleTxSmsBox(true);
+  void pasteSmsToTx(true);
+  return;
   document.getElementById('smsText').value='';setDateValue('smsDate',todayStr());document.getElementById('smsTime').value='';syncTimePickerDisplay('smsTime','');document.getElementById('smsAmount').value='';
   const feeEl=document.getElementById('smsFee');if(feeEl)feeEl.value='';
   const feeHint=document.getElementById('smsFeeHint');if(feeHint)feeHint.textContent='در صورت وارد کردن کارمزد، به عنوان هزینهٔ جداگانه ثبت می‌شود تا موجودی با بانک دقیق بماند.';
@@ -21860,10 +22811,12 @@ function normalizeSmsDigits(text){
   return String(text||'').replace(/[۰-۹٠-٩]/g,d=>map[d]).replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[\u200e\u200f\u202a-\u202e]/g,'');
 }
 function smsCategoryOptions(type, selected=''){
+  _sharedCatSuggestState.sms.type=type||'out';
+  _sharedCatSuggestState.sms.open=false;
   const list=catsByType(type);
-  const select=document.getElementById('smsCategory');
-  select.innerHTML='<option value="">دسته را انتخاب کن…</option>'+list.map(c=>`<option value="${String(c.id).replace(/"/g,'&quot;')}">${escapeHtml(categoryIconName(c.i)||'•')}   ${escapeHtml(c.t)}</option>`).join('');
-  if(selected && list.some(c=>String(c.id)===String(selected))) select.value=selected;
+  const chosen=(selected&&list.some(c=>String(c.id)===String(selected)))?selected:'';
+  setSharedCatValue('sms',chosen);
+  renderSharedCatGrid('sms');
 }
 /* پیشنهادِ عنوان بر اساس دسته (فقط راهنما در placeholder) */
 function syncSmsTitleHint(){
@@ -22346,10 +23299,34 @@ async function handleSmsReceiptUpload(event){
 }
 
 // ---------- Budget / Goals ----------
-function openBudgetModal(){ document.getElementById('budgetCat').innerHTML=catsByType('out').map(c=>`<option value="${c.id}">${escapeHtml(categoryIconName(c.i))}   ${escapeHtml(c.t)}</option>`).join(''); document.getElementById('budgetAmount').value=''; document.getElementById('budgetModal').classList.add('open'); }
-function editBudget(catId){ openBudgetModal(); document.getElementById('budgetCat').value=catId; document.getElementById('budgetAmount').value=state.budgets[catId]?fmt(state.budgets[catId]):''; }
+function openBudgetModal(){
+  _sharedCatSuggestState.budget.open=false;
+  setSharedCatValue('budget','');
+  renderSharedCatGrid('budget');
+  document.getElementById('budgetAmount').value='';
+  document.getElementById('budgetModal').classList.add('open');
+}
+function editBudget(catId){ openBudgetModal(); setSharedCatValue('budget',catId); document.getElementById('budgetAmount').value=state.budgets[catId]?fmt(state.budgets[catId]):''; }
 async function deleteBudget(catId){if(!await window.lihoConfirm('این بودجه حذف شود؟'))return;delete state.budgets[catId];save();renderBudget();}
-function saveBudget(){ const cat=document.getElementById('budgetCat').value; const amt=readMoney('budgetAmount'); if(!amt||amt<=0){ toast('⚠️ مبلغ بودجه را وارد کنید'); return; } state.budgets[cat]=amt; save(); closeModal('budgetModal'); renderBudget(); toast('🎯 بودجه ذخیره شد'); }
+function saveBudget(){
+  let cat=document.getElementById('budgetCat').value;
+  const typed=(document.getElementById('budgetCatSearch')?.value||'').trim();
+  if(!cat&&typed){
+    const norm=typeof normalizeBankName==='function'?normalizeBankName(typed):typed.toLocaleLowerCase();
+    const matched=catsByType('out').find(c=>(typeof normalizeBankName==='function'?normalizeBankName(catById(c.id).t):catById(c.id).t.toLocaleLowerCase())===norm);
+    if(matched){cat=matched.id;}
+    else{
+      const vecs=typeof vectorIconMatches==='function'?vectorIconMatches(typed):[];
+      const iconId=vecs[0]?.id||'wallet';
+      cat='custom_'+uid();
+      state.customCats.push({id:cat,t:typed,i:'liho-icon:'+iconId,c:customCategoryColor(state.customCats.length),bg:'#f5f3ff',type:'out'});
+      renderCategories();
+    }
+  }
+  if(!cat){ toast('⚠️ دسته را انتخاب کنید'); return; }
+  const amt=readMoney('budgetAmount'); if(!amt||amt<=0){ toast('⚠️ مبلغ بودجه را وارد کنید'); return; }
+  state.budgets[cat]=amt; save(); closeModal('budgetModal'); renderBudget(); toast('🎯 بودجه ذخیره شد');
+}
 function openGoalModal(){ document.getElementById('goalTitle').value=''; document.getElementById('goalTarget').value=''; document.getElementById('goalCurrent').value=''; document.getElementById('goalModal').classList.add('open'); }
 function saveGoal(){ const title=document.getElementById('goalTitle').value.trim(); const target=readMoney('goalTarget'); const current=readMoney('goalCurrent')||0; if(!title||!target){ toast('⚠️ نام و مبلغ هدف را وارد کنید'); return; } state.goals.push({id:uid(),title,target,current}); save(); closeModal('goalModal'); renderGoals(); toast('🏆 هدف ثبت شد'); }
 function addToGoal(id,amt){ const g=state.goals.find(x=>x.id===id); if(g){ g.current=(g.current||0)+amt; save(); renderGoals(); toast('💪 به هدف اضافه شد'); } }
@@ -22441,9 +23418,32 @@ async function deleteInstallment(id){ if(!await window.lihoConfirm('این تع�
 
 // ---------- Recurring transactions (manual confirmation, never auto-posted) ----------
 function recurringFrequencyLabel(f){return ({weekly:'هفتگی',monthly:'ماهانه',yearly:'سالانه'})[f]||'ماهانه';}
-function renderRecurringCategoryOptions(){const type=document.getElementById('recType')?.value||'out',el=document.getElementById('recCategory');if(!el)return;const previous=el.value;el.innerHTML=catsByType(type).map(c=>`<option value="${c.id}">${escapeHtml(categoryIconName(c.i))}   ${escapeHtml(c.t)}</option>`).join('');if([...el.options].some(o=>o.value===previous))el.value=previous;}
-function openRecurringModal(){if(!state.accounts.length){toast('اول یک حساب اضافه کن');openAccountModal();return;}document.getElementById('recTitle').value='';document.getElementById('recAmount').value='';document.getElementById('recType').value='out';renderRecurringCategoryOptions();document.getElementById('recAccount').innerHTML=accountOptions(state.accounts[0].id);document.getElementById('recFrequency').value='monthly';setDateValue('recDate',todayStr());document.getElementById('recurringModal').classList.add('open');}
-function saveRecurringRule(){const title=document.getElementById('recTitle').value.trim(),amount=readMoney('recAmount'),type=document.getElementById('recType').value,cat=document.getElementById('recCategory').value,accountId=Number(document.getElementById('recAccount').value),frequency=document.getElementById('recFrequency').value,nextDate=document.getElementById('recDate').value;if(!title||!amount||amount<=0||!accountId||!nextDate){toast('عنوان، مبلغ، حساب و تاریخ را کامل کن');return;}state.recurring=Array.isArray(state.recurring)?state.recurring:[];state.recurring.push({id:uid(),title,amount,type,cat,accountId,frequency,nextDate,dayOfMonth:dateObj(nextDate).getDate(),active:true});save();closeModal('recurringModal');renderRecurring();toast('🔁 برنامه ذخیره شد');}
+function renderRecurringCategoryOptions(){
+  const type=document.getElementById('recType')?.value||'out';
+  _sharedCatSuggestState.rec.type=type;
+  _sharedCatSuggestState.rec.open=false;
+  const el=document.getElementById('recCategory');
+  const previous=el?el.value:'';
+  const list=catsByType(type);
+  const keep=previous&&list.some(c=>String(c.id)===String(previous))?previous:'';
+  setSharedCatValue('rec',keep);
+  renderSharedCatGrid('rec');
+}
+function openRecurringModal(){if(!state.accounts.length){toast('اول یک حساب اضافه کن');openAccountModal();return;}document.getElementById('recTitle').value='';document.getElementById('recAmount').value='';document.getElementById('recType').value='out';setSharedCatValue('rec','');renderRecurringCategoryOptions();document.getElementById('recAccount').innerHTML=accountOptions(state.accounts[0].id);document.getElementById('recFrequency').value='monthly';setDateValue('recDate',todayStr());document.getElementById('recurringModal').classList.add('open');}
+function saveRecurringRule(){
+  const title=document.getElementById('recTitle').value.trim(),amount=readMoney('recAmount'),type=document.getElementById('recType').value,accountId=Number(document.getElementById('recAccount').value),frequency=document.getElementById('recFrequency').value,nextDate=document.getElementById('recDate').value;
+  let cat=document.getElementById('recCategory').value;
+  const typed=(document.getElementById('recCatSearch')?.value||'').trim();
+  if(!cat&&typed){
+    const norm=typeof normalizeBankName==='function'?normalizeBankName(typed):typed.toLocaleLowerCase();
+    const matched=catsByType(type).find(c=>(typeof normalizeBankName==='function'?normalizeBankName(catById(c.id).t):catById(c.id).t.toLocaleLowerCase())===norm);
+    if(matched)cat=matched.id;
+    else{const vecs=typeof vectorIconMatches==='function'?vectorIconMatches(typed):[];cat='custom_'+uid();state.customCats.push({id:cat,t:typed,i:'liho-icon:'+(vecs[0]?.id||'wallet'),c:customCategoryColor(state.customCats.length),bg:'#f5f3ff',type});renderCategories();}
+  }
+  if(!cat)cat=type==='in'?'salary':'food';
+  if(!title||!amount||amount<=0||!accountId||!nextDate){toast('عنوان، مبلغ، حساب و تاریخ را کامل کن');return;}
+  state.recurring=Array.isArray(state.recurring)?state.recurring:[];state.recurring.push({id:uid(),title,amount,type,cat,accountId,frequency,nextDate,dayOfMonth:dateObj(nextDate).getDate(),active:true});save();closeModal('recurringModal');renderRecurring();toast('🔁 برنامه ذخیره شد');
+}
 function advanceRecurringDate(rule){const d=dateObj(rule.nextDate),freq=rule.frequency||'monthly';if(freq==='weekly')d.setDate(d.getDate()+7);else if(freq==='yearly'){const m=d.getMonth(),day=d.getDate();d.setDate(1);d.setFullYear(d.getFullYear()+1);d.setMonth(m);d.setDate(Math.min(day,new Date(d.getFullYear(),m+1,0).getDate()));}else{const day=Number(rule.dayOfMonth)||d.getDate(),year=d.getFullYear(),month=d.getMonth()+1;d.setDate(1);d.setFullYear(year);d.setMonth(month);d.setDate(Math.min(day,new Date(year,month+1,0).getDate()));}rule.nextDate=localIso(d);}
 function recordRecurringOccurrence(id){const rule=(state.recurring||[]).find(r=>r.id===id);if(!rule||!rule.active||rule.nextDate>todayStr())return;if(!state.accounts.some(a=>a.id===rule.accountId)){toast('حساب این برنامه پیدا نشد؛ آن را ویرایش یا حذف کن');return;}state.txs.push({id:uid(),type:rule.type,amount:Number(rule.amount)||0,title:rule.title,cat:rule.cat,date:rule.nextDate,accountId:rule.accountId,recurringId:rule.id});advanceRecurringDate(rule);save();renderAll();toast('✅ تراکنش دوره‌ای ثبت شد');}
 function skipRecurringOccurrence(id){const rule=(state.recurring||[]).find(r=>r.id===id);if(!rule)return;advanceRecurringDate(rule);save();renderRecurring();toast('این نوبت رد شد');}
@@ -22556,7 +23556,31 @@ function resetCategoryIconPicker(icon=''){categoryIconMode='vectors';const v=lih
 
 
 function saveCategory(){const t=document.getElementById('newCatName').value.trim(),i=lihoNormalizeIconValue(document.getElementById('newCatIcon').value,t),type=document.getElementById('newCatType').value;if(!t){toast('⚠️ نام دسته را وارد کنید');return;}const duplicate=allCats().some(c=>String(c.id)!==String(editingCategoryId)&&c.type===type&&catById(c.id).t.trim().toLocaleLowerCase()===t.toLocaleLowerCase());if(duplicate){toast('⚠️ دسته‌ای با این نام از قبل وجود دارد');return;}if(editingCategoryId!==null){const id=editingCategoryId,custom=state.customCats.find(c=>String(c.id)===String(id));if(custom){custom.t=t;custom.i=i;}else{state.categoryOverrides=state.categoryOverrides&&typeof state.categoryOverrides==='object'?state.categoryOverrides:{};state.categoryOverrides[String(id)]={t,i};}save();closeModal('categoryModal');editingCategoryId=null;categoryGridEditMode=false;renderCategories();renderCatGrid();renderTransactions();renderDashboard();renderStats();toast('✅ دسته‌بندی ویرایش شد');return;}const id='custom_'+uid();state.customCats.push({id,t,i,c:customCategoryColor(state.customCats.length),bg:'#f5f3ff',type});save();closeModal('categoryModal');renderCategories();if(type===txType){selectedCat=id;renderCatGrid();}toast('🏷️ دسته ساخته شد و به فهرست اضافه شد');}
-async function deleteCategory(id){ if(!await window.lihoConfirm('این دسته حذف شود؟')) return; state.customCats=state.customCats.filter(c=>c.id!==id); save(); renderCategories(); }
+async function deleteCategory(id){
+  const sid=String(id),cat=catById(sid);
+  if(!await window.lihoConfirm(`دستهٔ «${cat?.t||''}» حذف شود؟`)) return;
+  const beforeCustom=(state.customCats||[]).length;
+  state.customCats=(state.customCats||[]).filter(c=>String(c.id)!==sid);
+  if(state.customCats.length===beforeCustom){
+    state.hiddenCats=Array.isArray(state.hiddenCats)?state.hiddenCats:[];
+    if(!state.hiddenCats.some(x=>String(x)===sid))state.hiddenCats.push(sid);
+    if(state.categoryOverrides&&typeof state.categoryOverrides==='object')delete state.categoryOverrides[sid];
+  }
+  save();
+  renderCategories();
+  renderCatGrid();
+  renderTransactions();
+  renderDashboard();
+  renderStats();
+  toast('🗑️ دسته‌بندی حذف شد');
+}
+function restoreDefaultCategories(){
+  state.hiddenCats=[];
+  save();
+  renderCategories();
+  renderCatGrid();
+  toast('✅ دسته‌های پیش‌فرض بازگردانی شدند');
+}
 
 // ---------- Settings / PIN / Dark ----------
 const CUSTOM_THEME_DEFAULTS={base:'#f5e7f1',primary:'#cf3d82',secondary:'#6f61c9',surface:'#fff6fb',text:'#342b3a'};
@@ -23099,7 +24123,7 @@ async function loginWithFaceId(){
 }
 
 let lihoItemOptionsObserver=null,lihoActiveOptions=null;
-function lihoFindOptionRecord(node){for(let el=node;el&&el!==document.body;el=el.parentElement){if(el.closest('.modal-overlay'))return null;if(el.matches('.tx,.account-detail-card,.budget-item,.goal-card,.obligation-loan-card,.debt-card,.recurring-item,.card')&&(el.querySelector('[data-item-edit-btn],button.tx-del,button[onclick*=\"delete\"]')||el.hasAttribute('data-lp-action')))return el;}return null;}
+function lihoFindOptionRecord(node){for(let el=node;el&&el!==document.body;el=el.parentElement){if(el.closest('.modal-overlay,[data-no-item-options="1"]'))return null;if(el.matches('.tx,.account-detail-card,.budget-item,.goal-card,.obligation-loan-card,.debt-card,.recurring-item,.card')&&(el.querySelector('[data-item-edit-btn],button.tx-del,button[onclick*=\"delete\"]')||el.hasAttribute('data-lp-action')))return el;}return null;}
 function lihoGetDeleteCode(record){const direct=record?.getAttribute('data-lp-delete');if(direct)return direct;const button=record?.querySelector('button.tx-del,button[onclick*="delete"],button[onclick*="Delete"]');if(!button)return '';button.setAttribute('data-item-delete-btn','');return button.getAttribute('onclick')||'';}
 function lihoParseDelete(code){const m=String(code||'').trim().match(/^(deleteTx|deleteAccount|deleteCategory|deleteInstallment|deleteBudget|deleteTask|deleteGoal|deletePerson|deleteDebt|deleteCheque|deleteRecurring|deleteReminder)\((.*)\)\s*;?$/);if(!m)return null;const raw=m[2].trim();let arg;if(/^\d+$/.test(raw))arg=Number(raw);else if((raw.startsWith("'")&&raw.endsWith("'"))||(raw.startsWith('"')&&raw.endsWith('"')))arg=raw.slice(1,-1).replace(/\\(['"\\])/g,'$1');else return null;return{name:m[1],arg};}
 function lihoRunDirectEdit(record){const code=record?.getAttribute('data-lp-action')||'',m=code.match(/^openEditInstallmentModal\((\d+)\)$/);if(m)openEditInstallmentModal(Number(m[1]));}
@@ -23118,7 +24142,7 @@ function installItemOptions(){if(lihoItemOptionsObserver)return;const scan=root=
   const demoMonth=offset=>{const d=dateObj(todayStr());d.setDate(1);d.setMonth(d.getMonth()+offset);d.setDate(5);return localIso(d);};
   const carStart=addDays(todayStr(),-3),laptopStart=addDays(todayStr(),-10);
   const bank=findIranianBank('ملت')||IRANIAN_BANKS[0];
-  currentAccount={id:'preview-profile',name:'مریم نمونه',username:'demo',email:'demo'};
+  currentAccount={id:'preview-profile',name:'مریم نمونه',username:'',email:''};
   let lihoRestoredLocal=false;
   try{
     const forceFresh=/[?&]resetDemo=1(?:&|$)/.test(location.search);
@@ -23131,7 +24155,7 @@ function installItemOptions(){if(lihoItemOptionsObserver)return;const scan=root=
       }
     }
     const accs=getAccounts(),me=accs.find(a=>String(a.id)==='preview-profile');
-    if(me)Object.assign(me,{name:currentAccount.name,username:'demo',email:'demo',localOnly:true});
+    if(me)Object.assign(me,{name:currentAccount.name,username:'',email:'',localOnly:true});
     else accs.push(Object.assign({createdAt:todayStr(),localOnly:true},currentAccount));
     saveAccounts(accs);
     try{sessionStorage.setItem('malyar_current_account','preview-profile');}catch(_sess){}
@@ -24814,7 +25838,6 @@ function installItemOptions(){if(lihoItemOptionsObserver)return;const scan=root=
       var id = pre + 'f' + i;
 
       defs += shadowFilter(id, color, 5, 8, 9, '.6');
-      outer += '<circle cx="600" cy="600" r="486" fill="none" stroke="' + color + '" stroke-width="9" stroke-dasharray="52 2952" transform="rotate(' + (30 + 6 * i) + ' 600 600)"/>';
       rings += '<path filter="url(#' + id + ')" d="' + bandPath(ri, ro, ts, 180) + '"/>';
       tabs += '<rect x="600" y="' + (600 + ri) + '" width="22" height="' + W + '" fill="' + color + '"/>';
       /* برچسب داخل حلقه: شماره (متن کوتاهِ صاف) + نام (متن صاف و وسط‌چین، با طول مجازِ محدود تا از لبه‌های حلقه بیرون نزند).
@@ -24858,7 +25881,6 @@ function installItemOptions(){if(lihoItemOptionsObserver)return;const scan=root=
       '<title>' + esc(title) + '</title>' +
       '<defs>' + shadowFilter(pre + 'sh', '#5B5A86', 2, 4, 5, '.3') +
       '<linearGradient id="' + pre + 'g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:' + LC.g0 + '"/><stop offset="1" style="stop-color:' + LC.g1 + '"/></linearGradient>' + defs + '</defs>' +
-      '<circle cx="600" cy="600" r="486" fill="none" style="stroke:' + LC.ring + '" stroke-width="5"/>' + outer +
       '<g fill="url(#' + pre + 'g)">' + rings + '</g>' + tabs +
       '<circle cx="600" cy="600" r="112" style="fill:' + LC.hubRim + '" filter="url(#' + pre + 'sh)"/><circle cx="600" cy="600" r="100" style="fill:' + LC.hub + '" filter="url(#' + pre + 'sh)"/>' +
       '<g text-anchor="middle">' +
@@ -34402,14 +35424,5 @@ window.LIHO_ANALYTICS_DATA = {"meta": {"year": 1405, "month": 9, "day": 1, "days
 })();
 </script>
 
-
-r(&#39;click&#39;, closeSheet);
-    if (search) search.addEventListener(&#39;input&#39;, () =&gt; renderOptions(search.value));
-  });
-})();
-
-
-
-y&gt;
 
 </body></html>
