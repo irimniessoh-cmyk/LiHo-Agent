@@ -1338,6 +1338,14 @@ html,body,.view{overflow-anchor:none}
 /* تراکنش‌های روزِ انتخاب‌شده زیر نمودار ریتم نورانی */
 #view-stats .t1-stage #pDayTx{display:grid;gap:5px;margin-top:8px}
 #view-stats .t1-stage #pDayTx[hidden]{display:none}
+#view-stats .t1-stage .t3-month-strip{display:flex;align-items:center;gap:6px;overflow-x:auto;padding:2px 2px 8px;margin:0 -2px 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#view-stats .t1-stage .t3-month-strip::-webkit-scrollbar{display:none}
+#view-stats .t1-stage .t3-month-strip[hidden]{display:none}
+#view-stats .t1-stage .t3-month-pill{flex:0 0 auto;border:1px solid rgba(110,92,175,.16);background:rgba(255,255,255,.72);color:var(--t1-ink,#2E264C);font:700 10px/1.2 Vazirmatn,sans-serif;padding:6px 11px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:transform .12s ease,background .15s ease,color .15s ease,border-color .15s ease}
+#view-stats .t1-stage .t3-month-pill[aria-pressed="true"]{background:var(--theme-accent,#6848FA);border-color:var(--theme-accent,#6848FA);color:#fff;box-shadow:0 6px 14px -6px rgba(84,56,210,.55)}
+#view-stats .t1-stage .t3-month-pill:active{transform:scale(.95)}
+#view-stats .t1-stage[data-theme="dark"] .t3-month-pill,body.t1-dark #view-stats .t1-stage .t3-month-pill{background:rgba(36,33,58,.82);border-color:rgba(255,255,255,.12);color:#DDD7F6}
+#view-stats .t1-stage[data-theme="dark"] .t3-month-pill[aria-pressed="true"],body.t1-dark #view-stats .t1-stage .t3-month-pill[aria-pressed="true"]{background:var(--theme-accent,#7C5CFF);border-color:var(--theme-accent,#7C5CFF);color:#fff}
 #view-stats .t1-stage #pDayTx .dt-head{display:flex;justify-content:space-between;align-items:baseline;font-size:9px;padding:0 2px}
 #view-stats .t1-stage #pDayTx .dt-head small{font-size:8px;opacity:.7}
 #view-stats .t1-stage #pDayTx .dt-row{display:flex;align-items:center;gap:7px;padding:6px 8px;border-radius:12px;border:1px solid rgba(120,110,170,.2);background:rgba(255,255,255,.55)}
@@ -3575,11 +3583,10 @@ html body .bottom-nav.ara-nav .nav-btn .liho-nav-label{display:block;max-width:1
 </style>
 <!-- LIHO:STEP1:CSS:END -->
 <!-- LIHO:STEP2:CSS:START -->
-<style id="lihoStep2Styles" data-stitch-css-vh="d7795f84e059a3f3===
+<style id="lihoStep2Styles" data-stitch-css-vh="60164ac1cd5cff8e===
 /* --- Step 2: matte, low-noise topbar (no live backdrop-filter over scrolling content) --- */
 .liho-legacy-hook{display:none!important}
-html body .phone .header.ara-header.liho-topbar,
-html body[class*=&#34;theme-&#34;] .phone .header.ara-header.liho-topbar{
+html body .phone .header.ara-header.liho-topbar{
   position:sticky;top:0;z-index:30;min-height:62px;box-sizing:border-box;
   padding:calc(9px + env(safe-area-inset-top,0px)) 18px 8px;
   display:flex;align-items:center;justify-content:space-between;gap:10px;
@@ -3587,9 +3594,18 @@ html body[class*=&#34;theme-&#34;] .phone .header.ara-header.liho-topbar{
   border-bottom:1px solid rgba(103,80,165,.07)!important;
   -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
 }
-html body.dark .phone .header.ara-header.liho-topbar,
-html body.dark[class*=&#34;theme-&#34;] .phone .header.ara-header.liho-topbar{
+html body.dark .phone .header.ara-header.liho-topbar{
   background:rgba(11,12,24,.95)!important;border-bottom-color:rgba(255,255,255,.06)!important;
+}
+html body:is(.theme-rose,.theme-blossom,.theme-mint,.theme-sky,.theme-peach) .phone .header.ara-header.liho-topbar{
+  background:linear-gradient(100deg,color-mix(in srgb,var(--theme-tint) 78%,white),color-mix(in srgb,var(--theme-tint2) 76%,white),color-mix(in srgb,var(--theme-card-b,var(--theme-bg2)) 78%,white))!important;
+  border-bottom-color:var(--theme-border)!important;
+  box-shadow:0 8px 24px -10px var(--theme-shadow,rgba(40,30,80,.14))!important;
+}
+html body.dark:is(.theme-rose,.theme-blossom,.theme-mint,.theme-sky,.theme-peach) .phone .header.ara-header.liho-topbar{
+  background:linear-gradient(105deg,color-mix(in srgb,var(--theme-card-a,#241d2c) 94%,#101018),color-mix(in srgb,var(--theme-card-b,#202333) 94%,#101018),color-mix(in srgb,var(--theme-card-c,#1b2632) 94%,#101018))!important;
+  border-bottom-color:var(--theme-border,rgba(255,255,255,.1))!important;
+  box-shadow:0 8px 24px -10px rgba(0,0,0,.45)!important;
 }
 .liho-page-title{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
 .liho-brand-mark{
@@ -3598,15 +3614,19 @@ html body.dark[class*=&#34;theme-&#34;] .phone .header.ara-header.liho-topbar{
   background:linear-gradient(145deg,#6848FA,#4320C6);
   box-shadow:0 8px 18px -9px rgba(79,45,218,.65),inset 0 1px 0 rgba(255,255,255,.24);
 }
+html body:is(.theme-rose,.theme-blossom,.theme-mint,.theme-sky,.theme-peach) .liho-brand-mark:not(.has-photo){
+  background:linear-gradient(145deg,var(--theme-accent),var(--theme-secondary,var(--theme-accent-dark)));
+  box-shadow:0 8px 18px -9px var(--theme-shadow,rgba(79,45,218,.5)),inset 0 1px 0 rgba(255,255,255,.24);
+}
 .liho-brand-mark.has-photo{background:transparent!important}
 .liho-brand-mark img{width:100%;height:100%;object-fit:cover;display:block}
 .liho-brand-mark svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .liho-topbar-copy{min-width:0;display:flex;flex-direction:column;gap:1px}
 html body .liho-topbar .liho-topbar-copy h1#lihoPageTitle{
-  margin:0;font:800 15.5px/1.3 Vazirmatn,Tahoma,sans-serif!important;color:var(--liho-ink);
+  margin:0;font:800 15.5px/1.3 Vazirmatn,Tahoma,sans-serif!important;color:var(--text,var(--liho-ink));
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0;
 }
-.liho-topbar-copy p{margin:1px 0 0;font:500 10.5px/1.5 Vazirmatn,Tahoma,sans-serif;color:var(--liho-muted);white-space:nowrap}
+.liho-topbar-copy p{margin:1px 0 0;font:500 10.5px/1.5 Vazirmatn,Tahoma,sans-serif;color:var(--muted,var(--liho-muted));white-space:nowrap}
 .liho-top-actions{display:flex;align-items:center;gap:8px;flex:none}
 html body .liho-topbar .liho-top-icon,
 html body .liho-topbar button.header-search-button.liho-top-icon{
@@ -3614,15 +3634,28 @@ html body .liho-topbar button.header-search-button.liho-top-icon{
   display:grid;place-items:center;border-radius:13px;cursor:pointer;-webkit-tap-highlight-color:transparent;
   border:1px solid rgba(255,255,255,.95)!important;background:rgba(255,255,255,.72)!important;color:#3A2D63!important;
   box-shadow:0 6px 16px -11px rgba(43,29,85,.38);
-  transition:transform .14s ease,background .18s ease;
+  transition:transform .14s ease,background .18s ease,border-color .18s ease,color .18s ease;
+}
+html body:is(.theme-rose,.theme-blossom,.theme-mint,.theme-sky,.theme-peach) .liho-topbar .liho-top-icon,
+html body:is(.theme-rose,.theme-blossom,.theme-mint,.theme-sky,.theme-peach) .liho-topbar button.header-search-button.liho-top-icon{
+  background:color-mix(in srgb,var(--theme-surface,#fff) 78%,var(--theme-tint,#fff))!important;
+  border-color:color-mix(in srgb,var(--theme-border) 65%,white)!important;
+  color:var(--theme-accent-dark,#3A2D63)!important;
+  box-shadow:0 6px 16px -11px var(--theme-shadow,rgba(43,29,85,.35));
 }
 html body.dark .liho-topbar .liho-top-icon,
 html body.dark .liho-topbar button.header-search-button.liho-top-icon{
   background:rgba(30,29,48,.86)!important;border-color:rgba(255,255,255,.10)!important;color:#DCD5F2!important;
   box-shadow:0 6px 16px -12px rgba(0,0,0,.6);
 }
+html body.dark:is(.theme-rose,.theme-blossom,.theme-mint,.theme-sky,.theme-peach) .liho-topbar .liho-top-icon,
+html body.dark:is(.theme-rose,.theme-blossom,.theme-mint,.theme-sky,.theme-peach) .liho-topbar button.header-search-button.liho-top-icon{
+  background:color-mix(in srgb,var(--theme-card-b,#1e1d30) 84%,var(--theme-accent))!important;
+  border-color:var(--theme-border,rgba(255,255,255,.12))!important;
+  color:var(--text,#DCD5F2)!important;
+}
 .liho-top-icon:active{transform:scale(.93)}
-.liho-top-icon:focus-visible{outline:2px solid var(--liho-accent);outline-offset:2px}
+.liho-top-icon:focus-visible{outline:2px solid var(--theme-accent,var(--liho-accent));outline-offset:2px}
 .liho-svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block;flex:none}
 .liho-bell-dot{
   position:absolute;top:8px;right:8.5px;width:6px;height:6px;border-radius:50%;
@@ -4138,8 +4171,7 @@ html body[class*=&#34;theme-&#34;] #view-dashboard .balance-card-flip.liho-hero-
 ">
 /* --- Step 2: matte, low-noise topbar (no live backdrop-filter over scrolling content) --- */
 .liho-legacy-hook{display:none!important}
-html body .phone .header.ara-header.liho-topbar,
-html body[class*="theme-"] .phone .header.ara-header.liho-topbar{
+html body .phone .header.ara-header.liho-topbar{
   position:sticky;top:0;z-index:30;min-height:62px;box-sizing:border-box;
   padding:calc(9px + env(safe-area-inset-top,0px)) 18px 8px;
   display:flex;align-items:center;justify-content:space-between;gap:10px;
@@ -4147,9 +4179,18 @@ html body[class*="theme-"] .phone .header.ara-header.liho-topbar{
   border-bottom:1px solid rgba(103,80,165,.07)!important;
   -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
 }
-html body.dark .phone .header.ara-header.liho-topbar,
-html body.dark[class*="theme-"] .phone .header.ara-header.liho-topbar{
+html body.dark .phone .header.ara-header.liho-topbar{
   background:rgba(11,12,24,.95)!important;border-bottom-color:rgba(255,255,255,.06)!important;
+}
+html body:is(.theme-rose,.theme-blossom,.theme-mint,.theme-sky,.theme-peach) .phone .header.ara-header.liho-topbar{
+  background:linear-gradient(100deg,color-mix(in srgb,var(--theme-tint) 78%,white),color-mix(in srgb,var(--theme-tint2) 76%,white),color-mix(in srgb,var(--theme-card-b,var(--theme-bg2)) 78%,white))!important;
+  border-bottom-color:var(--theme-border)!important;
+  box-shadow:0 8px 24px -10px var(--theme-shadow,rgba(40,30,80,.14))!important;
+}
+html body.dark:is(.theme-rose,.theme-blossom,.theme-mint,.theme-sky,.theme-peach) .phone .header.ara-header.liho-topbar{
+  background:linear-gradient(105deg,color-mix(in srgb,var(--theme-card-a,#241d2c) 94%,#101018),color-mix(in srgb,var(--theme-card-b,#202333) 94%,#101018),color-mix(in srgb,var(--theme-card-c,#1b2632) 94%,#101018))!important;
+  border-bottom-color:var(--theme-border,rgba(255,255,255,.1))!important;
+  box-shadow:0 8px 24px -10px rgba(0,0,0,.45)!important;
 }
 .liho-page-title{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
 .liho-brand-mark{
@@ -4158,15 +4199,19 @@ html body.dark[class*="theme-"] .phone .header.ara-header.liho-topbar{
   background:linear-gradient(145deg,#6848FA,#4320C6);
   box-shadow:0 8px 18px -9px rgba(79,45,218,.65),inset 0 1px 0 rgba(255,255,255,.24);
 }
+html body:is(.theme-rose,.theme-blossom,.theme-mint,.theme-sky,.theme-peach) .liho-brand-mark:not(.has-photo){
+  background:linear-gradient(145deg,var(--theme-accent),var(--theme-secondary,var(--theme-accent-dark)));
+  box-shadow:0 8px 18px -9px var(--theme-shadow,rgba(79,45,218,.5)),inset 0 1px 0 rgba(255,255,255,.24);
+}
 .liho-brand-mark.has-photo{background:transparent!important}
 .liho-brand-mark img{width:100%;height:100%;object-fit:cover;display:block}
 .liho-brand-mark svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .liho-topbar-copy{min-width:0;display:flex;flex-direction:column;gap:1px}
 html body .liho-topbar .liho-topbar-copy h1#lihoPageTitle{
-  margin:0;font:800 15.5px/1.3 Vazirmatn,Tahoma,sans-serif!important;color:var(--liho-ink);
+  margin:0;font:800 15.5px/1.3 Vazirmatn,Tahoma,sans-serif!important;color:var(--text,var(--liho-ink));
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0;
 }
-.liho-topbar-copy p{margin:1px 0 0;font:500 10.5px/1.5 Vazirmatn,Tahoma,sans-serif;color:var(--liho-muted);white-space:nowrap}
+.liho-topbar-copy p{margin:1px 0 0;font:500 10.5px/1.5 Vazirmatn,Tahoma,sans-serif;color:var(--muted,var(--liho-muted));white-space:nowrap}
 .liho-top-actions{display:flex;align-items:center;gap:8px;flex:none}
 html body .liho-topbar .liho-top-icon,
 html body .liho-topbar button.header-search-button.liho-top-icon{
@@ -4174,15 +4219,28 @@ html body .liho-topbar button.header-search-button.liho-top-icon{
   display:grid;place-items:center;border-radius:13px;cursor:pointer;-webkit-tap-highlight-color:transparent;
   border:1px solid rgba(255,255,255,.95)!important;background:rgba(255,255,255,.72)!important;color:#3A2D63!important;
   box-shadow:0 6px 16px -11px rgba(43,29,85,.38);
-  transition:transform .14s ease,background .18s ease;
+  transition:transform .14s ease,background .18s ease,border-color .18s ease,color .18s ease;
+}
+html body:is(.theme-rose,.theme-blossom,.theme-mint,.theme-sky,.theme-peach) .liho-topbar .liho-top-icon,
+html body:is(.theme-rose,.theme-blossom,.theme-mint,.theme-sky,.theme-peach) .liho-topbar button.header-search-button.liho-top-icon{
+  background:color-mix(in srgb,var(--theme-surface,#fff) 78%,var(--theme-tint,#fff))!important;
+  border-color:color-mix(in srgb,var(--theme-border) 65%,white)!important;
+  color:var(--theme-accent-dark,#3A2D63)!important;
+  box-shadow:0 6px 16px -11px var(--theme-shadow,rgba(43,29,85,.35));
 }
 html body.dark .liho-topbar .liho-top-icon,
 html body.dark .liho-topbar button.header-search-button.liho-top-icon{
   background:rgba(30,29,48,.86)!important;border-color:rgba(255,255,255,.10)!important;color:#DCD5F2!important;
   box-shadow:0 6px 16px -12px rgba(0,0,0,.6);
 }
+html body.dark:is(.theme-rose,.theme-blossom,.theme-mint,.theme-sky,.theme-peach) .liho-topbar .liho-top-icon,
+html body.dark:is(.theme-rose,.theme-blossom,.theme-mint,.theme-sky,.theme-peach) .liho-topbar button.header-search-button.liho-top-icon{
+  background:color-mix(in srgb,var(--theme-card-b,#1e1d30) 84%,var(--theme-accent))!important;
+  border-color:var(--theme-border,rgba(255,255,255,.12))!important;
+  color:var(--text,#DCD5F2)!important;
+}
 .liho-top-icon:active{transform:scale(.93)}
-.liho-top-icon:focus-visible{outline:2px solid var(--liho-accent);outline-offset:2px}
+.liho-top-icon:focus-visible{outline:2px solid var(--theme-accent,var(--liho-accent));outline-offset:2px}
 .liho-svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block;flex:none}
 .liho-bell-dot{
   position:absolute;top:8px;right:8.5px;width:6px;height:6px;border-radius:50%;
@@ -20198,6 +20256,8 @@ body.dark .fs-mini-btn { background: rgba(255, 255, 255, .07); border-color: rgb
         </div>
       </div>
 
+      <div class="t3-month-strip" id="pT3MonthStrip" role="group" aria-label="انتخاب ماه" hidden></div>
+
       <div class="t3-scale">
         <span class="t3-legend" id="pT3Legend"><i class="sw-liq"></i>نورِ رنگی = دستهٔ غالب روز <i class="sw-clear"></i>شیشهٔ خالی = بدون خرج</span>
         <small id="pT3MaxLbl" class="num">٪ نسبت به بیشترین ستون</small>
@@ -20827,7 +20887,7 @@ body.dark .fs-mini-btn { background: rgba(255, 255, 255, .07); border-color: rgb
     <div class="liho-dock-add-slot">
       <button type="button" class="fab is-visible" id="mainFab" onclick="openQuickActionMenu()" aria-label="ثبت سریع" aria-controls="quickActionMenu" aria-expanded="false"><svg class="liho-fab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
     </div>
-    <button type="button" class="nav-btn" data-view="people" onclick="openObligationsTab(&#39;debts&#39;)"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.5" cy="9" r="3"></circle><circle cx="16" cy="10" r="2.5"></circle><path d="M3.5 19c.5-3 2.5-4.5 5-4.5s4.5 1.5 5 4.5M14 15c2.8-.5 5.2.8 6 3.5"></path></svg></span><span class="liho-nav-label">تعهدها</span></button>
+    <button type="button" class="nav-btn" data-view="people" onclick="openObligationsTab(&#39;loans&#39;)"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.5" cy="9" r="3"></circle><circle cx="16" cy="10" r="2.5"></circle><path d="M3.5 19c.5-3 2.5-4.5 5-4.5s4.5 1.5 5 4.5M14 15c2.8-.5 5.2.8 6 3.5"></path></svg></span><span class="liho-nav-label">تعهدها</span></button>
     <button type="button" class="nav-btn" data-view="tasks" onclick="switchView(&#39;tasks&#39;)"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 7 1.5 1.5L8.5 5M11 7h9M4 13l1.5 1.5L8.5 11M11 13h9M4 19l1.5 1.5L8.5 17M11 19h7"></path></svg></span><span class="liho-nav-label">کارها</span></button>
     <button type="button" class="nav-btn" data-view="more" onclick="switchView(&#39;more&#39;)"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.2" height="6.2" rx="1.3"></rect><rect x="13.8" y="4" width="6.2" height="6.2" rx="1.3"></rect><rect x="4" y="13.8" width="6.2" height="6.2" rx="1.3"></rect><rect x="13.8" y="13.8" width="6.2" height="6.2" rx="1.3"></rect></svg></span><span class="liho-nav-label">ابزارها</span></button>
   </nav>
@@ -22935,7 +22995,7 @@ function moveNavDrop(animateMove=true){
 window.addEventListener('resize',()=>requestAnimationFrame(()=>moveNavDrop(false)));
 window.addEventListener('orientationchange',()=>requestAnimationFrame(()=>moveNavDrop(false)));
 function switchView(name,fromHistory=false){
-  if(name==='people'){name='obligations';activeObligationTab='debts';}
+  if(name==='people'){name='obligations';activeObligationTab='loans';}
   else if(name==='cheques'){name='obligations';activeObligationTab='checks';}
   else if(name==='installments'){name='obligations';activeObligationTab='loans';}
   const currentView=document.querySelector('.view.active')?.id.replace('view-','');
@@ -26869,7 +26929,7 @@ function installItemOptions(){if(lihoItemOptionsObserver)return;const scan=root=
       const parts=[];
       if(it.amount>0)parts.push(esc(money(it.amount))+' '+esc(u));
       if(it.date)parts.push(esc(faDateShort(it.date)));
-      const sub=parts.join(' • ')||(it.shortTitle||'اعلان مالی');
+      const sub=parts.join('\u00A0\u00A0\u00A0')||(it.shortTitle||'اعلان مالی');
       const ico=it.icon||'#i-bell';
       return `<button type="button" class="liho-notif-item${it.isRead?' is-read':''}" style="--i:${idx}" onclick="lihoStep2._pickAlert(${idx})">`
         +`<span class="liho-notif-ico ${tone}" aria-hidden="true"><svg><use href="${esc(ico)}"/></svg></span>`
@@ -29610,7 +29670,35 @@ window.LIHO_ANALYTICS_DATA = {"meta": {"year": 1405, "month": 9, "day": 1, "days
   }
 
   let win = '7';           // local window when global period === 30 (matches live #trendBars default: last 7 days)
+  let selectedYM = null;   // 'YYYY-M' selected in #pT3MonthStrip when win === 'months'
   let selKey = null, lastSig = '', geom = { prisms: [], pills: [], plinths: [], axes: [], liquids: [], futureSolid: [] };
+
+  function defaultPrevYM() {
+    let m = (D.meta.month || 12) - 1, y = D.meta.year || 1405;
+    if (m <= 0) { m = 12; y -= 1; }
+    return `${y}-${m}`;
+  }
+  function jalaliMonthLen(jy, jm) {
+    if (jm <= 6) return 31;
+    if (jm <= 11) return 30;
+    try {
+      if (typeof jalaliToGregorianIso === 'function' && typeof jalaliParts === 'function') {
+        const iso30 = jalaliToGregorianIso(jy, 12, 30);
+        return jalaliParts(iso30).month === 12 ? 30 : 29;
+      }
+    } catch (_) {}
+    return 29;
+  }
+  function monthStripOptions() {
+    const curY = D.meta.year || 1405, curM = D.meta.month || 12;
+    const out = [];
+    for (let off = 0; off < 15; off++) {
+      let m = curM - off, y = curY;
+      while (m <= 0) { m += 12; y -= 1; }
+      out.push({ ym: `${y}-${m}`, y, m, label: MONTHS[m - 1] + (y !== curY ? ' ' + faRaw(String(y).slice(-2)) : '') });
+    }
+    return out;
+  }
 
   function buckets() {
     const p = M.S.period;
@@ -29626,47 +29714,48 @@ window.LIHO_ANALYTICS_DATA = {"meta": {"year": 1405, "month": 9, "day": 1, "days
       return { kind: '7d', list, futureNote: '' };
     }
     if ((p === 7 || p === 30) && win === 'months') {
-      const curY = D.meta.year || 1405, curM = D.meta.month || 12;
-      const totalMonths = 15; // > SCROLL_AFTER (12) so horizontal scroll is always enabled
-      const byYM = new Map();
+      const curY = D.meta.year || 1405, curM = D.meta.month || 12, todayDay = D.meta.day || 30;
+      if (!selectedYM) selectedYM = defaultPrevYM();
+      const [syRaw, smRaw] = String(selectedYM).split('-').map(Number);
+      const selY = syRaw || curY, selM = smRaw || curM;
+      const dim = jalaliMonthLen(selY, selM);
+      const isCurMonth = (selY === curY && selM === curM);
+      const byDayAmt = new Map();
       try {
         (typeof state !== 'undefined' && Array.isArray(state.txs) ? state.txs : []).forEach(t => {
           if (!t || t.type !== 'out') return;
           if (typeof isForeignDigitalAccount === 'function' && typeof accById === 'function' && isForeignDigitalAccount(accById(t.accountId))) return;
-          const amt = Math.max(0, Number(t.amount) || 0);
           const jp = typeof jalaliParts === 'function' ? jalaliParts(t.date) : null;
-          if (!jp || !jp.year || !jp.month) return;
-          const k = `${jp.year}-${jp.month}`;
-          const rec = byYM.get(k) || { expense: 0, count: 0 };
-          rec.expense += amt; rec.count += 1;
-          byYM.set(k, rec);
+          if (!jp || jp.year !== selY || jp.month !== selM) return;
+          byDayAmt.set(jp.day, (byDayAmt.get(jp.day) || 0) + Math.max(0, Number(t.amount) || 0));
         });
       } catch (_) {}
-      let act = 0;
-      const list = [];
-      for (let off = totalMonths - 1; off >= 0; off--) {
-        let m = curM - off, y = curY;
-        while (m <= 0) { m += 12; y -= 1; }
-        const k = `${y}-${m}`;
-        const rec = byYM.get(k) || (y === curY && D.periods?.months?.[m - 1] ? { expense: D.periods.months[m - 1].expense || 0, count: D.periods.months[m - 1].count || 0 } : { expense: 0, count: 0 });
-        const hue = rec.expense > 0 ? MONTH_HUES[act++ % MONTH_HUES.length] : null;
-        const isCur = (y === curY && m === curM);
-        const yrShort = y !== curY ? ' ' + faRaw(String(y).slice(-2)) : '';
-        list.push({
-          key: 'ym_' + y + '_' + m, m, y,
-          axis: MSHORT[m - 1] + yrShort,
+      const fallbackCur = isCurMonth && byDayAmt.size === 0 ? new Map(D.daily.map(r => [r.day, r])) : null;
+      const list = Array.from({ length: dim }, (_, k) => {
+        const day = k + 1;
+        const iso = typeof jalaliToGregorianIso === 'function' ? jalaliToGregorianIso(selY, selM, day) : null;
+        const future = (selY > curY) || (selY === curY && selM > curM) || (isCurMonth && day > todayDay);
+        const fb = fallbackCur?.get(day) || null;
+        const di = future ? { count: 0, domId: null, domTitle: '' } : dayInfo(day, iso || fb?.date || null);
+        const today = isCurMonth && day === todayDay;
+        const amount = future ? 0 : (byDayAmt.has(day) ? byDayAmt.get(day) : (fb?.amount || 0));
+        const mName = MONTHS[selM - 1];
+        return {
+          key: `ym_${selY}_${selM}_d${day}`,
+          day, iso: iso || fb?.date || null,
+          axis: today ? 'امروز ' + faRaw(day) : faRaw(day),
           showAxis: true,
-          essential: isCur || off === totalMonths - 1 || rec.expense > 0,
-          full: MONTHS[m - 1] + ' ' + faRaw(y),
-          amount: rec.expense,
-          future: false,
-          count: rec.count || 0,
-          domId: hue,
-          domTitle: '',
-          kind: 'month'
-        });
-      }
-      return { kind: 'months', list, futureNote: '' };
+          essential: today || day === 1 || day === dim,
+          full: faRaw(day) + ' ' + mName + (selY !== curY ? ' ' + faRaw(selY) : ''),
+          amount,
+          future,
+          count: future ? 0 : (di.count || fb?.count || 0),
+          domId: future ? null : (di.domId || fb?.domId || null),
+          domTitle: future ? '' : (di.domTitle || fb?.domTitle || ''),
+          kind: 'day'
+        };
+      });
+      return { kind: 'month', customMonth: { y: selY, m: selM, name: MONTHS[selM - 1], dim, isCurMonth }, list, futureNote: '' };
     }
     if (p === 7 || p === 30) {
       /* v1.7 #3 (7-vs-full-month): full Jalali month 1..daysInMonth; elapsed days carry real data,
@@ -30030,10 +30119,21 @@ window.LIHO_ANALYTICS_DATA = {"meta": {"year": 1405, "month": 9, "day": 1, "days
     document.querySelectorAll('[data-t3-win]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.t3Win === win)));
     document.querySelectorAll('[data-chart-mode]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.chartMode === S.mode)));
 
+    const strip = $('pT3MonthStrip');
+    if (strip) {
+      const showStrip = (S.period === 30 || S.period === 7) && win === 'months';
+      strip.hidden = !showStrip;
+      if (showStrip) {
+        if (!selectedYM) selectedYM = defaultPrevYM();
+        const opts = monthStripOptions();
+        strip.innerHTML = opts.map(o => `<button type="button" class="t3-month-pill" data-t3-ym="${o.ym}" aria-pressed="${o.ym === selectedYM}">${esc(o.label)}</button>`).join('');
+      }
+    }
+
     const setT3Btn = (sel, txt) => { const el = document.querySelector(sel); if (!el) return; const l = el.querySelector(':scope > .fl-label'); if (l) l.textContent = txt; else el.textContent = txt; };
     $('pRhythmScope').textContent = mdl.kind === '7d' ? ((S.period === 7 || D.meta.day < 7) ? ('۷ روز اخیر' + (D.meta.d7Scope ? ' — ' + D.meta.d7Scope : '')) : `۷ روز اخیر ${mn()} (تا ${faRaw(D.meta.day)} ${mn()})`)
+      : mdl.customMonth ? `${mdl.customMonth.name} ${faRaw(mdl.customMonth.y)} (${faRaw(mdl.customMonth.dim)} روز)`
       : mdl.kind === 'month' ? `کل ${mn()} (${faRaw(D.meta.daysInMonth)} روز — ${faRaw(D.meta.day)} روز سپری‌شده)`
-      : win === 'months' ? `۱۵ ماه اخیر تا ${mn()} (اسکرول به ماه‌های قبل)`
       : (S.period === 365 ? `ماه‌های ${yr()} تا ${mn()}` : `۱۲ ماه ${yr()} (آینده شیشهٔ خالی)`);
     setT3Btn('[data-t3-win="7"]', '۷ روز اخیر');
     setT3Btn('[data-t3-win="month"]', 'کل ماه (' + faRaw(D.meta.daysInMonth) + ' روز)');
@@ -30062,10 +30162,11 @@ window.LIHO_ANALYTICS_DATA = {"meta": {"year": 1405, "month": 9, "day": 1, "days
     $('pFoot1V').textContent = mdl.cum ? money0(mdl.vals[mdl.lastVis] || 0) + ' ' + unit() : (maxV > 0 ? scopeMaxLbl + ' — ' + (S.privacy ? '•••' : money0(maxV) + ' ' + unit()) : 'بدون خرج');
     $('pFoot2L').textContent = isMonth ? 'ماه‌های بدون خرج' : (mdl.kind === 'month' ? 'روزهای بدون خرج (تا امروز)' : 'روزهای بدون خرج');
     $('pFoot2V').textContent = `${faRaw(zeroN)} از ${faRaw(visDays.length)} ${isMonth ? 'ماه' : 'روز'}`;
+    const customDayAvg = mdl.customMonth && visDays.length ? Math.round(visDays.reduce((s, x) => s + x.amount, 0) / visDays.length) : 0;
     const actMonths = isMonth ? visDays.filter(x => x.amount > 0) : [];
     const monthAvg = actMonths.length ? Math.round(actMonths.reduce((s, x) => s + x.amount, 0) / actMonths.length) : 0;
-    $('pFoot3L').textContent = isMonth ? 'میانگین ماهانه' : (S.period === 30 ? 'پیش‌بینی پایان ' + mn() : 'میانگین روزانه');
-    $('pFoot3V').textContent = (S.privacy ? '•••' : compact(isMonth ? monthAvg : (S.period === 30 ? (m.forecast || 0) : m.avg))) + ' ' + unit();
+    $('pFoot3L').textContent = isMonth ? 'میانگین ماهانه' : (mdl.customMonth ? 'میانگین روزانه' : (S.period === 30 ? 'پیش‌بینی پایان ' + mn() : 'میانگین روزانه'));
+    $('pFoot3V').textContent = (S.privacy ? '•••' : compact(isMonth ? monthAvg : (mdl.customMonth ? customDayAvg : (S.period === 30 ? (m.forecast || 0) : m.avg)))) + ' ' + unit();
     if (S.privacy) {
       $('pFoot1V').textContent = mdl.cum ? '••• ' + unit() : (maxV > 0 ? scopeMaxLbl + ' — •••' : 'بدون خرج');
     }
@@ -30344,7 +30445,14 @@ window.LIHO_ANALYTICS_DATA = {"meta": {"year": 1405, "month": 9, "day": 1, "days
       const b = e.target.closest?.('[data-t3-win]'); if (!b) return;
       const w = b.dataset.t3Win;
       win = w === '7' ? '7' : (w === 'months' ? 'months' : 'month');
+      if (win === 'months' && !selectedYM) selectedYM = defaultPrevYM();
       selKey = win === 'months' ? null : ('d' + D.meta.day);
+      render(); M.fitAll(); fitPlacements(currentModel());
+    });
+    $('pT3MonthStrip')?.addEventListener('click', e => {
+      const pill = e.target.closest?.('[data-t3-ym]'); if (!pill) return;
+      selectedYM = pill.dataset.t3Ym;
+      selKey = null;
       render(); M.fitAll(); fitPlacements(currentModel());
     });
     new MutationObserver(muts => {
