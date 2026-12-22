@@ -9746,7 +9746,7 @@ html body #view-stats .t1-stage .polar-hub .sa-hub-icon { display: none !importa
 </style>
 <!-- LIHO:V18:CSS:END -->
 <!-- LIHO:STEP6:CSS:START -->
-<style id="lihoStep6Styles" data-stitch-css-vh="7351a5f82836532f===
+<style id="lihoStep6Styles" data-stitch-css-vh="790d78691ffa1266===
 /* ---- prism_materials.css (scoped) ---- */
 #view-stats .t1-stage{
   --prism-v1:#6E4CFF;
@@ -13588,11 +13588,11 @@ body.theme-classic {
   --theme-bg: #eeeafe;
   --theme-bg2: #f7f0ff;
   --theme-tint: #e8e2fc;
-  --theme-tint2: #f3e8ff;
+  --theme-tint2: #efe9ff;
   --theme-accent: #6d4aff;
   --theme-accent-dark: #5232d4;
-  --theme-secondary: #5a9bc4;
-  --theme-tertiary: #8b6df2;
+  --theme-secondary: #8b5cf6;
+  --theme-tertiary: #a78bfa;
   --theme-soft: #eeeafe;
   --theme-shadow: rgba(91, 61, 245, .20);
   --theme-border: #dfd8fb;
@@ -15067,6 +15067,219 @@ html body .modal.tx-sheet-modal .tx-amount-main .money-input {
 .fs-actions .btn-primary, .fs-actions .btn-secondary { margin: 0 !important; }
 body.dark .fs-item, body.dark .fs-name-box, body.dark .fs-new-folder-row { background: rgba(34, 30, 54, .82); border-color: rgba(255, 255, 255, .1); }
 body.dark .fs-mini-btn { background: rgba(255, 255, 255, .07); border-color: rgba(255, 255, 255, .12); color: #ede9fe; }
+
+/* ===== Unified theme canvas, seamless topbar, crisp tab switch &amp; SVG tab icons ===== */
+html body:not(.dark),
+html body:is(.theme-classic,.theme-rose,.theme-blossom,.theme-mint,.theme-sky,.theme-peach,.theme-custom):not(.dark) {
+  background: var(--theme-bg, #eeeafe) !important;
+  background-image: linear-gradient(180deg, var(--theme-bg, #eeeafe) 0%, var(--theme-bg2, #f7f0ff) 100%) !important;
+}
+html body:is(.theme-classic,.theme-rose,.theme-blossom,.theme-mint,.theme-sky,.theme-peach,.theme-custom):not(.dark) .phone {
+  background: linear-gradient(180deg, var(--theme-bg, #eeeafe) 0%, var(--theme-bg2, #f7f0ff) 100%) !important;
+  background-image: linear-gradient(180deg, var(--theme-bg, #eeeafe) 0%, var(--theme-bg2, #f7f0ff) 100%) !important;
+}
+html body.dark,
+html body.dark .phone {
+  background: #0D1020 !important;
+  background-image: none !important;
+}
+html body:not(.dark) .phone .header.ara-header.liho-topbar,
+html body[class*=&#34;theme-&#34;]:not(.dark) .phone .header.ara-header.liho-topbar,
+html body:is(.theme-classic,.theme-rose,.theme-blossom,.theme-mint,.theme-sky,.theme-peach,.theme-custom):not(.dark) .phone .header.ara-header.liho-topbar {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+}
+html body.dark .phone .header.ara-header.liho-topbar,
+html body.dark[class*=&#34;theme-&#34;] .phone .header.ara-header.liho-topbar,
+html body.dark:is(.theme-classic,.theme-rose,.theme-blossom,.theme-mint,.theme-sky,.theme-peach,.theme-custom) .phone .header.ara-header.liho-topbar {
+  background: #0D1020 !important;
+  background-color: #0D1020 !important;
+  background-image: none !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Crisp, instant tab/chip switching without lingering trail on previous tab */
+html body [data-liho-fluid] &gt; .liho-fluid-thumb::after {
+  display: none !important;
+  opacity: 0 !important;
+  animation: none !important;
+}
+html body [data-liho-fluid] &gt; button,
+html body [data-liho-fluid] &gt; .chip,
+html body #view-tx #txLedgerTabs &gt; .tx-ledger-tab,
+html body .chips .chip {
+  transition: none !important;
+}
+
+/* Inline SVG icons in tabs, toolbars, and task badges */
+.cl-mode-btn svg,
+.cl-tool-btn svg,
+.cl-date-bar-right svg,
+.obligation-tabs button svg,
+.chips .chip svg {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.task-assignee-pill svg,
+.task-cat-pill svg {
+  width: 11px;
+  height: 11px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tx-del svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* === Goals 4-Mode Experience === */
+.goals-shell{display:flex;flex-direction:column;gap:12px}
+.goals-hero-banner{
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:16px 18px;border-radius:24px;
+  background:linear-gradient(135deg,var(--theme-accent-dark) 0%,var(--theme-accent) 58%,var(--theme-secondary) 100%);
+  color:#fff;
+  box-shadow:0 18px 34px -14px var(--theme-shadow),inset 0 1px 0 rgba(255,255,255,.28);
+}
+.goals-hero-copy h2{margin:0;font-size:17px;font-weight:900;color:#fff}
+.goals-hero-copy p{margin:4px 0 0;font-size:11.5px;font-weight:600;color:rgba(255,255,255,.88);line-height:1.5}
+.goals-hero-ico{
+  width:52px;height:52px;flex:0 0 52px;border-radius:18px;
+  background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);
+  display:grid;place-items:center;
+}
+.goals-hero-ico svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.goals-mode-tabs{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:5px;
+  border-radius:20px;background:rgba(255,255,255,.78);
+  border:1px solid var(--theme-border);box-shadow:0 8px 20px var(--theme-shadow);
+}
+.goals-mode-tab{
+  border:0;border-radius:15px;padding:8px 4px;background:transparent;color:var(--muted);
+  font:800 10.5px &#39;Vazirmatn&#39;,sans-serif;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;
+}
+.goals-mode-tab svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.goals-mode-tab.is-active{
+  background:linear-gradient(135deg,var(--theme-accent),var(--theme-secondary));
+  color:#fff;box-shadow:0 6px 14px var(--theme-shadow);
+}
+.goals-panel{display:none;flex-direction:column;gap:11px}
+.goals-panel.is-active{display:flex}
+.goals-glass-card{
+  background:var(--card,rgba(255,255,255,.86));
+  border:1px solid var(--theme-border);border-radius:22px;padding:14px 15px;
+  box-shadow:0 10px 24px -10px var(--theme-shadow),inset 0 1px 0 rgba(255,255,255,.8);
+}
+.goals-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.goals-card-head h3{margin:0;font-size:13.5px;font-weight:900;display:flex;align-items:center;gap:6px;color:var(--text)}
+.goals-card-head h3 svg{width:16px;height:16px;color:var(--theme-accent);fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.goals-badge{
+  display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;
+  font-size:10px;font-weight:800;background:var(--theme-soft);color:var(--theme-accent-dark);
+  border:1px solid var(--theme-border);cursor:pointer;
+}
+.goals-badge.ok{background:rgba(16,185,129,.12);color:#059669;border-color:rgba(16,185,129,.25)}
+.goals-badge.warn{background:rgba(245,158,11,.14);color:#b45309;border-color:rgba(245,158,11,.25)}
+.goals-taper-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 12px;border-radius:16px;background:var(--theme-soft);border:1px solid var(--theme-border);
+}
+.goals-taper-num{font-size:18px;font-weight:900;color:var(--theme-accent-dark)}
+.goals-taper-sub{font-size:11px;font-weight:700;color:var(--muted);margin-top:2px}
+.goals-stepper{display:flex;align-items:center;gap:6px}
+.goals-step-btn{
+  width:34px;height:34px;border-radius:12px;border:1px solid var(--theme-border);
+  background:#fff;color:var(--theme-accent-dark);font-size:18px;font-weight:900;
+  display:grid;place-items:center;cursor:pointer;
+}
+.goals-step-btn.primary{background:linear-gradient(135deg,var(--theme-accent),var(--theme-secondary));color:#fff;border-color:transparent}
+.goals-prog-track{height:8px;border-radius:999px;background:rgba(109,74,255,.12);overflow:hidden;margin-top:10px}
+.goals-prog-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--theme-accent),var(--theme-secondary));transition:width .2s ease}
+.goals-stat-row-3{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}
+.goals-mini-box{padding:8px 6px;border-radius:14px;background:rgba(255,255,255,.72);border:1px solid var(--theme-border);text-align:center}
+.goals-mini-box b{display:block;font-size:12px;font-weight:900;color:var(--text)}
+.goals-mini-box small{display:block;font-size:9.5px;font-weight:700;color:var(--muted);margin-top:2px}
+.goals-phase-list{display:flex;flex-direction:column;gap:8px}
+.goals-phase-item{display:flex;align-items:flex-start;gap:10px;padding:9px 11px;border-radius:15px;background:rgba(255,255,255,.72);border:1px solid var(--theme-border)}
+.goals-phase-item.is-current{background:var(--theme-soft);border-color:var(--theme-accent)}
+.goals-phase-dot{width:24px;height:24px;flex:0 0 24px;border-radius:999px;background:rgba(109,74,255,.12);color:var(--theme-accent-dark);font-size:11px;font-weight:900;display:grid;place-items:center}
+.goals-phase-item.is-current .goals-phase-dot{background:var(--theme-accent);color:#fff}
+.goals-phase-body b{display:block;font-size:12px;font-weight:850;color:var(--text)}
+.goals-phase-body small{display:block;font-size:10.5px;font-weight:600;color:var(--muted);margin-top:2px;line-height:1.5}
+.goals-sos-btn{
+  width:100%;padding:11px 14px;border-radius:16px;border:0;
+  background:linear-gradient(135deg,#ef4444,#f97316);color:#fff;
+  font:900 12.5px &#39;Vazirmatn&#39;,sans-serif;
+  display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;
+  box-shadow:0 10px 22px -8px rgba(239,68,68,.45);
+}
+.goals-sos-btn svg{width:17px;height:17px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.goals-sos-box{display:none;margin-top:9px;padding:11px 12px;border-radius:15px;background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.24);font-size:11px;line-height:1.7;color:var(--text)}
+.goals-sos-box.open{display:block}
+.goals-chip-row{display:flex;flex-wrap:wrap;gap:6px}
+.goals-pill-chip{
+  display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;
+  border:1px solid var(--theme-border);background:rgba(255,255,255,.85);color:var(--muted);
+  font:800 11px &#39;Vazirmatn&#39;,sans-serif;cursor:pointer;
+}
+.goals-pill-chip svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.goals-pill-chip.is-active{background:linear-gradient(135deg,var(--theme-accent),var(--theme-secondary));color:#fff;border-color:transparent;box-shadow:0 5px 12px var(--theme-shadow)}
+.goals-week-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.goals-day-btn{
+  border:1px solid var(--theme-border);background:rgba(255,255,255,.85);border-radius:14px;
+  padding:7px 2px;font:800 10px &#39;Vazirmatn&#39;,sans-serif;color:var(--muted);
+  display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;
+}
+.goals-day-btn .dot{width:6px;height:6px;border-radius:999px;background:rgba(109,74,255,.25)}
+.goals-day-btn.has-plan .dot{background:#10b981}
+.goals-day-btn.is-active{background:linear-gradient(135deg,var(--theme-accent),var(--theme-secondary));color:#fff;border-color:transparent;box-shadow:0 6px 14px var(--theme-shadow)}
+.goals-day-btn.is-active .dot{background:#fff}
+.goals-item-list{display:flex;flex-direction:column;gap:8px}
+.goals-plan-row{display:flex;align-items:center;gap:9px;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.78);border:1px solid var(--theme-border)}
+.goals-plan-row.done{opacity:.66}
+.goals-plan-row.done .goals-plan-title{text-decoration:line-through}
+.goals-plan-ico{width:35px;height:35px;flex:0 0 35px;border-radius:12px;background:var(--theme-soft);color:var(--theme-accent-dark);display:grid;place-items:center}
+.goals-plan-ico svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.goals-plan-info{flex:1;min-width:0}
+.goals-plan-title{font-size:12.5px;font-weight:850;color:var(--text)}
+.goals-plan-meta{font-size:10.5px;font-weight:600;color:var(--muted);margin-top:2px}
+.goals-check-circle{width:26px;height:26px;flex:0 0 26px;border-radius:999px;border:2px solid var(--theme-accent);background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer}
+.goals-plan-row.done .goals-check-circle{background:linear-gradient(135deg,var(--theme-accent),var(--theme-secondary));border-color:transparent}
+.goals-check-circle svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.goals-del-btn{width:26px;height:26px;flex:0 0 26px;border-radius:10px;border:0;background:rgba(239,68,68,.1);color:#ef4444;display:grid;place-items:center;cursor:pointer}
+.goals-del-btn svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.goals-add-ghost{width:100%;padding:10px;border-radius:15px;border:1.5px dashed var(--theme-accent);background:rgba(109,74,255,.05);color:var(--theme-accent-dark);font:850 12px &#39;Vazirmatn&#39;,sans-serif;cursor:pointer}
+.goals-inline-form{display:none;flex-direction:column;gap:8px;margin-top:10px;padding:11px;border-radius:16px;background:var(--theme-soft);border:1px solid var(--theme-border)}
+.goals-inline-form.open{display:flex}
+.goals-inline-form input,.goals-inline-form select{width:100%;padding:8px 10px;border-radius:11px;border:1px solid var(--theme-border);background:#fff;color:var(--text);font:700 12px &#39;Vazirmatn&#39;,sans-serif}
+.goals-inline-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.goals-inline-actions{display:flex;gap:7px}
+.goals-inline-actions button{flex:1;padding:8px;border-radius:11px;border:0;font:800 12px &#39;Vazirmatn&#39;,sans-serif;cursor:pointer}
+.goals-btn-save{background:linear-gradient(135deg,var(--theme-accent),var(--theme-secondary));color:#fff}
+.goals-btn-cancel{background:rgba(0,0,0,.07);color:var(--text)}
+body.dark .goals-mode-tabs,body.dark .goals-glass-card{background:rgba(30,27,48,.82)}
+body.dark .goals-mini-box,body.dark .goals-phase-item,body.dark .goals-pill-chip,body.dark .goals-day-btn,body.dark .goals-plan-row,body.dark .goals-step-btn,body.dark .goals-inline-form input{background:rgba(42,38,66,.85);color:#f3f0ff}
+body.dark .goals-taper-num,body.dark .goals-add-ghost{color:#e2d9ff}
 ">
 /* ---- prism_materials.css (scoped) ---- */
 #view-stats .t1-stage{
@@ -18909,11 +19122,11 @@ body.theme-classic {
   --theme-bg: #eeeafe;
   --theme-bg2: #f7f0ff;
   --theme-tint: #e8e2fc;
-  --theme-tint2: #f3e8ff;
+  --theme-tint2: #efe9ff;
   --theme-accent: #6d4aff;
   --theme-accent-dark: #5232d4;
-  --theme-secondary: #5a9bc4;
-  --theme-tertiary: #8b6df2;
+  --theme-secondary: #8b5cf6;
+  --theme-tertiary: #a78bfa;
   --theme-soft: #eeeafe;
   --theme-shadow: rgba(91, 61, 245, .20);
   --theme-border: #dfd8fb;
@@ -20388,6 +20601,219 @@ html body .modal.tx-sheet-modal .tx-amount-main .money-input {
 .fs-actions .btn-primary, .fs-actions .btn-secondary { margin: 0 !important; }
 body.dark .fs-item, body.dark .fs-name-box, body.dark .fs-new-folder-row { background: rgba(34, 30, 54, .82); border-color: rgba(255, 255, 255, .1); }
 body.dark .fs-mini-btn { background: rgba(255, 255, 255, .07); border-color: rgba(255, 255, 255, .12); color: #ede9fe; }
+
+/* ===== Unified theme canvas, seamless topbar, crisp tab switch & SVG tab icons ===== */
+html body:not(.dark),
+html body:is(.theme-classic,.theme-rose,.theme-blossom,.theme-mint,.theme-sky,.theme-peach,.theme-custom):not(.dark) {
+  background: var(--theme-bg, #eeeafe) !important;
+  background-image: linear-gradient(180deg, var(--theme-bg, #eeeafe) 0%, var(--theme-bg2, #f7f0ff) 100%) !important;
+}
+html body:is(.theme-classic,.theme-rose,.theme-blossom,.theme-mint,.theme-sky,.theme-peach,.theme-custom):not(.dark) .phone {
+  background: linear-gradient(180deg, var(--theme-bg, #eeeafe) 0%, var(--theme-bg2, #f7f0ff) 100%) !important;
+  background-image: linear-gradient(180deg, var(--theme-bg, #eeeafe) 0%, var(--theme-bg2, #f7f0ff) 100%) !important;
+}
+html body.dark,
+html body.dark .phone {
+  background: #0D1020 !important;
+  background-image: none !important;
+}
+html body:not(.dark) .phone .header.ara-header.liho-topbar,
+html body[class*="theme-"]:not(.dark) .phone .header.ara-header.liho-topbar,
+html body:is(.theme-classic,.theme-rose,.theme-blossom,.theme-mint,.theme-sky,.theme-peach,.theme-custom):not(.dark) .phone .header.ara-header.liho-topbar {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+}
+html body.dark .phone .header.ara-header.liho-topbar,
+html body.dark[class*="theme-"] .phone .header.ara-header.liho-topbar,
+html body.dark:is(.theme-classic,.theme-rose,.theme-blossom,.theme-mint,.theme-sky,.theme-peach,.theme-custom) .phone .header.ara-header.liho-topbar {
+  background: #0D1020 !important;
+  background-color: #0D1020 !important;
+  background-image: none !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Crisp, instant tab/chip switching without lingering trail on previous tab */
+html body [data-liho-fluid] > .liho-fluid-thumb::after {
+  display: none !important;
+  opacity: 0 !important;
+  animation: none !important;
+}
+html body [data-liho-fluid] > button,
+html body [data-liho-fluid] > .chip,
+html body #view-tx #txLedgerTabs > .tx-ledger-tab,
+html body .chips .chip {
+  transition: none !important;
+}
+
+/* Inline SVG icons in tabs, toolbars, and task badges */
+.cl-mode-btn svg,
+.cl-tool-btn svg,
+.cl-date-bar-right svg,
+.obligation-tabs button svg,
+.chips .chip svg {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.task-assignee-pill svg,
+.task-cat-pill svg {
+  width: 11px;
+  height: 11px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tx-del svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* === Goals 4-Mode Experience === */
+.goals-shell{display:flex;flex-direction:column;gap:12px}
+.goals-hero-banner{
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:16px 18px;border-radius:24px;
+  background:linear-gradient(135deg,var(--theme-accent-dark) 0%,var(--theme-accent) 58%,var(--theme-secondary) 100%);
+  color:#fff;
+  box-shadow:0 18px 34px -14px var(--theme-shadow),inset 0 1px 0 rgba(255,255,255,.28);
+}
+.goals-hero-copy h2{margin:0;font-size:17px;font-weight:900;color:#fff}
+.goals-hero-copy p{margin:4px 0 0;font-size:11.5px;font-weight:600;color:rgba(255,255,255,.88);line-height:1.5}
+.goals-hero-ico{
+  width:52px;height:52px;flex:0 0 52px;border-radius:18px;
+  background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);
+  display:grid;place-items:center;
+}
+.goals-hero-ico svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.goals-mode-tabs{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:5px;
+  border-radius:20px;background:rgba(255,255,255,.78);
+  border:1px solid var(--theme-border);box-shadow:0 8px 20px var(--theme-shadow);
+}
+.goals-mode-tab{
+  border:0;border-radius:15px;padding:8px 4px;background:transparent;color:var(--muted);
+  font:800 10.5px 'Vazirmatn',sans-serif;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;
+}
+.goals-mode-tab svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.goals-mode-tab.is-active{
+  background:linear-gradient(135deg,var(--theme-accent),var(--theme-secondary));
+  color:#fff;box-shadow:0 6px 14px var(--theme-shadow);
+}
+.goals-panel{display:none;flex-direction:column;gap:11px}
+.goals-panel.is-active{display:flex}
+.goals-glass-card{
+  background:var(--card,rgba(255,255,255,.86));
+  border:1px solid var(--theme-border);border-radius:22px;padding:14px 15px;
+  box-shadow:0 10px 24px -10px var(--theme-shadow),inset 0 1px 0 rgba(255,255,255,.8);
+}
+.goals-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.goals-card-head h3{margin:0;font-size:13.5px;font-weight:900;display:flex;align-items:center;gap:6px;color:var(--text)}
+.goals-card-head h3 svg{width:16px;height:16px;color:var(--theme-accent);fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.goals-badge{
+  display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;
+  font-size:10px;font-weight:800;background:var(--theme-soft);color:var(--theme-accent-dark);
+  border:1px solid var(--theme-border);cursor:pointer;
+}
+.goals-badge.ok{background:rgba(16,185,129,.12);color:#059669;border-color:rgba(16,185,129,.25)}
+.goals-badge.warn{background:rgba(245,158,11,.14);color:#b45309;border-color:rgba(245,158,11,.25)}
+.goals-taper-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 12px;border-radius:16px;background:var(--theme-soft);border:1px solid var(--theme-border);
+}
+.goals-taper-num{font-size:18px;font-weight:900;color:var(--theme-accent-dark)}
+.goals-taper-sub{font-size:11px;font-weight:700;color:var(--muted);margin-top:2px}
+.goals-stepper{display:flex;align-items:center;gap:6px}
+.goals-step-btn{
+  width:34px;height:34px;border-radius:12px;border:1px solid var(--theme-border);
+  background:#fff;color:var(--theme-accent-dark);font-size:18px;font-weight:900;
+  display:grid;place-items:center;cursor:pointer;
+}
+.goals-step-btn.primary{background:linear-gradient(135deg,var(--theme-accent),var(--theme-secondary));color:#fff;border-color:transparent}
+.goals-prog-track{height:8px;border-radius:999px;background:rgba(109,74,255,.12);overflow:hidden;margin-top:10px}
+.goals-prog-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--theme-accent),var(--theme-secondary));transition:width .2s ease}
+.goals-stat-row-3{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}
+.goals-mini-box{padding:8px 6px;border-radius:14px;background:rgba(255,255,255,.72);border:1px solid var(--theme-border);text-align:center}
+.goals-mini-box b{display:block;font-size:12px;font-weight:900;color:var(--text)}
+.goals-mini-box small{display:block;font-size:9.5px;font-weight:700;color:var(--muted);margin-top:2px}
+.goals-phase-list{display:flex;flex-direction:column;gap:8px}
+.goals-phase-item{display:flex;align-items:flex-start;gap:10px;padding:9px 11px;border-radius:15px;background:rgba(255,255,255,.72);border:1px solid var(--theme-border)}
+.goals-phase-item.is-current{background:var(--theme-soft);border-color:var(--theme-accent)}
+.goals-phase-dot{width:24px;height:24px;flex:0 0 24px;border-radius:999px;background:rgba(109,74,255,.12);color:var(--theme-accent-dark);font-size:11px;font-weight:900;display:grid;place-items:center}
+.goals-phase-item.is-current .goals-phase-dot{background:var(--theme-accent);color:#fff}
+.goals-phase-body b{display:block;font-size:12px;font-weight:850;color:var(--text)}
+.goals-phase-body small{display:block;font-size:10.5px;font-weight:600;color:var(--muted);margin-top:2px;line-height:1.5}
+.goals-sos-btn{
+  width:100%;padding:11px 14px;border-radius:16px;border:0;
+  background:linear-gradient(135deg,#ef4444,#f97316);color:#fff;
+  font:900 12.5px 'Vazirmatn',sans-serif;
+  display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;
+  box-shadow:0 10px 22px -8px rgba(239,68,68,.45);
+}
+.goals-sos-btn svg{width:17px;height:17px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.goals-sos-box{display:none;margin-top:9px;padding:11px 12px;border-radius:15px;background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.24);font-size:11px;line-height:1.7;color:var(--text)}
+.goals-sos-box.open{display:block}
+.goals-chip-row{display:flex;flex-wrap:wrap;gap:6px}
+.goals-pill-chip{
+  display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;
+  border:1px solid var(--theme-border);background:rgba(255,255,255,.85);color:var(--muted);
+  font:800 11px 'Vazirmatn',sans-serif;cursor:pointer;
+}
+.goals-pill-chip svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.goals-pill-chip.is-active{background:linear-gradient(135deg,var(--theme-accent),var(--theme-secondary));color:#fff;border-color:transparent;box-shadow:0 5px 12px var(--theme-shadow)}
+.goals-week-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.goals-day-btn{
+  border:1px solid var(--theme-border);background:rgba(255,255,255,.85);border-radius:14px;
+  padding:7px 2px;font:800 10px 'Vazirmatn',sans-serif;color:var(--muted);
+  display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;
+}
+.goals-day-btn .dot{width:6px;height:6px;border-radius:999px;background:rgba(109,74,255,.25)}
+.goals-day-btn.has-plan .dot{background:#10b981}
+.goals-day-btn.is-active{background:linear-gradient(135deg,var(--theme-accent),var(--theme-secondary));color:#fff;border-color:transparent;box-shadow:0 6px 14px var(--theme-shadow)}
+.goals-day-btn.is-active .dot{background:#fff}
+.goals-item-list{display:flex;flex-direction:column;gap:8px}
+.goals-plan-row{display:flex;align-items:center;gap:9px;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.78);border:1px solid var(--theme-border)}
+.goals-plan-row.done{opacity:.66}
+.goals-plan-row.done .goals-plan-title{text-decoration:line-through}
+.goals-plan-ico{width:35px;height:35px;flex:0 0 35px;border-radius:12px;background:var(--theme-soft);color:var(--theme-accent-dark);display:grid;place-items:center}
+.goals-plan-ico svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.goals-plan-info{flex:1;min-width:0}
+.goals-plan-title{font-size:12.5px;font-weight:850;color:var(--text)}
+.goals-plan-meta{font-size:10.5px;font-weight:600;color:var(--muted);margin-top:2px}
+.goals-check-circle{width:26px;height:26px;flex:0 0 26px;border-radius:999px;border:2px solid var(--theme-accent);background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer}
+.goals-plan-row.done .goals-check-circle{background:linear-gradient(135deg,var(--theme-accent),var(--theme-secondary));border-color:transparent}
+.goals-check-circle svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.goals-del-btn{width:26px;height:26px;flex:0 0 26px;border-radius:10px;border:0;background:rgba(239,68,68,.1);color:#ef4444;display:grid;place-items:center;cursor:pointer}
+.goals-del-btn svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.goals-add-ghost{width:100%;padding:10px;border-radius:15px;border:1.5px dashed var(--theme-accent);background:rgba(109,74,255,.05);color:var(--theme-accent-dark);font:850 12px 'Vazirmatn',sans-serif;cursor:pointer}
+.goals-inline-form{display:none;flex-direction:column;gap:8px;margin-top:10px;padding:11px;border-radius:16px;background:var(--theme-soft);border:1px solid var(--theme-border)}
+.goals-inline-form.open{display:flex}
+.goals-inline-form input,.goals-inline-form select{width:100%;padding:8px 10px;border-radius:11px;border:1px solid var(--theme-border);background:#fff;color:var(--text);font:700 12px 'Vazirmatn',sans-serif}
+.goals-inline-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.goals-inline-actions{display:flex;gap:7px}
+.goals-inline-actions button{flex:1;padding:8px;border-radius:11px;border:0;font:800 12px 'Vazirmatn',sans-serif;cursor:pointer}
+.goals-btn-save{background:linear-gradient(135deg,var(--theme-accent),var(--theme-secondary));color:#fff}
+.goals-btn-cancel{background:rgba(0,0,0,.07);color:var(--text)}
+body.dark .goals-mode-tabs,body.dark .goals-glass-card{background:rgba(30,27,48,.82)}
+body.dark .goals-mini-box,body.dark .goals-phase-item,body.dark .goals-pill-chip,body.dark .goals-day-btn,body.dark .goals-plan-row,body.dark .goals-step-btn,body.dark .goals-inline-form input{background:rgba(42,38,66,.85);color:#f3f0ff}
+body.dark .goals-taper-num,body.dark .goals-add-ghost{color:#e2d9ff}
 </style>
 <!-- LIHO:STEP6:CSS:END -->
 </head>
@@ -21463,9 +21889,197 @@ body.dark .fs-mini-btn { background: rgba(255, 255, 255, .07); border-color: rgb
 
   <!-- GOALS -->
   <div class="view" id="view-goals">
-    <div class="section">
-      <div class="section-head"><h2>🏆 اهداف پس‌انداز</h2><button onclick="openGoalModal()">+ هدف جدید</button></div>
-      <div id="goalsList"></div>
+    <div class="section goals-shell">
+      <div class="goals-hero-banner">
+        <div class="goals-hero-copy">
+          <h2>اهداف هوشمند شما</h2>
+          <p>ترک علمی دخانیات، برنامه ورزشی، رژیم غذایی و پس‌انداز مالی در یک جا</p>
+        </div>
+        <div class="goals-hero-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.5"></circle></svg>
+        </div>
+      </div>
+
+      <nav class="goals-mode-tabs" role="tablist" aria-label="بخش‌های اهداف">
+        <button type="button" class="goals-mode-tab is-active" data-gtab="smoke" onclick="setGoalMode(&#39;smoke&#39;)">
+          <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"></path></svg>
+          <span>ترک دخانیات</span>
+        </button>
+        <button type="button" class="goals-mode-tab" data-gtab="workout" onclick="setGoalMode(&#39;workout&#39;)">
+          <svg viewBox="0 0 24 24"><path d="M6 8v8m-3-6v4m18-4v4m-3-6v8M6 12h12"></path></svg>
+          <span>ورزشی</span>
+        </button>
+        <button type="button" class="goals-mode-tab" data-gtab="meal" onclick="setGoalMode(&#39;meal&#39;)">
+          <svg viewBox="0 0 24 24"><path d="M4 12h16a8 8 0 0 1-16 0zM8 12c0-3 2-5 4-5s4 2 4 5M6 20h12"></path></svg>
+          <span>غذایی</span>
+        </button>
+        <button type="button" class="goals-mode-tab" data-gtab="money" onclick="setGoalMode(&#39;money&#39;)">
+          <svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM12 14v5M8 20h8"></path></svg>
+          <span>پس‌انداز</span>
+        </button>
+      </nav>
+
+      <!-- 1. QUIT SMOKING -->
+      <div class="goals-panel is-active" id="goalsPanel-smoke">
+        <div class="goals-glass-card">
+          <div class="goals-card-head">
+            <h3>
+              <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"></path></svg>
+              <span>پایش کاهش تدریجی امروز</span>
+            </h3>
+            <button type="button" class="goals-badge ok" id="smokePhaseBadge" onclick="toggleGoalForm(&#39;smokeCfgForm&#39;)">فاز ۲ از ۴ • تنظیمات</button>
+          </div>
+          <div class="goals-taper-row">
+            <div>
+              <div class="goals-taper-num"><span id="smokeUsedVal">۵</span> از <span id="smokeLimitVal">۸</span> نخ مجاز</div>
+              <div class="goals-taper-sub" id="smokeSubTxt">هدف اولیه: ۱۵ نخ در روز → کاهش ۴۷٪</div>
+            </div>
+            <div class="goals-stepper">
+              <button type="button" class="goals-step-btn" onclick="stepSmokeCount(-1)" aria-label="کاهش">−</button>
+              <button type="button" class="goals-step-btn primary" onclick="stepSmokeCount(1)" aria-label="ثبت مصرف">+</button>
+            </div>
+          </div>
+          <div class="goals-prog-track"><div class="goals-prog-fill" id="smokeProgFill" style="width:62%"></div></div>
+          <div class="goals-stat-row-3">
+            <div class="goals-mini-box"><b id="smokeDaysLeftVal">۱۴ روز</b><small>تا روز صفر</small></div>
+            <div class="goals-mini-box"><b id="smokeSavedMoneyVal">۴۸۰,۰۰۰ ت</b><small>صرفه‌جویی شده</small></div>
+            <div class="goals-mini-box"><b id="smokeOxygenVal">۷۲٪</b><small>بهبود اکسیژن</small></div>
+          </div>
+          <div class="goals-inline-form" id="smokeCfgForm">
+            <div class="goals-inline-grid">
+              <div><label style="font-size:10px;font-weight:800;display:block;margin-bottom:3px">مصرف اولیه (نخ/روز)</label><input type="number" id="smokeInitInput" min="1" max="80"></div>
+              <div><label style="font-size:10px;font-weight:800;display:block;margin-bottom:3px">سقف مجاز امروز</label><input type="number" id="smokeLimitInput" min="0" max="80"></div>
+              <div><label style="font-size:10px;font-weight:800;display:block;margin-bottom:3px">قیمت هر بسته (تومان)</label><input type="number" id="smokePriceInput" min="1000" step="5000"></div>
+              <div><label style="font-size:10px;font-weight:800;display:block;margin-bottom:3px">مدت برنامه (روز)</label><input type="number" id="smokeDaysInput" min="7" max="180"></div>
+            </div>
+            <div class="goals-inline-actions">
+              <button type="button" class="goals-btn-save" onclick="saveSmokeConfig()">ذخیره برنامه</button>
+              <button type="button" class="goals-btn-cancel" onclick="toggleGoalForm(&#39;smokeCfgForm&#39;,false)">بستن</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="goals-glass-card">
+          <div class="goals-card-head">
+            <h3>
+              <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"></rect><path d="M7 3v4m10-4v4M3 10h18"></path></svg>
+              <span>نقشه کاهش پزشکی (۴ هفته)</span>
+            </h3>
+            <span class="goals-badge">توصیه بالینی</span>
+          </div>
+          <div class="goals-phase-list" id="smokePhaseList"></div>
+        </div>
+
+        <div class="goals-glass-card">
+          <div class="goals-card-head">
+            <h3>
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4l3 2"></path></svg>
+              <span>مدیریت روانشناختی وسوسه</span>
+            </h3>
+            <span class="goals-badge warn">قانون ۳ دقیقه</span>
+          </div>
+          <button type="button" class="goals-sos-btn" onclick="document.getElementById(&#39;goalsSosBox&#39;).classList.toggle(&#39;open&#39;)">
+            <svg viewBox="0 0 24 24"><path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path></svg>
+            <span>الان هوس سیگار کردم — راهنمای فوری</span>
+          </button>
+          <div class="goals-sos-box" id="goalsSosBox">
+            <b>تکنیک تنفس ۴-۷-۸ (موج وسوسه فقط ۳ دقیقه دوام دارد):</b><br>
+            ۱. ۴ ثانیه از بینی نفس بکش • ۲. ۷ ثانیه نگه دار • ۳. ۸ ثانیه آرام بیرون بده.<br>
+            یک لیوان آب خنک بنوش و مکانت را به مدت ۲ دقیقه عوض کن.
+          </div>
+          <div style="margin-top:10px;font-size:11px;font-weight:800;color:var(--muted);margin-bottom:6px">محرک غالب امروزت چیست؟</div>
+          <div class="goals-chip-row" id="smokeTriggerChips"></div>
+        </div>
+      </div>
+
+      <!-- 2. WORKOUT PLAN -->
+      <div class="goals-panel" id="goalsPanel-workout">
+        <div class="goals-glass-card">
+          <div class="goals-card-head">
+            <h3>
+              <svg viewBox="0 0 24 24"><path d="M6 8v8m-3-6v4m18-4v4m-3-6v8M6 12h12"></path></svg>
+              <span>محل تمرین</span>
+            </h3>
+            <span class="goals-badge" id="workoutActiveCountBadge">۴ روز در هفته</span>
+          </div>
+          <div class="goals-chip-row" id="workoutPlaceChips"></div>
+          <div style="margin-top:11px;font-size:11px;font-weight:800;color:var(--muted);margin-bottom:6px">روزهای هفته (نقطه سبز = روز تمرینی)</div>
+          <div class="goals-week-strip" id="workoutWeekStrip"></div>
+        </div>
+
+        <div class="goals-glass-card">
+          <div class="goals-card-head">
+            <h3>
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+              <span id="workoutDayHeading">برنامه شنبه</span>
+            </h3>
+            <button type="button" class="goals-badge ok" id="workoutToggleRestBtn" onclick="toggleWorkoutRestDay()">روز تمرینی</button>
+          </div>
+          <div class="goals-item-list" id="workoutDayList"></div>
+          <div style="margin-top:10px">
+            <button type="button" class="goals-add-ghost" onclick="toggleGoalForm(&#39;workoutAddForm&#39;)">+ افزودن حرکت جدید به این روز</button>
+          </div>
+          <div class="goals-inline-form" id="workoutAddForm">
+            <input type="text" id="workoutTitleInput" placeholder="نام حرکت (مثلاً شنا سوئدی یا دویدن)">
+            <input type="text" id="workoutMetaInput" placeholder="ست، تکرار یا زمان (مثلاً ۳ ست × ۱۲ تکرار)">
+            <div class="goals-inline-actions">
+              <button type="button" class="goals-btn-save" onclick="addWorkoutItem()">افزودن حرکت</button>
+              <button type="button" class="goals-btn-cancel" onclick="toggleGoalForm(&#39;workoutAddForm&#39;,false)">انصراف</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. MEAL PLAN -->
+      <div class="goals-panel" id="goalsPanel-meal">
+        <div class="goals-glass-card">
+          <div class="goals-card-head">
+            <h3>
+              <svg viewBox="0 0 24 24"><path d="M4 12h16a8 8 0 0 1-16 0zM8 12c0-3 2-5 4-5s4 2 4 5M6 20h12"></path></svg>
+              <span>هدف تغذیه و روز هفته</span>
+            </h3>
+            <span class="goals-badge" id="mealCalBadge">۱,۸۵۰ کالری</span>
+          </div>
+          <div class="goals-chip-row" id="mealGoalChips" style="margin-bottom:10px"></div>
+          <div class="goals-week-strip" id="mealWeekStrip"></div>
+          <div class="goals-stat-row-3">
+            <div class="goals-mini-box"><b id="mealProteinVal">۱۲۰ گرم</b><small>پروتئین</small></div>
+            <div class="goals-mini-box"><b id="mealCarbVal">۱۹۵ گرم</b><small>کربوهیدرات</small></div>
+            <div class="goals-mini-box"><b id="mealFatVal">۵۵ گرم</b><small>چربی مفید</small></div>
+          </div>
+        </div>
+
+        <div class="goals-glass-card">
+          <div class="goals-card-head">
+            <h3>
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"></circle><circle cx="12" cy="12" r="3.5"></circle></svg>
+              <span id="mealDayHeading">وعده‌های شنبه</span>
+            </h3>
+            <span class="goals-badge ok" id="mealCountBadge">۴ وعده</span>
+          </div>
+          <div class="goals-item-list" id="mealDayList"></div>
+          <div style="margin-top:10px">
+            <button type="button" class="goals-add-ghost" onclick="toggleGoalForm(&#39;mealAddForm&#39;)">+ افزودن وعده یا خوراکی به این روز</button>
+          </div>
+          <div class="goals-inline-form" id="mealAddForm">
+            <input type="text" id="mealTitleInput" placeholder="نام وعده (مثلاً میان‌وعده: موز و کره بادام‌زمینی)">
+            <div class="goals-inline-grid">
+              <input type="number" id="mealCalInput" placeholder="کالری (مثلاً ۲۵۰)" min="0">
+              <input type="number" id="mealProtInput" placeholder="پروتئین گرم (مثلاً ۱۰)" min="0">
+            </div>
+            <div class="goals-inline-actions">
+              <button type="button" class="goals-btn-save" onclick="addMealItem()">افزودن وعده</button>
+              <button type="button" class="goals-btn-cancel" onclick="toggleGoalForm(&#39;mealAddForm&#39;,false)">انصراف</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. SAVINGS GOALS -->
+      <div class="goals-panel" id="goalsPanel-money">
+        <div class="section-head"><h2>🏆 اهداف پس‌انداز</h2><button onclick="openGoalModal()">+ هدف جدید</button></div>
+        <div id="goalsList"></div>
+      </div>
     </div>
   </div>
 
@@ -21501,10 +22115,10 @@ body.dark .fs-mini-btn { background: rgba(255, 255, 255, .07); border-color: rgb
         <button class="ob-pill-btn" onclick="switchView(&#39;dashboard&#39;)">بازگشت ←</button>
       </div>
       <div class="obligation-tabs" role="tablist" aria-label="دسته تعهدها">
-        <button class="active" id="obTabLoans" onclick="setObligationTab(&#39;loans&#39;)">اقساط و وام‌ها</button>
-        <button id="obTabChecks" onclick="setObligationTab(&#39;checks&#39;)">چک‌ها</button>
-        <button id="obTabDebts" onclick="setObligationTab(&#39;debts&#39;)">طلب و بدهی</button>
-        <button id="obTabSchedule" onclick="setObligationTab(&#39;schedule&#39;)">گزارش ماهانه</button>
+        <button class="active" id="obTabLoans" onclick="setObligationTab(&#39;loans&#39;)"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"></rect><path d="M3 10h18M7 15h4"></path></svg><span>اقساط و وام‌ها</span></button>
+        <button id="obTabChecks" onclick="setObligationTab(&#39;checks&#39;)"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 9h6m-6 4h4"></path></svg><span>چک‌ها</span></button>
+        <button id="obTabDebts" onclick="setObligationTab(&#39;debts&#39;)"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"></path></svg><span>طلب و بدهی</span></button>
+        <button id="obTabSchedule" onclick="setObligationTab(&#39;schedule&#39;)"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"></rect><path d="M7 3v4m10-4v4M3 10h18"></path></svg><span>گزارش ماهانه</span></button>
       </div>
       <div class="obligation-panel active" id="obPanelLoans">
         <div class="chips obligation-chips" id="installmentChips">
@@ -21599,16 +22213,16 @@ body.dark .fs-mini-btn { background: rgba(255, 255, 255, .07); border-color: rgb
       </div>
 
       <div class="cl-mode-tabs" role="tablist" aria-label="حالت نمایش کارها">
-        <button type="button" class="cl-mode-btn is-active" data-mode="all" onclick="setTaskViewMode(&#39;all&#39;)">📋 برنامه کل</button>
-        <button type="button" class="cl-mode-btn" data-mode="week" onclick="setTaskViewMode(&#39;week&#39;)">📅 این هفته</button>
-        <button type="button" class="cl-mode-btn" data-mode="split" onclick="setTaskViewMode(&#39;split&#39;)">🤝 تقسیم کار</button>
+        <button type="button" class="cl-mode-btn is-active" data-mode="all" onclick="setTaskViewMode(&#39;all&#39;)"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2.5"></rect><path d="M9 4V2.5h6V4M9 10h6M9 14h6M9 18h4"></path></svg><span>برنامه کل</span></button>
+        <button type="button" class="cl-mode-btn" data-mode="week" onclick="setTaskViewMode(&#39;week&#39;)"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"></rect><path d="M7 3v4m10-4v4M3 10h18M8 14h4"></path></svg><span>این هفته</span></button>
+        <button type="button" class="cl-mode-btn" data-mode="split" onclick="setTaskViewMode(&#39;split&#39;)"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"></circle><circle cx="16.5" cy="9" r="2.5"></circle><path d="M3 19a6 6 0 0 1 12 0M15.5 19a4.5 4.5 0 0 1 5.5-4.3"></path></svg><span>تقسیم کار</span></button>
       </div>
 
       <div class="cl-filter-strip" id="clAssigneeStrip" aria-label="فیلتر مسئول کار"></div>
       <div class="cl-filter-strip" id="clCategoryStrip" aria-label="فیلتر دسته‌بندی کارها"></div>
 
       <div class="cl-date-bar" id="clDateBar">
-        <span class="cl-date-bar-right" id="clTodayLabel">📅 امروز</span>
+        <span class="cl-date-bar-right" id="clTodayLabel"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"></rect><path d="M7 3v4m10-4v4M3 10h18"></path></svg><span>امروز</span></span>
         <span class="cl-date-bar-left" id="clRemainingLabel">۰ کار باقی‌مانده</span>
       </div>
 
@@ -21618,8 +22232,8 @@ body.dark .fs-mini-btn { background: rgba(255, 255, 255, .07); border-color: rgb
       </button>
 
       <div class="cl-toolbar-row">
-        <button type="button" class="cl-tool-btn" id="clPresetsToggleBtn" onclick="toggleTaskPresetsDrawer()">✨ کارهای آماده</button>
-        <button type="button" class="cl-tool-btn" onclick="openTaskCatManager()">⚙️ مدیریت دسته‌ها و آیکن‌ها</button>
+        <button type="button" class="cl-tool-btn" id="clPresetsToggleBtn" onclick="toggleTaskPresetsDrawer()"><svg viewBox="0 0 24 24"><path d="m12 3 1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"></path></svg><span>کارهای آماده</span></button>
+        <button type="button" class="cl-tool-btn" onclick="openTaskCatManager()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"></path></svg><span>مدیریت دسته‌ها و آیکن‌ها</span></button>
       </div>
       <div id="clPresetsDrawer" class="cl-presets-drawer" style="display:none"></div>
 
@@ -23516,8 +24130,234 @@ function renderBudget(){
   }).join('');
 }
 
+const goalFaNum=(n)=>String(n??0).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const GOAL_DAYS_SHORT=['ش','ی','د','س','چ','پ','ج'];
+const GOAL_DAYS_FULL=['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'];
+const SMOKE_PHASES=[
+  {n:'۱',title:'هفته اول: ثبت محرک‌ها و کاهش ۲۵٪',desc:'حذف ۳ نخ غیرضروری روزانه و به تعویق انداختن اولین نخ به ۳۰ دقیقه بعد از بیداری'},
+  {n:'۲',title:'هفته دوم: شکستن عادت‌های شرطی',desc:'حذف کامل سیگار بعد از چای و ناهار؛ جایگزینی با آب خنک یا آدامس بدون قند'},
+  {n:'۳',title:'هفته سوم: کاهش به ۳ نخ یا جایگزین نیکوتین',desc:'در صورت نیاز مشورت برای برچسب/آدامس نیکوتین و افزایش پیاده‌روی روزانه'},
+  {n:'۴',title:'هفته چهارم: روز صفر و تثبیت روانشناختی',desc:'حذف کامل دخانیات، پاکسازی محیط و پاداش مالی از مبلغ ذخیره‌شده'}
+];
+const SMOKE_TRIGGERS=['استرس کاری','بعد از غذا','چای و قهوه','جمع دوستانه'];
+const MEAL_GOAL_PRESETS={
+  lose:{label:'کاهش وزن',cal:1850,protein:120,carb:195,fat:55},
+  maintain:{label:'تثبیت و سلامت',cal:2200,protein:130,carb:250,fat:70},
+  gain:{label:'افزایش عضله',cal:2650,protein:165,carb:310,fat:80}
+};
+let activeGoalMode='smoke';
+let activeWorkoutPlace='home';
+let activeWorkoutDay=0;
+let activeMealDay=0;
+
+function defaultGoalPlans(){
+  const mkDay=(arr)=>arr.map(x=>({...x}));
+  const defaultMeals=[
+    {id:1,title:'صبحانه: اوتمیل جو دوسر + تخم‌مرغ آب‌پز',cal:420,protein:26,done:true},
+    {id:2,title:'ناهار: سینه مرغ گریل + برنج کته + سالاد',cal:640,protein:48,done:false},
+    {id:3,title:'میان‌وعده: ماست یونانی + ۱۰ عدد بادام',cal:230,protein:16,done:false},
+    {id:4,title:'شام: خوراک عدسی یا ماهی تن با سبزیجات',cal:560,protein:30,done:false}
+  ];
+  return {
+    smoke:{initialDaily:15,dailyLimit:8,usedToday:5,packPrice:80000,targetDays:28,daysElapsed:14,trigger:'استرس کاری'},
+    workout:{
+      home:{activeDays:[0,1,3,5],focus:['بالاتنه و کر','پایین‌تنه','استراحت فعال','فول‌بادی چربی‌سوز','استراحت','کشش و شکم','استراحت'],days:{0:[{id:1,title:'شنا سوئدی استاندارد',meta:'۳ ست × ۱۲ تکرار • ۴۵ ثانیه استراحت',done:true},{id:2,title:'اسکوات وزن بدن',meta:'۴ ست × ۱۵ تکرار • ریتم آرام',done:false},{id:3,title:'پلانک ساعد',meta:'۳ ست × ۴۵ ثانیه • تمرکز بر تنفس',done:false}],1:[{id:4,title:'لانج متناوب',meta:'۳ ست × ۱۲ تکرار هر پا',done:false},{id:5,title:'پل باسن',meta:'۴ ست × ۱۵ تکرار',done:false}],3:[{id:6,title:'برپی بدون پرش',meta:'۳ ست × ۱۰ تکرار',done:false},{id:7,title:'کوهنوردی',meta:'۳ ست × ۳۰ ثانیه',done:false}],5:[{id:8,title:'کشش گربه و گاو + کرانچ',meta:'۱۵ دقیقه سبک',done:false}]}},
+      park:{activeDays:[0,2,4,6],focus:['دویدن هوازی','استراحت','اینتروال و بارفیکس','استراحت','پیاده‌روی سریع','استراحت','نرمش صبحگاهی'],days:{0:[{id:11,title:'گرم‌کردن و نرم‌دوی',meta:'۱۰ دقیقه پیوسته با ضربان ملایم',done:true},{id:12,title:'بارفیکس یا کشش میله پارک',meta:'۳ ست × ۸ تکرار',done:false},{id:13,title:'دویدن اینتروال',meta:'۶ دور × ۳۰ ثانیه تند / ۶۰ ثانیه آرام',done:false}],2:[{id:14,title:'دیپ روی نیمکت پارک',meta:'۳ ست × ۱۲ تکرار',done:false}],4:[{id:15,title:'پیاده‌روی سریع چربی‌سوز',meta:'۳۵ دقیقه پیوسته',done:false}],6:[{id:16,title:'نرمش و تنفس عمیق در فضای باز',meta:'۲۰ دقیقه',done:false}]}},
+      gym:{activeDays:[0,1,3,4],focus:['سینه و جلو بازو','پشت و سرشانه','استراحت','پا و شکم','هوازی و کر','استراحت','استراحت'],days:{0:[{id:21,title:'پرس سینه دمبل',meta:'۴ ست × ۱۰ تکرار • وزنه متوسط',done:true},{id:22,title:'لت سیم‌کش دست باز',meta:'۳ ست × ۱۲ تکرار',done:false},{id:23,title:'تردمیل شیب‌دار',meta:'۲۰ دقیقه • سرعت ۵.۵',done:false}],1:[{id:24,title:'قایقی سیم‌کش',meta:'۴ ست × ۱۲ تکرار',done:false},{id:25,title:'نشر جانب دمبل',meta:'۳ ست × ۱۵ تکرار',done:false}],3:[{id:26,title:'پرس پا دستگاه',meta:'۴ ست × ۱۲ تکرار',done:false}],4:[{id:27,title:'دوچرخه ثابت + پلانک',meta:'۲۵ دقیقه',done:false}]}}
+    },
+    meal:{
+      goal:'lose',
+      days:{0:mkDay(defaultMeals),1:mkDay(defaultMeals),2:mkDay(defaultMeals),3:mkDay(defaultMeals),4:mkDay(defaultMeals),5:mkDay(defaultMeals),6:mkDay(defaultMeals)}
+    }
+  };
+}
+function ensureGoalPlans(){
+  if(!state.goalPlans || typeof state.goalPlans!=='object'){ state.goalPlans=defaultGoalPlans(); return state.goalPlans; }
+  const def=defaultGoalPlans();
+  if(!state.goalPlans.smoke) state.goalPlans.smoke=def.smoke;
+  if(!state.goalPlans.workout) state.goalPlans.workout=def.workout;
+  if(!state.goalPlans.meal) state.goalPlans.meal=def.meal;
+  return state.goalPlans;
+}
+function setGoalMode(mode){
+  activeGoalMode=mode;
+  document.querySelectorAll('#view-goals .goals-mode-tab').forEach(b=>b.classList.toggle('is-active',b.dataset.gtab===mode));
+  document.querySelectorAll('#view-goals .goals-panel').forEach(p=>p.classList.toggle('is-active',p.id==='goalsPanel-'+mode));
+  renderGoals();
+}
+function toggleGoalForm(id,force){
+  const el=document.getElementById(id); if(!el) return;
+  const open=typeof force==='boolean'?force:!el.classList.contains('open');
+  el.classList.toggle('open',open);
+  if(open && id==='smokeCfgForm'){
+    const s=ensureGoalPlans().smoke;
+    document.getElementById('smokeInitInput').value=s.initialDaily;
+    document.getElementById('smokeLimitInput').value=s.dailyLimit;
+    document.getElementById('smokePriceInput').value=s.packPrice;
+    document.getElementById('smokeDaysInput').value=s.targetDays;
+  }
+}
+function stepSmokeCount(d){
+  const s=ensureGoalPlans().smoke;
+  s.usedToday=Math.max(0,Math.min(80,(Number(s.usedToday)||0)+d));
+  save(); renderSmokeGoal();
+}
+function saveSmokeConfig(){
+  const s=ensureGoalPlans().smoke;
+  s.initialDaily=Math.max(1,Number(document.getElementById('smokeInitInput').value)||15);
+  s.dailyLimit=Math.max(0,Number(document.getElementById('smokeLimitInput').value)||0);
+  s.packPrice=Math.max(1000,Number(document.getElementById('smokePriceInput').value)||80000);
+  s.targetDays=Math.max(7,Number(document.getElementById('smokeDaysInput').value)||28);
+  save(); toggleGoalForm('smokeCfgForm',false); renderSmokeGoal(); toast('✅ برنامه ترک دخانیات به‌روزرسانی شد');
+}
+function setSmokeTrigger(tr){
+  ensureGoalPlans().smoke.trigger=tr;
+  save(); renderSmokeGoal();
+}
+function renderSmokeGoal(){
+  const s=ensureGoalPlans().smoke;
+  const limit=Math.max(1,Number(s.dailyLimit)||1);
+  const used=Number(s.usedToday)||0;
+  const init=Math.max(1,Number(s.initialDaily)||15);
+  const reduction=Math.max(0,Math.round(((init-limit)/init)*100));
+  const phaseIdx=Math.min(3,Math.floor(((s.daysElapsed||14)/Math.max(7,s.targetDays||28))*4));
+  const daysLeft=Math.max(0,(s.targetDays||28)-(s.daysElapsed||14));
+  const avoidedPerDay=Math.max(0,init-used);
+  const savedMoney=Math.round((avoidedPerDay*(s.daysElapsed||14)/20)*(s.packPrice||80000));
+  const oxyPct=Math.min(99,Math.max(25,Math.round(50+(reduction*0.45))));
+  const badge=document.getElementById('smokePhaseBadge');
+  if(badge) badge.textContent=`فاز ${goalFaNum(phaseIdx+1)} از ۴ • تنظیمات`;
+  const usedEl=document.getElementById('smokeUsedVal'); if(usedEl) usedEl.textContent=goalFaNum(used);
+  const limEl=document.getElementById('smokeLimitVal'); if(limEl) limEl.textContent=goalFaNum(s.dailyLimit);
+  const subEl=document.getElementById('smokeSubTxt'); if(subEl) subEl.textContent=`هدف اولیه: ${goalFaNum(init)} نخ در روز → کاهش ${goalFaNum(reduction)}٪`;
+  const progEl=document.getElementById('smokeProgFill');
+  if(progEl){ const p=Math.min(100,Math.round((used/limit)*100)); progEl.style.width=p+'%'; progEl.style.background=used>s.dailyLimit?'linear-gradient(90deg,#ef4444,#f97316)':''; }
+  const dlEl=document.getElementById('smokeDaysLeftVal'); if(dlEl) dlEl.textContent=`${goalFaNum(daysLeft)} روز`;
+  const smEl=document.getElementById('smokeSavedMoneyVal'); if(smEl) smEl.textContent=`${fmt(savedMoney)} ت`;
+  const oxEl=document.getElementById('smokeOxygenVal'); if(oxEl) oxEl.textContent=`${goalFaNum(oxyPct)}٪`;
+  const phEl=document.getElementById('smokePhaseList');
+  if(phEl) phEl.innerHTML=SMOKE_PHASES.map((ph,i)=>`<div class="goals-phase-item${i===phaseIdx?' is-current':''}"><div class="goals-phase-dot">${ph.n}</div><div class="goals-phase-body"><b>${ph.title}</b><small>${ph.desc}</small></div></div>`).join('');
+  const trEl=document.getElementById('smokeTriggerChips');
+  if(trEl) trEl.innerHTML=SMOKE_TRIGGERS.map(t=>`<button type="button" class="goals-pill-chip${s.trigger===t?' is-active':''}" onclick="setSmokeTrigger('${t}')">${t}</button>`).join('');
+}
+function setWorkoutPlace(place){ activeWorkoutPlace=place; renderWorkoutGoal(); }
+function setWorkoutDay(day){ activeWorkoutDay=day; renderWorkoutGoal(); }
+function toggleWorkoutRestDay(){
+  const cfg=ensureGoalPlans().workout[activeWorkoutPlace];
+  const idx=cfg.activeDays.indexOf(activeWorkoutDay);
+  if(idx>=0) cfg.activeDays.splice(idx,1); else cfg.activeDays.push(activeWorkoutDay);
+  save(); renderWorkoutGoal();
+}
+function toggleWorkoutDone(idx){
+  const cfg=ensureGoalPlans().workout[activeWorkoutPlace];
+  const arr=cfg.days[activeWorkoutDay]||[];
+  if(arr[idx]){ arr[idx].done=!arr[idx].done; save(); renderWorkoutGoal(); }
+}
+function deleteWorkoutItem(idx){
+  const cfg=ensureGoalPlans().workout[activeWorkoutPlace];
+  const arr=cfg.days[activeWorkoutDay]||[];
+  arr.splice(idx,1); save(); renderWorkoutGoal();
+}
+function addWorkoutItem(){
+  const title=(document.getElementById('workoutTitleInput')?.value||'').trim();
+  const meta=(document.getElementById('workoutMetaInput')?.value||'').trim()||'۳ ست × ۱۲ تکرار';
+  if(!title){ toast('⚠️ نام حرکت را وارد کنید'); return; }
+  const cfg=ensureGoalPlans().workout[activeWorkoutPlace];
+  if(!cfg.activeDays.includes(activeWorkoutDay)) cfg.activeDays.push(activeWorkoutDay);
+  if(!cfg.days[activeWorkoutDay]) cfg.days[activeWorkoutDay]=[];
+  cfg.days[activeWorkoutDay].push({id:uid(),title,meta,done:false});
+  document.getElementById('workoutTitleInput').value='';
+  document.getElementById('workoutMetaInput').value='';
+  toggleGoalForm('workoutAddForm',false);
+  save(); renderWorkoutGoal(); toast('💪 حرکت به برنامه اضافه شد');
+}
+function renderWorkoutGoal(){
+  const w=ensureGoalPlans().workout;
+  const cfg=w[activeWorkoutPlace]||w.home;
+  const places=[
+    {id:'home',label:'منزل',svg:'<svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10h-6v-6h-6v6H3z"/></svg>'},
+    {id:'park',label:'پارک',svg:'<svg viewBox="0 0 24 24"><path d="M12 21V9m0 5C6 14 4 10 4 6c5 0 8 2 8 8zm0-3c0-5 3-8 8-8 0 5-3 8-8 8z"/></svg>'},
+    {id:'gym',label:'باشگاه',svg:'<svg viewBox="0 0 24 24"><path d="M6 8v8m-3-6v4m18-4v4m-3-6v8M6 12h12"/></svg>'}
+  ];
+  const pc=document.getElementById('workoutPlaceChips');
+  if(pc) pc.innerHTML=places.map(p=>`<button type="button" class="goals-pill-chip${activeWorkoutPlace===p.id?' is-active':''}" onclick="setWorkoutPlace('${p.id}')">${p.svg}<span>${p.label}</span></button>`).join('');
+  const acBadge=document.getElementById('workoutActiveCountBadge');
+  if(acBadge) acBadge.textContent=`${goalFaNum(cfg.activeDays.length)} روز در هفته`;
+  const strip=document.getElementById('workoutWeekStrip');
+  if(strip) strip.innerHTML=GOAL_DAYS_SHORT.map((d,i)=>`<button type="button" class="goals-day-btn${cfg.activeDays.includes(i)?' has-plan':''}${activeWorkoutDay===i?' is-active':''}" onclick="setWorkoutDay(${i})"><span>${d}</span><span class="dot"></span></button>`).join('');
+  const placeName=activeWorkoutPlace==='home'?'منزل':activeWorkoutPlace==='park'?'پارک':'باشگاه';
+  const isRest=!cfg.activeDays.includes(activeWorkoutDay);
+  const headEl=document.getElementById('workoutDayHeading');
+  if(headEl) headEl.textContent=`برنامه ${GOAL_DAYS_FULL[activeWorkoutDay]} — ${(cfg.focus&&cfg.focus[activeWorkoutDay])||'تمرین'} (${placeName})`;
+  const restBtn=document.getElementById('workoutToggleRestBtn');
+  if(restBtn){ restBtn.textContent=isRest?'روز استراحت (تغییر)':'روز تمرینی (تغییر)'; restBtn.className='goals-badge '+(isRest?'warn':'ok'); }
+  const listEl=document.getElementById('workoutDayList');
+  if(!listEl) return;
+  const items=(cfg.days&&cfg.days[activeWorkoutDay])||[];
+  if(isRest){
+    listEl.innerHTML=`<div class="goals-plan-row"><div class="goals-plan-ico"><svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg></div><div class="goals-plan-info"><div class="goals-plan-title">ریکاوری و استراحت عضلانی</div><div class="goals-plan-meta">۱۰ دقیقه حرکات کششی سبک و نوشیدن آب کافی</div></div></div>`;
+  } else if(!items.length){
+    listEl.innerHTML=`<div class="goals-plan-row"><div class="goals-plan-info"><div class="goals-plan-title">حرکتی ثبت نشده است</div><div class="goals-plan-meta">از دکمه زیر حرکت‌های این روز را اضافه کنید</div></div></div>`;
+  } else {
+    listEl.innerHTML=items.map((it,idx)=>`<div class="goals-plan-row${it.done?' done':''}"><div class="goals-plan-ico"><svg viewBox="0 0 24 24"><path d="M6 8v8m-3-6v4m18-4v4m-3-6v8M6 12h12"/></svg></div><div class="goals-plan-info"><div class="goals-plan-title">${escapeHtml(it.title)}</div><div class="goals-plan-meta">${escapeHtml(it.meta||'')}</div></div><button type="button" class="goals-del-btn" onclick="deleteWorkoutItem(${idx})" aria-label="حذف"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button><button type="button" class="goals-check-circle" onclick="toggleWorkoutDone(${idx})" aria-label="انجام شد">${it.done?'<svg viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg>':''}</button></div>`).join('');
+  }
+}
+function setMealGoalType(g){ ensureGoalPlans().meal.goal=g; save(); renderMealGoal(); }
+function setMealDay(d){ activeMealDay=d; renderMealGoal(); }
+function toggleMealDone(idx){
+  const arr=ensureGoalPlans().meal.days[activeMealDay]||[];
+  if(arr[idx]){ arr[idx].done=!arr[idx].done; save(); renderMealGoal(); }
+}
+function deleteMealItem(idx){
+  const arr=ensureGoalPlans().meal.days[activeMealDay]||[];
+  arr.splice(idx,1); save(); renderMealGoal();
+}
+function addMealItem(){
+  const title=(document.getElementById('mealTitleInput')?.value||'').trim();
+  const cal=Math.max(0,Number(document.getElementById('mealCalInput')?.value)||0);
+  const protein=Math.max(0,Number(document.getElementById('mealProtInput')?.value)||0);
+  if(!title){ toast('⚠️ نام وعده را وارد کنید'); return; }
+  const m=ensureGoalPlans().meal;
+  if(!m.days[activeMealDay]) m.days[activeMealDay]=[];
+  m.days[activeMealDay].push({id:uid(),title,cal,protein,done:false});
+  document.getElementById('mealTitleInput').value='';
+  document.getElementById('mealCalInput').value='';
+  document.getElementById('mealProtInput').value='';
+  toggleGoalForm('mealAddForm',false);
+  save(); renderMealGoal(); toast('🥗 وعده غذایی اضافه شد');
+}
+function renderMealGoal(){
+  const m=ensureGoalPlans().meal;
+  const preset=MEAL_GOAL_PRESETS[m.goal]||MEAL_GOAL_PRESETS.lose;
+  const items=(m.days&&m.days[activeMealDay])||[];
+  const totalCal=items.reduce((s,x)=>s+(Number(x.cal)||0),0)||preset.cal;
+  const totalProt=items.reduce((s,x)=>s+(Number(x.protein)||0),0)||preset.protein;
+  const calB=document.getElementById('mealCalBadge'); if(calB) calB.textContent=`${fmt(totalCal)} کالری`;
+  const pEl=document.getElementById('mealProteinVal'); if(pEl) pEl.textContent=`${goalFaNum(totalProt)} گرم`;
+  const cEl=document.getElementById('mealCarbVal'); if(cEl) cEl.textContent=`${goalFaNum(preset.carb)} گرم`;
+  const fEl=document.getElementById('mealFatVal'); if(fEl) fEl.textContent=`${goalFaNum(preset.fat)} گرم`;
+  const gc=document.getElementById('mealGoalChips');
+  if(gc) gc.innerHTML=Object.entries(MEAL_GOAL_PRESETS).map(([k,v])=>`<button type="button" class="goals-pill-chip${m.goal===k?' is-active':''}" onclick="setMealGoalType('${k}')">${v.label}</button>`).join('');
+  const strip=document.getElementById('mealWeekStrip');
+  if(strip) strip.innerHTML=GOAL_DAYS_SHORT.map((d,i)=>`<button type="button" class="goals-day-btn${((m.days[i]||[]).length)?' has-plan':''}${activeMealDay===i?' is-active':''}" onclick="setMealDay(${i})"><span>${d}</span><span class="dot"></span></button>`).join('');
+  const hEl=document.getElementById('mealDayHeading'); if(hEl) hEl.textContent=`وعده‌های ${GOAL_DAYS_FULL[activeMealDay]}`;
+  const cntB=document.getElementById('mealCountBadge'); if(cntB) cntB.textContent=`${goalFaNum(items.length)} وعده`;
+  const listEl=document.getElementById('mealDayList');
+  if(!listEl) return;
+  if(!items.length){
+    listEl.innerHTML=`<div class="goals-plan-row"><div class="goals-plan-info"><div class="goals-plan-title">وعده‌ای ثبت نشده است</div><div class="goals-plan-meta">از دکمه زیر وعده‌های این روز را اضافه کنید</div></div></div>`;
+  } else {
+    listEl.innerHTML=items.map((it,idx)=>`<div class="goals-plan-row${it.done?' done':''}"><div class="goals-plan-ico"><svg viewBox="0 0 24 24"><path d="M4 12h16a8 8 0 0 1-16 0zM8 12c0-3 2-5 4-5s4 2 4 5"/></svg></div><div class="goals-plan-info"><div class="goals-plan-title">${escapeHtml(it.title)}</div><div class="goals-plan-meta">${goalFaNum(it.cal||0)} کالری • ${goalFaNum(it.protein||0)} گرم پروتئین</div></div><button type="button" class="goals-del-btn" onclick="deleteMealItem(${idx})" aria-label="حذف"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button><button type="button" class="goals-check-circle" onclick="toggleMealDone(${idx})" aria-label="انجام شد">${it.done?'<svg viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg>':''}</button></div>`).join('');
+  }
+}
+
 function renderGoals(){
+  ensureGoalPlans();
+  renderSmokeGoal();
+  renderWorkoutGoal();
+  renderMealGoal();
   const el=document.getElementById('goalsList');
+  if(!el) return;
   if(!state.goals.length){ el.innerHTML=`<div class="card empty"><div class="big">🏆</div>هنوز هدفی تعیین نشده است.</div>`; return; }
   el.innerHTML=state.goals.map(g=>{ const pct=Math.min(100,Math.round((g.current||0)/g.target*100)); const acc=g.accountId?accById(g.accountId):null;
     return `<div class="goal-card"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="font-size:14px">${escapeHtml(g.title)}</h3><button class="tx-del" onclick="deleteGoal(${g.id})">🗑️</button></div><div style="font-size:12px;margin:6px 0 10px;opacity:.85">${fmt(g.current)} از ${fmt(g.target)} تومان — ${pct}٪${acc?` <span style="opacity:.8">• 🏦 ${escapeHtml(acc.name)}</span>`:''}</div><div class="progress" style="background:#d1fae5"><div class="progress-fill" style="width:${pct}%;background:linear-gradient(90deg,#10b981,#059669)"></div></div><div style="display:flex;gap:7px;margin-top:11px"><button class="budget-edit" style="flex:1;padding:8px" onclick="addToGoal(${g.id},500000)">+ ${fmt(500000)} ${currencyUnit()}</button><button class="budget-edit" style="flex:1;padding:8px" onclick="addToGoal(${g.id},1000000)">+ ${fmt(1000000)} ${currencyUnit()}</button><button class="budget-edit" style="flex:1;padding:8px" onclick="addToGoal(${g.id},5000000)">+ ${fmt(5000000)} ${currencyUnit()}</button></div></div>`;
@@ -25432,7 +26272,57 @@ const TASK_ICON_BANK=[
   {id:'beauty',label:'زیبایی و مراقبت',keywords:'آرایشگاه زیبایی پوست مراقبت',svg:'<svg viewBox="0 0 24 24"><circle cx="7" cy="17" r="4"/><circle cx="17" cy="17" r="4"/><path d="m10 14 9-11M14 14 5 3"/></svg>'},
   {id:'music',label:'موسیقی و سرگرمی',keywords:'موسیقی فیلم سرگرمی تمرین',svg:'<svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13M9 9l12-2"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="18" cy="16" rx="3" ry="2"/></svg>'},
   {id:'lock',label:'امنیت و کلید',keywords:'کلید قفل رمز امنیت بیمه',svg:'<svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'},
-  {id:'star',label:'اولویت و مهم',keywords:'مهم فوری ستاره اولویت ویژه',svg:'<svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/></svg>'}
+  {id:'star',label:'اولویت و مهم',keywords:'مهم فوری ستاره اولویت ویژه',svg:'<svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/></svg>'},
+  {id:'broom',label:'جارو و گردگیری',keywords:'جارو گردگیری تی نظافت',svg:'<svg viewBox="0 0 24 24"><path d="M12 3v9m-5 0h10l2 9H5zM8 16v5m4-5v5m4-5v5"/></svg>'},
+  {id:'iron',label:'اتو و مرتب‌سازی',keywords:'اتو لباس چروک مرتب',svg:'<svg viewBox="0 0 24 24"><path d="M4 17h16l-2-6a4 4 0 0 0-3.8-3H9m-5 9v2h16v-2"/></svg>'},
+  {id:'bed',label:'خواب و اتاق',keywords:'تخت خواب روتختی ملحفه اتاق',svg:'<svg viewBox="0 0 24 24"><path d="M3 7v11m18-6v6M3 14h18M7 14v-3a2 2 0 0 1 2-2h9a3 3 0 0 1 3 3v2"/></svg>'},
+  {id:'sofa',label:'پذیرایی و مبل',keywords:'مبل پذیرایی نشیمن چیدمان',svg:'<svg viewBox="0 0 24 24"><path d="M4 11V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3M3 11h18v6H3zM5 17v2m14-2v2"/></svg>'},
+  {id:'window',label:'پنجره و پرده',keywords:'پنجره شیشه پرده تهویه',svg:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 4v16M4 12h16"/></svg>'},
+  {id:'fridge',label:'یخچال و فریزر',keywords:'یخچال فریزر خوراکی نگهداری',svg:'<svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M6 10h12M9 6.5v1.5M9 13v3"/></svg>'},
+  {id:'dish',label:'میز و پذیرایی',keywords:'بشقاب سفره میز شام ناهار',svg:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3.5"/><path d="M3 12h1m16 0h1"/></svg>'},
+  {id:'tea',label:'نوشیدنی و آب',keywords:'لیوان آب شربت چای دمنوش',svg:'<svg viewBox="0 0 24 24"><path d="M7 4h10l-1.2 15a2 2 0 0 1-2 1.8h-3.6a2 2 0 0 1-2-1.8zM7 9h10"/></svg>'},
+  {id:'cake',label:'کیک و تولد',keywords:'کیک شیرینی تولد جشن مهمانی',svg:'<svg viewBox="0 0 24 24"><path d="M4 13h16v7H4zM6 13v-3a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3M12 5v3"/></svg>'},
+  {id:'salad',label:'تغذیه و رژیم',keywords:'سالاد رژیم غذایی سالم سبزیجات',svg:'<svg viewBox="0 0 24 24"><path d="M4 12h16a8 8 0 0 1-16 0zM8 12c0-3 2-5 4-5s4 2 4 5M6 20h12"/></svg>'},
+  {id:'bag',label:'کیف و خرید',keywords:'کیف خرید ساک فروشگاه',svg:'<svg viewBox="0 0 24 24"><path d="M6 8h12l1 12H5zM9 8V6a3 3 0 0 1 6 0v2"/></svg>'},
+  {id:'receipt',label:'فاکتور و رسید',keywords:'رسید فاکتور هزینه حسابداری',svg:'<svg viewBox="0 0 24 24"><path d="M5 3h14v18l-2.5-1.5L14 21l-2-1.5L10 21l-2.5-1.5L5 21zM8 8h8M8 12h8M8 16h5"/></svg>'},
+  {id:'mail',label:'نامه و ایمیل',keywords:'ایمیل نامه پیام مکاتبه',svg:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>'},
+  {id:'wallet',label:'کیف پول و نقد',keywords:'کیف پول نقد بودجه خرج',svg:'<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M16 12h5v3h-5a1.5 1.5 0 0 1 0-3z"/></svg>'},
+  {id:'chart',label:'گزارش و آمار',keywords:'نمودار آمار گزارش بررسی',svg:'<svg viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5M12 16V7M17 16v-8"/></svg>'},
+  {id:'target',label:'هدف و برنامه‌ریزی',keywords:'هدف تمرکز برنامه دستاورد',svg:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>'},
+  {id:'alarm',label:'زنگ و یادآور',keywords:'زنگ هشدار یادآور بیداری',svg:'<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M5 3 2 6m20 0-3-3"/></svg>'},
+  {id:'clock',label:'زمان‌بندی و ساعت',keywords:'ساعت زمان وقت موعد',svg:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'},
+  {id:'notebook',label:'دفترچه و یادداشت',keywords:'یادداشت دفتر نوشتن لیست',svg:'<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4M3 8h2M3 12h2M3 16h2"/></svg>'},
+  {id:'pen',label:'نوشتن و امضا',keywords:'خودکار نوشتن امضا فرم',svg:'<svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>'},
+  {id:'graduation',label:'آموزش و کلاس',keywords:'دانشگاه کلاس امتحان دوره',svg:'<svg viewBox="0 0 24 24"><path d="m2 10 10-5 10 5-10 5zM6 12v5c0 2 3 3 6 3s6-1 6-3v-5"/></svg>'},
+  {id:'backpack',label:'کوله و مدرسه',keywords:'کوله مدرسه دانشگاه وسایل',svg:'<svg viewBox="0 0 24 24"><path d="M6 10a6 6 0 0 1 12 0v10H6zM9 4h6M8 14h8"/></svg>'},
+  {id:'code',label:'کدنویسی و فنی',keywords:'برنامه‌نویسی کد سایت سیستم',svg:'<svg viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg>'},
+  {id:'headphones',label:'پادکست و صدا',keywords:'هدفون پادکست صوت جلسه',svg:'<svg viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3M4 15a2 2 0 0 0 2 2h1v-5H6a2 2 0 0 0-2 2zm16 0a2 2 0 0 1-2 2h-1v-5h1a2 2 0 0 1 2 2z"/></svg>'},
+  {id:'camera',label:'عکاسی و تصویر',keywords:'دوربین عکس فیلم مدرک',svg:'<svg viewBox="0 0 24 24"><path d="M4 7h4l2-3h4l2 3h4v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg>'},
+  {id:'tv',label:'تلویزیون و نمایش',keywords:'تلویزیون فیلم سریال نمایشگر',svg:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg>'},
+  {id:'gamepad',label:'بازی و سرگرمی',keywords:'بازی گیم تفریح استراحت',svg:'<svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="4"/><path d="M8 10v4m-2-2h4m5-1h.01M17 13h.01"/></svg>'},
+  {id:'bike',label:'دوچرخه و مسیر',keywords:'دوچرخه ورزش پیک مسیر',svg:'<svg viewBox="0 0 24 24"><circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="m6 16 4-7h4l4 7M10 9l-1-3h3"/></svg>'},
+  {id:'bus',label:'مترو و اتوبوس',keywords:'اتوبوس مترو رفت‌وآمد بلیت',svg:'<svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="14" rx="3"/><path d="M5 11h14M8 18v2m8-2v2M8.5 14.5h.01M15.5 14.5h.01"/></svg>'},
+  {id:'fuel',label:'سوخت و بنزین',keywords:'بنزین پمپ سوخت گازوئیل',svg:'<svg viewBox="0 0 24 24"><path d="M4 20V6a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v14M3 20h13M15 9l4 3v6a2 2 0 0 1-2 2h-2M7 8h5v4H7z"/></svg>'},
+  {id:'map_pin',label:'آدرس و لوکیشن',keywords:'مکان آدرس لوکیشن بازدید',svg:'<svg viewBox="0 0 24 24"><path d="M12 21s-6-5.5-6-11a6 6 0 1 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>'},
+  {id:'compass',label:'مسیریابی و گشت',keywords:'قطب‌نما مسیر گردش نقشه',svg:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2.2 5.3-5.3 2.2 2.2-5.3z"/></svg>'},
+  {id:'umbrella',label:'چتر و هواشناسی',keywords:'چتر باران هوا بیمه احتیاط',svg:'<svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 18 0zM12 12v6a2 2 0 0 0 4 0"/></svg>'},
+  {id:'sun',label:'صبح و روزانه',keywords:'صبح آفتاب روز انرژی',svg:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2m0 14v2M3 12h2m14 0h2m-3.6-6.4-1.4 1.4M7 17l-1.4 1.4m0-12.8L7 7m10 10 1.4 1.4"/></svg>'},
+  {id:'moon',label:'شب و استراحت',keywords:'شب خواب استراحت روتین شب',svg:'<svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>'},
+  {id:'run',label:'دویدن و پیاده‌روی',keywords:'دویدن پیاده‌روی قدم تمرین',svg:'<svg viewBox="0 0 24 24"><circle cx="14" cy="5" r="2"/><path d="m9 20 2-6-3-2 3-3 4 2 3-2M12 14l4 6"/></svg>'},
+  {id:'heart',label:'علاقه و مراقبت',keywords:'قلب سلامتی عشق خانواده',svg:'<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/></svg>'},
+  {id:'tooth',label:'دندانپزشکی و مسواک',keywords:'مسواک دندان دندانپزشک بهداشت',svg:'<svg viewBox="0 0 24 24"><path d="M7 4c-2 0-3 2-3 4.5 0 3 1.5 5 2 8.5.3 2 1.5 3 2.5 2s1.5-3 3.5-3 2.5 1 3.5 2 2.2 0 2.5-2c.5-3.5 2-5.5 2-8.5C20 6 19 4 17 4c-2 0-3 1-5 1S9 4 7 4z"/></svg>'},
+  {id:'scissors',label:'اصلاح و پیرایش',keywords:'قیچی آرایشگاه اصلاح کاردستی',svg:'<svg viewBox="0 0 24 24"><circle cx="6" cy="7" r="2.5"/><circle cx="6" cy="17" r="2.5"/><path d="M8.5 8.5 20 17M8.5 15.5 20 7"/></svg>'},
+  {id:'shoe',label:'کفش و کمد',keywords:'کفش جاکفشی واکس تمیز',svg:'<svg viewBox="0 0 24 24"><path d="M4 15v3h16v-2c0-2-2-3-5-3l-3-4-4 2c-2 1-4 2-4 4z"/></svg>'},
+  {id:'trophy',label:'جایزه و موفقیت',keywords:'جام مسابقه هدف موفقیت',svg:'<svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v5M8 20h8"/></svg>'},
+  {id:'flag',label:'نشان و اولویت',keywords:'پرچم نشان مهم پیگیری',svg:'<svg viewBox="0 0 24 24"><path d="M5 21V4m0 0h11l-2 4 2 4H5"/></svg>'},
+  {id:'bookmark',label:'نشانک و ذخیره',keywords:'نشانک ذخیره مطالعه مهم',svg:'<svg viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4z"/></svg>'},
+  {id:'folder',label:'پوشه و مدارک',keywords:'پوشه سند مدرک بایگانی',svg:'<svg viewBox="0 0 24 24"><path d="M3 6h6l2 2h10v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>'},
+  {id:'archive',label:'انبار و جعبه',keywords:'جعبه انبار کارتن بسته‌بندی',svg:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8M10 12h4"/></svg>'},
+  {id:'bell',label:'اعلان و اطلاع‌رسانی',keywords:'اعلان زنگ خبر یادآوری',svg:'<svg viewBox="0 0 24 24"><path d="M6 10a6 6 0 0 1 12 0c0 4 2 6 2 6H4s2-2 2-6zM10 19a2 2 0 0 0 4 0"/></svg>'},
+  {id:'shield',label:'بیمه و گارانتی',keywords:'سپر بیمه گارانتی محافظت',svg:'<svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6z"/></svg>'},
+  {id:'battery',label:'شارژ و پاوربانک',keywords:'باتری شارژ گوشی برق',svg:'<svg viewBox="0 0 24 24"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 10v4M7 10v4m4-4v4"/></svg>'},
+  {id:'cloud',label:'بکاپ و ابری',keywords:'ابر بکاپ پشتیبان همگام‌سازی',svg:'<svg viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-7.9A5.5 5.5 0 0 0 7 9.5 4 4 0 0 0 7 18z"/></svg>'},
+  {id:'printer',label:'پرینت و کپی',keywords:'چاپ پرینت اسکن کپی مدرک',svg:'<svg viewBox="0 0 24 24"><path d="M6 9V4h12v5M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>'}
 ];
 
 const TASK_CATEGORIES_DEFAULT=[
@@ -25800,7 +26690,7 @@ function renderTaskCatManager(){
       <div class="task-cat-mgr-info"><b>${escapeHtml(c.label)}</b><small>${fmtCount(cnt)} کار ثبت‌شده</small></div>
       <div class="task-cat-mgr-actions">
         <button type="button" class="budget-edit" onclick="editTaskCategory('${safeId}')">ویرایش</button>
-        <button type="button" class="tx-del" onclick="deleteTaskCategory('${safeId}')">🗑️</button>
+        <button type="button" class="tx-del" aria-label="حذف" onclick="deleteTaskCategory('${safeId}')"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-13"/></svg></button>
       </div>
     </div>`;
   }).join('');
@@ -25825,18 +26715,24 @@ function renderTasks(){
   document.querySelectorAll('#view-tasks .cl-mode-btn').forEach(btn=>{
     btn.classList.toggle('is-active',btn.dataset.mode===taskViewState.mode);
   });
+  const svgUsers='<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M3 19a6 6 0 0 1 12 0M15.5 19a4.5 4.5 0 0 1 5.5-4.3"/></svg>';
+  const svgUser='<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>';
+  const svgAll='<svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>';
+  const svgCal='<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg>';
+  const svgClock='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+  const svgTrash='<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-13"/></svg>';
   const assignees=[...new Set(['خودم',...allTasks.map(t=>t.assignee||'خودم')])];
   const assStrip=document.getElementById('clAssigneeStrip');
   if(assStrip){
-    assStrip.innerHTML=`<button type="button" class="cl-filter-chip${taskViewState.assignee==='all'?' is-active':''}" onclick="setTaskAssigneeFilter('all')">👥 همه (${fmtCount(allTasks.length)})</button>`
+    assStrip.innerHTML=`<button type="button" class="cl-filter-chip${taskViewState.assignee==='all'?' is-active':''}" onclick="setTaskAssigneeFilter('all')">${svgUsers}<span>همه (${fmtCount(allTasks.length)})</span></button>`
       +assignees.map(a=>{
         const cnt=allTasks.filter(t=>(t.assignee||'خودم')===a).length;
-        return `<button type="button" class="cl-filter-chip${taskViewState.assignee===a?' is-active':''}" onclick="setTaskAssigneeFilter('${escapeHtml(a).replace(/'/g,"\\'")}')">${a==='خودم'?'👤':'🤝'} ${escapeHtml(a)} (${fmtCount(cnt)})</button>`;
+        return `<button type="button" class="cl-filter-chip${taskViewState.assignee===a?' is-active':''}" onclick="setTaskAssigneeFilter('${escapeHtml(a).replace(/'/g,"\\'")}')">${a==='خودم'?svgUser:svgUsers}<span>${escapeHtml(a)} (${fmtCount(cnt)})</span></button>`;
       }).join('');
   }
   const catStrip=document.getElementById('clCategoryStrip');
   if(catStrip){
-    catStrip.innerHTML=`<button type="button" class="cl-filter-chip${taskViewState.category==='all'?' is-active':''}" onclick="setTaskCategoryFilter('all')">✨ همه دسته‌ها</button>`
+    catStrip.innerHTML=`<button type="button" class="cl-filter-chip${taskViewState.category==='all'?' is-active':''}" onclick="setTaskCategoryFilter('all')">${svgAll}<span>همه دسته‌ها</span></button>`
       +cats.map(c=>`<button type="button" class="cl-filter-chip${taskViewState.category===c.id?' is-active':''}" onclick="setTaskCategoryFilter('${escapeHtml(c.id).replace(/'/g,"\\'")}')">${c.svg}<span>${escapeHtml(c.label)}</span></button>`).join('');
   }
   renderTaskPresetsDrawer();
@@ -25854,7 +26750,7 @@ function renderTasks(){
   const sort=(a,b)=>(Number(b.createdAt)||Number(b.id)||0)-(Number(a.createdAt)||Number(a.id)||0);
   const pending=filtered.filter(t=>!t.done).sort(sort),done=filtered.filter(t=>!!t.done).sort(sort);
   const todayEl=document.getElementById('clTodayLabel'),remEl=document.getElementById('clRemainingLabel'),allDoneEl=document.getElementById('clAllDoneBanner');
-  if(todayEl)todayEl.textContent='📅 امروز '+faDate(todayStr());
+  if(todayEl)todayEl.innerHTML=`${svgCal}<span>امروز ${escapeHtml(faDate(todayStr()))}</span>`;
   if(remEl)remEl.textContent=pending.length?`${fmtCount(pending.length)} کار باقی‌مانده`:'همهٔ کارها انجام شده';
   if(allDoneEl)allDoneEl.style.display=(filtered.length>0&&pending.length===0)?'flex':'none';
   const renderCard=t=>{
@@ -25869,12 +26765,12 @@ function renderTasks(){
         <div class="task-title">${escapeHtml(t.title)}</div>
         ${t.note?`<div class="task-note">${escapeHtml(t.note)}</div>`:''}
         <div class="task-badges-row">
-          <span class="task-assignee-pill">${ass==='خودم'?'👤':'🤝'} ${escapeHtml(ass)}</span>
+          <span class="task-assignee-pill">${ass==='خودم'?svgUser:svgUsers}<span>${escapeHtml(ass)}</span></span>
           <span class="task-cat-pill">${escapeHtml(cat.label)}</span>
-          ${t.time?`<span class="task-cat-pill">🕒 ${escapeHtml(faTime(t.time))}</span>`:''}
+          ${t.time?`<span class="task-cat-pill">${svgClock}<span>${escapeHtml(faTime(t.time))}</span></span>`:''}
         </div>
       </div>
-      <div class="task-actions"><button class="budget-edit" aria-label="ویرایش" onclick="openTaskModal(${t.id})">ویرایش</button><button class="tx-del" aria-label="حذف" onclick="deleteTask(${t.id})">🗑️</button></div>
+      <div class="task-actions"><button class="budget-edit" aria-label="ویرایش" onclick="openTaskModal(${t.id})">ویرایش</button><button class="tx-del" aria-label="حذف" onclick="deleteTask(${t.id})">${svgTrash}</button></div>
       <button class="task-check" aria-label="${t.done?'علامت‌گذاری به‌عنوان انجام‌نشده':'علامت‌گذاری به‌عنوان انجام‌شده'}" onclick="toggleTask(${t.id})">${t.done?'✓':''}</button>
     </article>`;
   };
@@ -34619,10 +35515,9 @@ window.LIHO_ANALYTICS_DATA = {"meta": {"year": 1405, "month": 9, "day": 1, "days
       th.classList.toggle('fl-burst-b', !nextA);
       th.setAttribute('data-fl-moving', '1');
       const anim = th.animate([
-        { transform: `translate(${dx.toFixed(2)}px, ${dy.toFixed(2)}px) scale(${sx0.toFixed(4)}, ${glideBoost > 1 ? '.965' : '1'})`, offset: 0 },
-        { transform: `translate(${(dx * 0.08).toFixed(2)}px, ${(dy * 0.08).toFixed(2)}px) scale(${sxMid.toFixed(4)}, 1)`, offset: 0.68 },
+        { transform: `translate(${dx.toFixed(2)}px, ${dy.toFixed(2)}px) scale(${sx0.toFixed(4)}, 1)`, offset: 0 },
         { transform: 'translate(0px, 0px) scale(1, 1)', offset: 1 }
-      ], { duration: 285, easing: 'cubic-bezier(.2,.85,.25,1.06)' });
+      ], { duration: 140, easing: 'cubic-bezier(.22, 1, .36, 1)' });
       anim.onfinish = () => {
         if (!th.getAnimations?.().some(a => a.playState === 'running')) th.removeAttribute('data-fl-moving');
       };
