@@ -5824,62 +5824,130 @@ html body.dark #lihoTopbar .liho-topbar-copy p { color: #C8C2DC !important; }
 html body #lihoTopbar .liho-wordmark,
 html body #lihoTopbarMark { display: none !important; }
 
-/* ---------- Analytics flow-bridge arrows: exact midpoint between adjacent cards ---------- */
+/* ---------- Analytics flow-bridge: clear equation & status header ---------- */
 #view-stats .flow-bridge,
 #view-stats .t1-stage .flow-bridge {
-  grid-template-columns: minmax(0, 1fr) 13px minmax(0, 1fr) 13px minmax(0, 1fr) !important;
-  column-gap: 4.5px !important;
+  grid-template-columns: minmax(0, 1fr) 20px minmax(0, 1fr) 20px minmax(0, 1fr) !important;
+  column-gap: 4px !important;
+  row-gap: 8px !important;
+  padding-top: 10px !important;
+}
+#view-stats .flow-bridge .fb-head {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 4px 2px;
+}
+#view-stats .flow-bridge .fb-title {
+  font-size: 10.5px;
+  font-weight: 850;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#view-stats .flow-bridge .fb-status {
+  font-size: 9.5px;
+  font-weight: 850;
+  padding: 3px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  background: rgba(16, 185, 129, .14);
+  color: #047857;
+  border: 1px solid rgba(16, 185, 129, .26);
+}
+#view-stats .flow-bridge .fb-status.is-neg {
+  background: rgba(244, 63, 94, .13);
+  color: #be123c;
+  border-color: rgba(244, 63, 94, .26);
+}
+html body.dark #view-stats .flow-bridge .fb-status,
+#view-stats .t1-stage[data-theme="dark"] .flow-bridge .fb-status {
+  background: rgba(16, 185, 129, .2);
+  color: #6ee7b7;
+}
+html body.dark #view-stats .flow-bridge .fb-status.is-neg,
+#view-stats .t1-stage[data-theme="dark"] .flow-bridge .fb-status.is-neg {
+  background: rgba(244, 63, 94, .22);
+  color: #fda4af;
 }
 #view-stats .flow-bridge .fb-link,
 #view-stats .t1-stage .flow-bridge .fb-link {
   position: relative;
   justify-self: center;
   align-self: center;
-  width: 13px;
-  height: 8px;
+  width: 20px;
+  height: 20px;
   margin: 0;
-  direction: ltr;
-  background: none !important;
-  color: #6A5AA6;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1;
+  background: color-mix(in srgb, var(--theme-accent, #7c3aed) 11%, transparent) !important;
+  color: var(--theme-accent-dark, #58459A);
   pointer-events: none;
 }
-#view-stats .flow-bridge .fb-link::before {
-  content: "";
-  position: absolute;
-  left: 3.8px;
-  right: 0;
-  top: 50%;
-  height: 1.6px;
-  transform: translateY(-50%);
-  background: repeating-linear-gradient(90deg, #6A5AA6 0 2px, transparent 2px 3.6px);
-}
-/* 5x5 box rotated 45deg extends 5*(sqrt(2)-1)/2 = 1.0355px left of its box: left:1.04px puts the
-   chevron tip at x=0.00 of the 13px link, i.e. 4.50px from the next card and 4.50px from the dash tail. */
+#view-stats .flow-bridge .fb-link::before,
 #view-stats .flow-bridge .fb-link::after,
 #view-stats .t1-stage .flow-bridge .fb-link::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 1.04px;
-  right: auto;
-  bottom: auto;
-  width: 5px;
-  height: 5px;
-  margin: 0;
-  box-sizing: border-box;
-  border: 0;
-  border-left: 1.6px solid #58459A;
-  border-bottom: 1.6px solid #58459A;
-  transform: translateY(-50%) rotate(45deg);
+  display: none !important;
+  content: none !important;
 }
-html body.dark #view-stats .flow-bridge .fb-link::before,
-#view-stats .t1-stage[data-theme="dark"] .flow-bridge .fb-link::before {
-  background: repeating-linear-gradient(90deg, #7EA8EE 0 2px, transparent 2px 3.6px);
+html body.dark #view-stats .flow-bridge .fb-link,
+#view-stats .t1-stage[data-theme="dark"] .flow-bridge .fb-link {
+  background: rgba(167, 139, 250, .18) !important;
+  color: #ddd6fe;
 }
-html body.dark #view-stats .flow-bridge .fb-link::after,
-#view-stats .t1-stage[data-theme="dark"] .flow-bridge .fb-link::after {
-  border-left-color: #9BEBFF;
-  border-bottom-color: #9BEBFF;
+#view-stats .flow-bridge .fb-node.end.is-neg {
+  background: linear-gradient(145deg, rgba(254, 226, 226, .88), rgba(255, 241, 242, .92)) !important;
+  border-color: rgba(244, 63, 94, .28) !important;
+  color: #be123c !important;
+}
+#view-stats .flow-bridge .fb-node.end.is-neg small {
+  color: #e11d48 !important;
+}
+#view-stats .flow-bridge .fb-node.end.is-neg b {
+  color: #9f1239 !important;
+}
+html body.dark #view-stats .flow-bridge .fb-node.end.is-neg,
+#view-stats .t1-stage[data-theme="dark"] .flow-bridge .fb-node.end.is-neg {
+  background: linear-gradient(145deg, rgba(136, 19, 55, .42), rgba(76, 5, 25, .52)) !important;
+  border-color: rgba(251, 113, 133, .32) !important;
+}
+html body.dark #view-stats .flow-bridge .fb-node.end.is-neg small,
+#view-stats .t1-stage[data-theme="dark"] .flow-bridge .fb-node.end.is-neg small {
+  color: #fda4af !important;
+}
+html body.dark #view-stats .flow-bridge .fb-node.end.is-neg b,
+#view-stats .t1-stage[data-theme="dark"] .flow-bridge .fb-node.end.is-neg b {
+  color: #ffe4e6 !important;
+}
+#view-stats .flow-bridge .fb-explain {
+  grid-column: 1 / -1;
+  margin: 2px 0 0;
+  padding: 7px 10px;
+  border-radius: 12px;
+  font-size: 10.5px;
+  line-height: 1.65;
+  font-weight: 600;
+  color: var(--muted, #64748b);
+  background: color-mix(in srgb, var(--theme-accent, #7c3aed) 6%, rgba(255, 255, 255, .55));
+  border: 1px solid color-mix(in srgb, var(--theme-accent, #7c3aed) 10%, transparent);
+}
+#view-stats .flow-bridge .fb-explain strong {
+  color: var(--text);
+  font-weight: 800;
+}
+html body.dark #view-stats .flow-bridge .fb-explain,
+#view-stats .t1-stage[data-theme="dark"] .flow-bridge .fb-explain {
+  color: #cbd5e1;
+  background: rgba(255, 255, 255, .05);
+  border-color: rgba(255, 255, 255, .08);
 }
 
 /* ---------- Active-arch one-piece bottom dock ---------- */
@@ -22350,12 +22418,17 @@ body.dark .meas-guide-box{background:rgba(42,38,66,.86)}
   </section>
 
   <!-- Connected bridge -->
-  <div class="lg-shell lg-blur flow-bridge" id="pBridge" aria-label="ارتباط مانده و اقساط سررسید">
-    <div class="fb-node"><small id="pFb1L">ماندهٔ ثبت‌شده</small><b id="pFb1V" class="num fit" data-fit-floor="8.8">۶۱٫۶ م</b></div>
-    <span class="fb-link" aria-hidden="true"></span>
-    <div class="fb-node mid" id="pFbMid" data-a2-action="installments" role="button" tabindex="0" title="دیدن اقساط این ماه"><small id="pFb2L">۲ قسط سررسید</small><b id="pFb2V" class="num fit" data-fit-floor="8.8">۵٫۰ م</b></div>
-    <span class="fb-link" aria-hidden="true"></span>
-    <div class="fb-node end"><small id="pFb3L">پس از این اقساط</small><b id="pFb3V" class="num fit" data-fit-floor="8.8">۵۶٫۶ م</b></div>
+  <div class="lg-shell lg-blur flow-bridge" id="pBridge" aria-label="تأثیر اقساط پیش‌رو روی خالص ماه">
+    <div class="fb-head">
+      <span class="fb-title" id="pFbTitle">تأثیر اقساط پیش‌رو روی خالص ماه</span>
+      <span class="fb-status" id="pFbStatus">پوشش کامل اقساط</span>
+    </div>
+    <div class="fb-node"><small id="pFb1L">خالصِ این ماه</small><b id="pFb1V" class="num fit" data-fit-floor="8.8">۶۱٫۶ م</b></div>
+    <span class="fb-link" aria-hidden="true">−</span>
+    <div class="fb-node mid" id="pFbMid" data-a2-action="installments" role="button" tabindex="0" title="دیدن اقساط این ماه"><small id="pFb2L">۲ قسطِ پیش‌رو</small><b id="pFb2V" class="num fit" data-fit-floor="8.8">۵٫۰ م</b></div>
+    <span class="fb-link" aria-hidden="true">=</span>
+    <div class="fb-node end" id="pFbEndNode"><small id="pFb3L">مانده پس از اقساط</small><b id="pFb3V" class="num fit" data-fit-floor="8.8">۵۶٫۶ م</b></div>
+    <p class="fb-explain" id="pFbExplain">از خالصِ این ماه (درآمد منهای هزینه) اگر ۲ قسطِ سررسید پیش‌رو کنار گذاشته شود، ۵۶٫۶ میلیون تومان آزاد باقی می‌ماند.</p>
   </div>
 
   <!-- Four liquid-glass tiles -->
@@ -36505,19 +36578,46 @@ window.LIHO_ANALYTICS_DATA = {"meta": {"year": 1405, "month": 9, "day": 1, "days
     $('pVerdict').textContent = m.p === 30 ? (spendPct <= timePct ? 'سرعت خرج آرام‌تر از گذر ماه است' : 'سهم خرج از درآمد بیشتر از گذر زمان ماه است') : 'از هر ۱۰۰ واحد درآمد، ' + faRaw(Math.round(spendPct)) + ' واحد خرج شده';
 
     if (m.p === 30) {
-      $('pFb1L').textContent = 'ماندهٔ ثبت‌شده';
-      $('pFb2L').textContent = D.scheduled.length ? faRaw(D.scheduled.length) + ' قسط سررسید' : 'بدون قسطِ مانده';
-      $('pFb3L').textContent = 'پس از این اقساط';
+      const after = m.net - instTotal;
+      const isShort = after < 0;
+      $('pFbTitle').textContent = 'تأثیر اقساط پیش‌رو روی خالص ماه';
+      $('pFbStatus').textContent = S.privacy ? '••••••' : (isShort ? 'کسری ' + money0(Math.abs(after)) + ' تومان' : 'پوشش کامل اقساط');
+      $('pFbStatus').classList.toggle('is-neg', isShort);
+      $('pFbEndNode').classList.toggle('is-neg', isShort);
+      $('pFb1L').textContent = 'خالصِ این ماه';
+      $('pFb2L').textContent = D.scheduled.length ? faRaw(D.scheduled.length) + ' قسطِ پیش‌رو' : 'بدون قسطِ مانده';
+      $('pFb3L').textContent = isShort ? 'کسریِ پیش‌رو' : 'مانده پس از اقساط';
       $('pFb1V').textContent = S.privacy ? '••••••' : money0(m.net);
       $('pFb2V').textContent = S.privacy ? '••••••' : money0(instTotal);
-      $('pFb3V').textContent = S.privacy ? '••••••' : money0(m.net - instTotal);
+      $('pFb3V').textContent = S.privacy ? '••••••' : money0(Math.abs(after));
+      if (S.privacy) {
+        $('pFbExplain').textContent = 'توضیح محاسبه: خالصِ این ماه (درآمد منهای هزینه) منهای جمعِ اقساط پیش‌رو = ماندهٔ آزاد پس از اقساط.';
+      } else if (!D.scheduled.length) {
+        $('pFbExplain').innerHTML = 'قسطِ پرداخت‌نشده‌ای برای این ماه ثبت نشده؛ تمام خالصِ این ماه (<strong>' + money0(m.net) + '</strong> تومان) آزاد است.';
+      } else if (isShort) {
+        $('pFbExplain').innerHTML = 'خالصِ این ماه (درآمد منهای هزینه) برای پوشش <strong>' + faRaw(D.scheduled.length) + ' قسطِ پیش‌رو</strong> (' + money0(instTotal) + ' تومان) کافی نیست و <strong>' + money0(Math.abs(after)) + ' تومان</strong> کسری دارد.';
+      } else {
+        $('pFbExplain').innerHTML = 'از خالصِ این ماه (درآمد منهای هزینه) اگر <strong>' + faRaw(D.scheduled.length) + ' قسطِ پیش‌رو</strong> (' + money0(instTotal) + ' تومان) پرداخت شود، <strong>' + money0(after) + ' تومان</strong> آزاد می‌ماند.';
+      }
     } else {
+      const isShort = m.net < 0;
+      $('pFbTitle').textContent = 'تراز درآمد و هزینهٔ دوره';
+      $('pFbStatus').textContent = S.privacy ? '••••••' : (isShort ? 'تراز منفی' : 'تراز مثبت');
+      $('pFbStatus').classList.toggle('is-neg', isShort);
+      $('pFbEndNode').classList.toggle('is-neg', isShort);
       $('pFb1L').textContent = 'درآمد ' + m.kind;
       $('pFb2L').textContent = 'هزینهٔ ثبت‌شده';
-      $('pFb3L').textContent = 'ماندهٔ دوره';
+      $('pFb3L').textContent = isShort ? 'کسریِ دوره' : 'مازادِ دوره';
       $('pFb1V').textContent = S.privacy ? '••••••' : money0(m.income);
       $('pFb2V').textContent = S.privacy ? '••••••' : money0(m.expense);
-      $('pFb3V').textContent = S.privacy ? '••••••' : money0(m.net);
+      $('pFb3V').textContent = S.privacy ? '••••••' : money0(Math.abs(m.net));
+      if (S.privacy) {
+        $('pFbExplain').textContent = 'توضیح محاسبه: جمعِ درآمدهای دوره منهای هزینه‌های ثبت‌شده = تراز خالص این بازه.';
+      } else if (isShort) {
+        $('pFbExplain').innerHTML = 'در این بازه، هزینه‌های ثبت‌شده <strong>' + money0(Math.abs(m.net)) + ' تومان</strong> بیشتر از درآمدها بوده است.';
+      } else {
+        $('pFbExplain').innerHTML = 'در این بازه، مجموع درآمدها <strong>' + money0(m.net) + ' تومان</strong> بیشتر از هزینه‌های ثبت‌شده است.';
+      }
     }
 
     $('pInsightScope').textContent = m.p === 30 ? ('از ۱ تا ' + faRaw(m.elapsed) + ' ' + m.kind) : m.kind;
