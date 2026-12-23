@@ -10220,7 +10220,7 @@ html body #view-stats .t1-stage .polar-hub .sa-hub-icon { display: none !importa
 </style>
 <!-- LIHO:V18:CSS:END -->
 <!-- LIHO:STEP6:CSS:START -->
-<style id="lihoStep6Styles" data-stitch-css-vh="c2249e61bdeb7af0===
+<style id="lihoStep6Styles" data-stitch-css-vh="eb829281efba3c46===
 /* ---- prism_materials.css (scoped) ---- */
 #view-stats .t1-stage{
   --prism-v1:#6E4CFF;
@@ -15987,6 +15987,94 @@ body.dark .smoke-diag-banner b{color:#e2d9ff}
 .meas-guide-copy b{display:block;font-size:11px;font-weight:900;color:var(--text);margin-bottom:2px}
 .meas-guide-copy p{margin:0;font-size:10.3px;line-height:1.65;color:var(--muted)}
 body.dark .meas-guide-box{background:rgba(42,38,66,.86)}
+/* ---------- iOS 26 Liquid Glass Sliding Tab Glider (Global) ---------- */
+.lg-tab-ready {
+  position: relative !important;
+  isolation: isolate;
+}
+.lg-tab-ready &gt; :not(.lg-tab-glider) {
+  position: relative;
+  z-index: 1;
+  transition: color .24s ease, opacity .2s ease, transform .22s cubic-bezier(.32, 1.25, .48, 1);
+}
+.lg-tab-ready &gt; .lg-tab-glider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 999px;
+  overflow: hidden;
+  opacity: 0;
+  will-change: transform, width, height;
+  background: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--theme-accent, #7c3aed) 20%, rgba(255, 255, 255, .94)) 0%,
+    color-mix(in srgb, var(--theme-secondary, #8d73d7) 14%, rgba(255, 255, 255, .84)) 55%,
+    color-mix(in srgb, var(--theme-accent, #7c3aed) 24%, rgba(255, 255, 255, .90)) 100%
+  );
+  border: 1px solid color-mix(in srgb, var(--theme-accent, #7c3aed) 28%, rgba(255, 255, 255, .92));
+  box-shadow:
+    0 4px 14px color-mix(in srgb, var(--theme-accent, #7c3aed) 18%, rgba(15, 23, 42, .06)),
+    0 1px 3px rgba(15, 23, 42, .05),
+    inset 0 1.5px 2px rgba(255, 255, 255, .98),
+    inset 0 -1.5px 3px color-mix(in srgb, var(--theme-accent, #7c3aed) 14%, transparent);
+  backdrop-filter: blur(14px) saturate(1.75);
+  -webkit-backdrop-filter: blur(14px) saturate(1.75);
+  transition:
+    transform .38s cubic-bezier(.30, 1.26, .46, 1),
+    width .32s cubic-bezier(.30, 1.18, .46, 1),
+    height .28s ease,
+    opacity .18s ease,
+    box-shadow .26s ease,
+    filter .26s ease;
+}
+.lg-tab-ready &gt; .lg-tab-glider::before {
+  content: &#34;&#34;;
+  position: absolute;
+  inset: 1px 2px 46% 2px;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .74) 0%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none;
+}
+.lg-tab-ready &gt; .lg-tab-glider.is-sliding {
+  filter: brightness(1.06) saturate(1.22);
+  box-shadow:
+    0 7px 22px color-mix(in srgb, var(--theme-accent, #7c3aed) 28%, rgba(15, 23, 42, .10)),
+    0 2px 6px color-mix(in srgb, var(--theme-accent, #7c3aed) 18%, transparent),
+    inset 0 1.5px 2.5px rgba(255, 255, 255, 1);
+}
+.lg-tab-ready &gt; .lg-tab-glider.is-snap {
+  transition: none !important;
+}
+html body.dark .lg-tab-ready &gt; .lg-tab-glider {
+  background: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--theme-accent, #a78bfa) 34%, rgba(255, 255, 255, .14)) 0%,
+    color-mix(in srgb, var(--theme-secondary, #8d73d7) 26%, rgba(255, 255, 255, .08)) 100%
+  );
+  border-color: color-mix(in srgb, var(--theme-accent, #a78bfa) 42%, rgba(255, 255, 255, .24));
+  box-shadow:
+    0 4px 16px color-mix(in srgb, var(--theme-accent, #a78bfa) 24%, rgba(0, 0, 0, .35)),
+    inset 0 1.5px 2px rgba(255, 255, 255, .36),
+    inset 0 -1.5px 3px rgba(0, 0, 0, .25);
+}
+html body.dark .lg-tab-ready &gt; .lg-tab-glider::before {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .30) 0%, rgba(255, 255, 255, 0) 100%);
+}
+html body .lg-tab-ready &gt; :is(.active, .is-active, [aria-selected=&#34;true&#34;], [aria-pressed=&#34;true&#34;]) {
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+  color: var(--theme-accent-dark, var(--text, #0f172a)) !important;
+}
+html body .lg-tab-ready &gt; :is(.active, .is-active, [aria-selected=&#34;true&#34;], [aria-pressed=&#34;true&#34;]) :is(span, svg, small) {
+  color: inherit !important;
+}
+html body.dark .lg-tab-ready &gt; :is(.active, .is-active, [aria-selected=&#34;true&#34;], [aria-pressed=&#34;true&#34;]) {
+  color: #ffffff !important;
+}
 ">
 /* ---- prism_materials.css (scoped) ---- */
 #view-stats .t1-stage{
@@ -21754,6 +21842,94 @@ body.dark .smoke-diag-banner b{color:#e2d9ff}
 .meas-guide-copy b{display:block;font-size:11px;font-weight:900;color:var(--text);margin-bottom:2px}
 .meas-guide-copy p{margin:0;font-size:10.3px;line-height:1.65;color:var(--muted)}
 body.dark .meas-guide-box{background:rgba(42,38,66,.86)}
+/* ---------- iOS 26 Liquid Glass Sliding Tab Glider (Global) ---------- */
+.lg-tab-ready {
+  position: relative !important;
+  isolation: isolate;
+}
+.lg-tab-ready > :not(.lg-tab-glider) {
+  position: relative;
+  z-index: 1;
+  transition: color .24s ease, opacity .2s ease, transform .22s cubic-bezier(.32, 1.25, .48, 1);
+}
+.lg-tab-ready > .lg-tab-glider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 999px;
+  overflow: hidden;
+  opacity: 0;
+  will-change: transform, width, height;
+  background: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--theme-accent, #7c3aed) 20%, rgba(255, 255, 255, .94)) 0%,
+    color-mix(in srgb, var(--theme-secondary, #8d73d7) 14%, rgba(255, 255, 255, .84)) 55%,
+    color-mix(in srgb, var(--theme-accent, #7c3aed) 24%, rgba(255, 255, 255, .90)) 100%
+  );
+  border: 1px solid color-mix(in srgb, var(--theme-accent, #7c3aed) 28%, rgba(255, 255, 255, .92));
+  box-shadow:
+    0 4px 14px color-mix(in srgb, var(--theme-accent, #7c3aed) 18%, rgba(15, 23, 42, .06)),
+    0 1px 3px rgba(15, 23, 42, .05),
+    inset 0 1.5px 2px rgba(255, 255, 255, .98),
+    inset 0 -1.5px 3px color-mix(in srgb, var(--theme-accent, #7c3aed) 14%, transparent);
+  backdrop-filter: blur(14px) saturate(1.75);
+  -webkit-backdrop-filter: blur(14px) saturate(1.75);
+  transition:
+    transform .38s cubic-bezier(.30, 1.26, .46, 1),
+    width .32s cubic-bezier(.30, 1.18, .46, 1),
+    height .28s ease,
+    opacity .18s ease,
+    box-shadow .26s ease,
+    filter .26s ease;
+}
+.lg-tab-ready > .lg-tab-glider::before {
+  content: "";
+  position: absolute;
+  inset: 1px 2px 46% 2px;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .74) 0%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none;
+}
+.lg-tab-ready > .lg-tab-glider.is-sliding {
+  filter: brightness(1.06) saturate(1.22);
+  box-shadow:
+    0 7px 22px color-mix(in srgb, var(--theme-accent, #7c3aed) 28%, rgba(15, 23, 42, .10)),
+    0 2px 6px color-mix(in srgb, var(--theme-accent, #7c3aed) 18%, transparent),
+    inset 0 1.5px 2.5px rgba(255, 255, 255, 1);
+}
+.lg-tab-ready > .lg-tab-glider.is-snap {
+  transition: none !important;
+}
+html body.dark .lg-tab-ready > .lg-tab-glider {
+  background: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--theme-accent, #a78bfa) 34%, rgba(255, 255, 255, .14)) 0%,
+    color-mix(in srgb, var(--theme-secondary, #8d73d7) 26%, rgba(255, 255, 255, .08)) 100%
+  );
+  border-color: color-mix(in srgb, var(--theme-accent, #a78bfa) 42%, rgba(255, 255, 255, .24));
+  box-shadow:
+    0 4px 16px color-mix(in srgb, var(--theme-accent, #a78bfa) 24%, rgba(0, 0, 0, .35)),
+    inset 0 1.5px 2px rgba(255, 255, 255, .36),
+    inset 0 -1.5px 3px rgba(0, 0, 0, .25);
+}
+html body.dark .lg-tab-ready > .lg-tab-glider::before {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .30) 0%, rgba(255, 255, 255, 0) 100%);
+}
+html body .lg-tab-ready > :is(.active, .is-active, [aria-selected="true"], [aria-pressed="true"]) {
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+  color: var(--theme-accent-dark, var(--text, #0f172a)) !important;
+}
+html body .lg-tab-ready > :is(.active, .is-active, [aria-selected="true"], [aria-pressed="true"]) :is(span, svg, small) {
+  color: inherit !important;
+}
+html body.dark .lg-tab-ready > :is(.active, .is-active, [aria-selected="true"], [aria-pressed="true"]) {
+  color: #ffffff !important;
+}
 </style>
 <!-- LIHO:STEP6:CSS:END -->
 </head>
@@ -44344,6 +44520,205 @@ window.LIHO_ANALYTICS_DATA = {"meta": {"year": 1405, "month": 9, "day": 1, "days
     if (closeBtn) closeBtn.addEventListener('click', closeSheet);
     if (search) search.addEventListener('input', () => renderOptions(search.value));
   });
+})();
+(() => {
+  if (window.__lihoLiquidTabsInit) return;
+  window.__lihoLiquidTabsInit = true;
+
+  const TAB_SELECTORS = [
+    '.tx-ledger-tabs',
+    '.mode-tabs.t3-tabs',
+    '.t3-win',
+    '.tools-studio-tabs',
+    '.goals-mode-tabs',
+    '.obligation-tabs',
+    '.cl-mode-tabs',
+    '.appearance-mode-picker',
+    '.theme-preset-tabs',
+    '.category-icon-tabs',
+    '.pin-mode-switch',
+    '.excel-export-tabs',
+    '.onb-presets-tabs',
+    '.prof-presets-tabs',
+    '.workout-bank-tabs',
+    '.wg-combo-tabs',
+    '.loan-status-tabs',
+    '.currency-switch',
+    '#periodChips'
+  ].join(',');
+
+  const ACTIVE_SEL = ':scope > .active, :scope > .is-active, :scope > [aria-selected="true"], :scope > [aria-pressed="true"]';
+  const gliders = new WeakMap();
+  let ro = null;
+
+  function ensureGlider(container) {
+    if (!container || !container.isConnected) return null;
+    if (!container.classList.contains('lg-tab-ready')) {
+      container.classList.add('lg-tab-ready');
+    }
+    let glider = gliders.get(container);
+    if (!glider || !glider.parentNode || glider.parentNode !== container) {
+      glider = container.querySelector(':scope > .lg-tab-glider');
+      if (!glider) {
+        glider = document.createElement('span');
+        glider.className = 'lg-tab-glider';
+        glider.setAttribute('aria-hidden', 'true');
+        container.insertBefore(glider, container.firstChild);
+      }
+      gliders.set(container, glider);
+      if (ro) ro.observe(container);
+    }
+    return glider;
+  }
+
+  function syncContainer(container, immediate) {
+    const glider = ensureGlider(container);
+    if (!glider) return;
+    const active = container.querySelector(ACTIVE_SEL);
+    if (!active) {
+      glider.style.opacity = '0';
+      glider.dataset.ready = '0';
+      return;
+    }
+    const w = active.offsetWidth;
+    const h = active.offsetHeight;
+    if (w <= 0 || h <= 0) {
+      glider.style.opacity = '0';
+      glider.dataset.ready = '0';
+      return;
+    }
+    const x = active.offsetLeft;
+    const y = active.offsetTop;
+    const radius = getComputedStyle(active).borderRadius;
+    if (radius && radius !== '0px') glider.style.borderRadius = radius;
+
+    const wasReady = glider.dataset.ready === '1';
+    const prevKey = glider.dataset.pos || '';
+    const nextKey = `${Math.round(x)},${Math.round(y)},${Math.round(w)},${Math.round(h)}`;
+
+    if (immediate || !wasReady) {
+      glider.classList.add('is-snap');
+      glider.style.width = w + 'px';
+      glider.style.height = h + 'px';
+      glider.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      glider.style.opacity = '1';
+      glider.dataset.ready = '1';
+      glider.dataset.pos = nextKey;
+      void glider.offsetWidth;
+      glider.classList.remove('is-snap');
+      return;
+    }
+
+    if (prevKey !== nextKey) {
+      glider.classList.add('is-sliding');
+      clearTimeout(glider._slideTimer);
+      glider._slideTimer = setTimeout(() => glider.classList.remove('is-sliding'), 340);
+      glider.style.width = w + 'px';
+      glider.style.height = h + 'px';
+      glider.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      glider.style.opacity = '1';
+      glider.dataset.pos = nextKey;
+    }
+  }
+
+  let rafPending = false;
+  function syncAll(immediate) {
+    if (rafPending && !immediate) return;
+    rafPending = true;
+    requestAnimationFrame(() => {
+      rafPending = false;
+      document.querySelectorAll(TAB_SELECTORS).forEach((c) => syncContainer(c, immediate));
+    });
+  }
+
+  function setupPointerSwipe() {
+    let dragState = null;
+    document.addEventListener('pointerdown', (e) => {
+      const container = e.target && e.target.closest ? e.target.closest(TAB_SELECTORS) : null;
+      if (!container || e.button > 0) return;
+      const items = [...container.children].filter((el) => !el.classList.contains('lg-tab-glider') && el.offsetWidth > 0);
+      if (items.length < 2) return;
+      dragState = { container, startX: e.clientX, moved: false, items, lastHit: null };
+    }, { passive: true });
+
+    document.addEventListener('pointermove', (e) => {
+      if (!dragState) return;
+      if (!dragState.moved && Math.abs(e.clientX - dragState.startX) < 10) return;
+      dragState.moved = true;
+      const glider = gliders.get(dragState.container);
+      if (glider) glider.classList.add('is-sliding');
+      const hit = dragState.items.find((el) => {
+        const r = el.getBoundingClientRect();
+        return e.clientX >= r.left && e.clientX <= r.right;
+      });
+      if (hit && hit !== dragState.lastHit) {
+        dragState.lastHit = hit;
+        hit.click();
+      }
+    }, { passive: true });
+
+    const endDrag = () => {
+      if (!dragState) return;
+      const glider = gliders.get(dragState.container);
+      if (glider) setTimeout(() => glider.classList.remove('is-sliding'), 240);
+      dragState = null;
+    };
+    document.addEventListener('pointerup', endDrag, { passive: true });
+    document.addEventListener('pointercancel', endDrag, { passive: true });
+  }
+
+  function boot() {
+    if (typeof ResizeObserver === 'function') {
+      ro = new ResizeObserver((entries) => {
+        for (const entry of entries) {
+          syncContainer(entry.target, false);
+        }
+      });
+    }
+    syncAll(true);
+    setupPointerSwipe();
+
+    document.addEventListener('click', (e) => {
+      const container = e.target && e.target.closest ? e.target.closest(TAB_SELECTORS) : null;
+      if (container) {
+        requestAnimationFrame(() => syncContainer(container, false));
+      } else {
+        syncAll(false);
+      }
+    });
+
+    const mo = new MutationObserver((mutations) => {
+      let needsSync = false;
+      for (const m of mutations) {
+        if (m.type === 'childList') {
+          needsSync = true;
+          break;
+        }
+        if (m.type === 'attributes') {
+          const t = m.target;
+          if (t && t.nodeType === 1 && (t.matches(TAB_SELECTORS) || (t.parentElement && t.parentElement.matches(TAB_SELECTORS)) || t.classList.contains('view') || t.classList.contains('modal'))) {
+            needsSync = true;
+            break;
+          }
+        }
+      }
+      if (needsSync) syncAll(false);
+    });
+    mo.observe(document.body, {
+      subtree: true,
+      childList: true,
+      attributes: true,
+      attributeFilter: ['class', 'aria-selected', 'aria-pressed', 'hidden', 'style']
+    });
+
+    window.addEventListener('resize', () => syncAll(true), { passive: true });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
 })();
 </script>
 
