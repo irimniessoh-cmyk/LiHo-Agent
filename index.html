@@ -10364,7 +10364,7 @@ html body #view-stats .t1-stage .polar-hub .sa-hub-icon { display: none !importa
 </style>
 <!-- LIHO:V18:CSS:END -->
 <!-- LIHO:STEP6:CSS:START -->
-<style id="lihoStep6Styles" data-stitch-css-vh="3198df14647d8ce5===
+<style id="lihoStep6Styles" data-stitch-css-vh="cb7d6bffc6f3e602===
 /* ---- prism_materials.css (scoped) ---- */
 #view-stats .t1-stage{
   --prism-v1:#6E4CFF;
@@ -16413,47 +16413,50 @@ body.liho-perf *::before,
 body.liho-perf *::after {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-  animation-duration: 0.01ms !important;
-  animation-delay: 0ms !important;
-  animation-iteration-count: 1 !important;
-  transition-duration: 0.01ms !important;
-  transition-delay: 0ms !important;
+  filter: none !important;
+  -webkit-filter: none !important;
+  animation: none !important;
+  transition: none !important;
+  will-change: auto !important;
+  mix-blend-mode: normal !important;
 }
 body.liho-perf #lihoBgArt,
 body.liho-perf .bg-orb,
 body.liho-perf .bg-blob,
 body.liho-perf .settings-hero-spark,
 body.liho-perf #txModal .tx-hero-glow,
-body.liho-perf #transferModal .tx-hero-glow {
+body.liho-perf #transferModal .tx-hero-glow,
+body.liho-perf #view-stats .t1-stage .prism-card::after {
   display: none !important;
 }
-body.liho-perf #quickActionScrim,
-body.liho-perf #quickActionMenu,
-body.liho-perf #quickActionMenu *,
-body.liho-perf .modal-overlay,
-body.liho-perf .modal {
-  filter: none !important;
-  -webkit-filter: none !important;
-  transition: none !important;
-  animation: none !important;
+body.liho-perf .card,
+body.liho-perf .tx,
+body.liho-perf .modal-body-card,
+body.liho-perf .modal-topbar,
+body.liho-perf .liho-hero,
+body.liho-perf .bank-card-face,
+body.liho-perf .account-card-stage,
+body.liho-perf .chip,
+body.liho-perf .btn-primary,
+body.liho-perf .lg-tab-glider,
+body.liho-perf .tx-cat-grid button {
+  box-shadow: none !important;
 }
 body.liho-perf .ara-nav,
 body.liho-perf #lihoTopbar,
 body.liho-perf .modal-sheet,
 body.liho-perf .liho-quick-pop,
-body.liho-perf .card,
-body.liho-perf #view-tx #allTx .tx {
+body.liho-perf #quickActionMenu .quick-action-item {
   background: var(--card, #ffffff) !important;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06) !important;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08) !important;
 }
 body.liho-perf.dark .ara-nav,
 body.liho-perf.dark #lihoTopbar,
 body.liho-perf.dark .modal-sheet,
 body.liho-perf.dark .liho-quick-pop,
-body.liho-perf.dark .card,
-body.liho-perf.dark #view-tx #allTx .tx {
+body.liho-perf.dark #quickActionMenu .quick-action-item {
   background: var(--card, #181826) !important;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28) !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28) !important;
 }
 body.liho-perf .modal {
   background: rgba(15, 23, 42, 0.56) !important;
@@ -22512,47 +22515,50 @@ body.liho-perf *::before,
 body.liho-perf *::after {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-  animation-duration: 0.01ms !important;
-  animation-delay: 0ms !important;
-  animation-iteration-count: 1 !important;
-  transition-duration: 0.01ms !important;
-  transition-delay: 0ms !important;
+  filter: none !important;
+  -webkit-filter: none !important;
+  animation: none !important;
+  transition: none !important;
+  will-change: auto !important;
+  mix-blend-mode: normal !important;
 }
 body.liho-perf #lihoBgArt,
 body.liho-perf .bg-orb,
 body.liho-perf .bg-blob,
 body.liho-perf .settings-hero-spark,
 body.liho-perf #txModal .tx-hero-glow,
-body.liho-perf #transferModal .tx-hero-glow {
+body.liho-perf #transferModal .tx-hero-glow,
+body.liho-perf #view-stats .t1-stage .prism-card::after {
   display: none !important;
 }
-body.liho-perf #quickActionScrim,
-body.liho-perf #quickActionMenu,
-body.liho-perf #quickActionMenu *,
-body.liho-perf .modal-overlay,
-body.liho-perf .modal {
-  filter: none !important;
-  -webkit-filter: none !important;
-  transition: none !important;
-  animation: none !important;
+body.liho-perf .card,
+body.liho-perf .tx,
+body.liho-perf .modal-body-card,
+body.liho-perf .modal-topbar,
+body.liho-perf .liho-hero,
+body.liho-perf .bank-card-face,
+body.liho-perf .account-card-stage,
+body.liho-perf .chip,
+body.liho-perf .btn-primary,
+body.liho-perf .lg-tab-glider,
+body.liho-perf .tx-cat-grid button {
+  box-shadow: none !important;
 }
 body.liho-perf .ara-nav,
 body.liho-perf #lihoTopbar,
 body.liho-perf .modal-sheet,
 body.liho-perf .liho-quick-pop,
-body.liho-perf .card,
-body.liho-perf #view-tx #allTx .tx {
+body.liho-perf #quickActionMenu .quick-action-item {
   background: var(--card, #ffffff) !important;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06) !important;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08) !important;
 }
 body.liho-perf.dark .ara-nav,
 body.liho-perf.dark #lihoTopbar,
 body.liho-perf.dark .modal-sheet,
 body.liho-perf.dark .liho-quick-pop,
-body.liho-perf.dark .card,
-body.liho-perf.dark #view-tx #allTx .tx {
+body.liho-perf.dark #quickActionMenu .quick-action-item {
   background: var(--card, #181826) !important;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28) !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28) !important;
 }
 body.liho-perf .modal {
   background: rgba(15, 23, 42, 0.56) !important;
@@ -34985,7 +34991,10 @@ function installItemOptions(){if(lihoItemOptionsObserver)return;const scan=root=
       if(loginUser)loginUser.value=regAccounts[0].username||regAccounts[0].email||'';
     }
     if(authEl)authEl.style.display='flex';
-  } else {
+  }else if(regAccounts.length===0&&!localGuestAcc){
+    showOnboardingWizard(1);
+    if(authEl)authEl.style.display='flex';
+  }else{
     if(authEl)authEl.style.display='none';
   }
   document.getElementById('todayDate').textContent=faDate(todayStr());
@@ -36533,6 +36542,7 @@ function installItemOptions(){if(lihoItemOptionsObserver)return;const scan=root=
 
   /* سایه‌ی رنگی با فیلترهای پایه (در همه‌ی نسخه‌های WebKit رسم می‌شود) */
   function shadowFilter(id, color, dx, dy, blur, op) {
+    if (typeof isPerfModeActive === 'function' && isPerfModeActive()) return '';
     return '<filter id="' + id + '" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">' +
       '<feGaussianBlur in="SourceAlpha" stdDeviation="' + blur + '" result="b"/><feOffset in="b" dx="' + dx + '" dy="' + dy + '" result="o"/>' +
       '<feFlood flood-color="' + color + '" flood-opacity="' + op + '" result="f"/><feComposite in="f" in2="o" operator="in" result="s"/>' +
@@ -37607,7 +37617,7 @@ function installItemOptions(){if(lihoItemOptionsObserver)return;const scan=root=
   function hexOf(v,fb){return window.lihoStep3?.hexOf?lihoStep3.hexOf(v,fb||'#5B3DF5'):(fb||'#5B3DF5');}
   function mixHex(a,b,t){return window.lihoStep3?.mixHex?lihoStep3.mixHex(a,b,t):a;}
   function catSvg(cat){return window.lihoStep3?.categoryIconSvg?lihoStep3.categoryIconSvg(cat):svgUse('i-grid');}
-  function reduced(){return !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;}
+  function reduced(){return !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches||(typeof isPerfModeActive==='function'&&isPerfModeActive());}
   function digitsOf(v){return String(latinDigits(v??'')).replace(/\D/g,'');}
   function findAccount(id){return (state.accounts||[]).find(a=>String(a.id)===String(id))||null;}
 
@@ -46383,10 +46393,11 @@ window.LIHO_ANALYTICS_DATA = {"meta": {"year": 1405, "month": 9, "day": 1, "days
     const nextKey = `${Math.round(x)},${Math.round(y)},${Math.round(w)},${Math.round(h)}`;
     const recentUserTap = (performance.now() - (container._lgUserInteractAt || 0)) <= 280;
 
-    if (immediate || !wasReady || !recentUserTap) {
+    const perf = typeof isPerfModeActive === 'function' && isPerfModeActive();
+    if (perf || immediate || !wasReady || !recentUserTap) {
       clearTimeout(glider._slideTimer);
       glider.classList.remove('is-sliding');
-      glider.classList.add('is-snap');
+      if (!perf) glider.classList.add('is-snap');
       glider.style.width = w + 'px';
       glider.style.height = h + 'px';
       glider.style.setProperty('--lg-x', x + 'px');
@@ -46394,8 +46405,10 @@ window.LIHO_ANALYTICS_DATA = {"meta": {"year": 1405, "month": 9, "day": 1, "days
       glider.style.opacity = '1';
       glider.dataset.ready = '1';
       glider.dataset.pos = nextKey;
-      void glider.offsetWidth;
-      glider.classList.remove('is-snap');
+      if (!perf) {
+        void glider.offsetWidth;
+        glider.classList.remove('is-snap');
+      }
       return;
     }
 
