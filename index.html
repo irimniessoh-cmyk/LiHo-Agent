@@ -10364,7 +10364,7 @@ html body #view-stats .t1-stage .polar-hub .sa-hub-icon { display: none !importa
 </style>
 <!-- LIHO:V18:CSS:END -->
 <!-- LIHO:STEP6:CSS:START -->
-<style id="lihoStep6Styles" data-stitch-css-vh="b090a2cd433d4aaa===
+<style id="lihoStep6Styles" data-stitch-css-vh="3198df14647d8ce5===
 /* ---- prism_materials.css (scoped) ---- */
 #view-stats .t1-stage{
   --prism-v1:#6E4CFF;
@@ -16414,14 +16414,28 @@ body.liho-perf *::after {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
   animation-duration: 0.01ms !important;
+  animation-delay: 0ms !important;
   animation-iteration-count: 1 !important;
-  transition-duration: 0.08s !important;
+  transition-duration: 0.01ms !important;
+  transition-delay: 0ms !important;
 }
 body.liho-perf #lihoBgArt,
 body.liho-perf .bg-orb,
 body.liho-perf .bg-blob,
-body.liho-perf .settings-hero-spark {
+body.liho-perf .settings-hero-spark,
+body.liho-perf #txModal .tx-hero-glow,
+body.liho-perf #transferModal .tx-hero-glow {
   display: none !important;
+}
+body.liho-perf #quickActionScrim,
+body.liho-perf #quickActionMenu,
+body.liho-perf #quickActionMenu *,
+body.liho-perf .modal-overlay,
+body.liho-perf .modal {
+  filter: none !important;
+  -webkit-filter: none !important;
+  transition: none !important;
+  animation: none !important;
 }
 body.liho-perf .ara-nav,
 body.liho-perf #lihoTopbar,
@@ -22499,14 +22513,28 @@ body.liho-perf *::after {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
   animation-duration: 0.01ms !important;
+  animation-delay: 0ms !important;
   animation-iteration-count: 1 !important;
-  transition-duration: 0.08s !important;
+  transition-duration: 0.01ms !important;
+  transition-delay: 0ms !important;
 }
 body.liho-perf #lihoBgArt,
 body.liho-perf .bg-orb,
 body.liho-perf .bg-blob,
-body.liho-perf .settings-hero-spark {
+body.liho-perf .settings-hero-spark,
+body.liho-perf #txModal .tx-hero-glow,
+body.liho-perf #transferModal .tx-hero-glow {
   display: none !important;
+}
+body.liho-perf #quickActionScrim,
+body.liho-perf #quickActionMenu,
+body.liho-perf #quickActionMenu *,
+body.liho-perf .modal-overlay,
+body.liho-perf .modal {
+  filter: none !important;
+  -webkit-filter: none !important;
+  transition: none !important;
+  animation: none !important;
 }
 body.liho-perf .ara-nav,
 body.liho-perf #lihoTopbar,
@@ -25909,6 +25937,8 @@ function syncAccountCarouselControls(index){const account=state.accounts[index];
 function accountCarouselTarget(index,direction,inner){
  if(!inner||accountCarouselBusy||state.accounts.length<2)return;
  const target=((index%state.accounts.length)+state.accounts.length)%state.accounts.length;if(target===activeAccountCarouselIndex)return;
+ const perf=typeof isPerfModeActive==='function'&&isPerfModeActive();
+ if(perf){activeAccountCarouselIndex=target;renderAccountCarousel();return;}
  const front=inner.querySelector('.account-carousel-flip-front'),back=inner.querySelector('.account-carousel-flip-back');if(!front||!back)return;
  const targetAccount=state.accounts[target];back.innerHTML=accountCardFront(targetAccount);front.setAttribute('aria-hidden','true');back.setAttribute('aria-hidden','false');
  accountCarouselBusy=true;const host=document.getElementById('dashAccounts'),edit=host?.querySelector('.account-card-edit');if(host)host.setAttribute('aria-busy','true');if(edit)edit.disabled=true;
@@ -25921,8 +25951,8 @@ function accountCarouselTarget(index,direction,inner){
 function showAccountCard(delta){if(state.accounts.length<2||accountCarouselBusy||!delta)return;const inner=document.getElementById('accountCarouselFlipInner');if(!inner)return;const target=(activeAccountCarouselIndex+delta+state.accounts.length)%state.accounts.length;accountCarouselTarget(target,delta>0?'next':'prev',inner);}
 function accountCarouselTouchStart(event){accountCarouselGesture=null;if(state.accounts.length<2||accountCarouselBusy)return;const inner=event.currentTarget?.querySelector('#accountCarouselFlipInner'),x=event.changedTouches?.[0]?.clientX;if(inner&&Number.isFinite(x))accountCarouselGesture={inner,startX:x,width:inner.getBoundingClientRect().width,delta:0,direction:null,target:null};accountCarouselStartX=x??null;}
 function accountCarouselTouchMove(event){const g=accountCarouselGesture;if(!g||accountCarouselBusy)return;const touch=event.touches?.[0];if(!touch)return;const delta=touch.clientX-g.startX;g.delta=delta;if(Math.abs(delta)<7)return;const direction=delta<0?'next':'prev',target=(activeAccountCarouselIndex+(direction==='next'?1:-1)+state.accounts.length)%state.accounts.length;if(g.target!==target){g.direction=direction;g.target=target;const back=g.inner.querySelector('.account-carousel-flip-back'),front=g.inner.querySelector('.account-carousel-flip-front');if(back){back.innerHTML=accountCardFront(state.accounts[target]);front?.setAttribute('aria-hidden','true');back.setAttribute('aria-hidden','false');}}const progress=Math.min(1,Math.abs(delta)/Math.max(1,g.width*.58)),sign=direction==='next'?-1:1;g.inner.style.transition='none';g.inner.style.transform=`rotateY(${sign*180*progress}deg)`;if(Math.abs(delta)>8)event.preventDefault();}
-function accountCarouselTouchEnd(event){const g=accountCarouselGesture;accountCarouselStartX=null;accountCarouselGesture=null;if(!g||accountCarouselBusy)return;const end=event.changedTouches?.[0]?.clientX,delta=Number.isFinite(end)?end-g.startX:g.delta,threshold=Math.max(64,g.width*.20);if(Math.abs(delta)>threshold){const direction=delta<0?'next':'prev',target=(activeAccountCarouselIndex+(direction==='next'?1:-1)+state.accounts.length)%state.accounts.length;accountCarouselTarget(target,direction,g.inner);return;}const back=g.inner.querySelector('.account-carousel-flip-back'),front=g.inner.querySelector('.account-carousel-flip-front'),from=g.inner.style.transform||'rotateY(0deg)',reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;try{g.inner.animate([{transform:from},{transform:'rotateY(0deg)'}],{duration:reduced?1:300,easing:'cubic-bezier(.2,.76,.2,1)',fill:'forwards'}).finished.then(()=>{g.inner.style.transform='';g.inner.style.transition='';front?.setAttribute('aria-hidden','false');back?.setAttribute('aria-hidden','true');}).catch(()=>{g.inner.style.transform='';front?.setAttribute('aria-hidden','false');back?.setAttribute('aria-hidden','true');});}catch(_){g.inner.style.transform='';front?.setAttribute('aria-hidden','false');back?.setAttribute('aria-hidden','true');}}
-function accountCarouselTouchCancel(){accountCarouselStartX=null;const g=accountCarouselGesture;accountCarouselGesture=null;if(!g)return;const back=g.inner.querySelector('.account-carousel-flip-back'),front=g.inner.querySelector('.account-carousel-flip-front'),from=g.inner.style.transform||'rotateY(0deg)',reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;try{g.inner.animate([{transform:from},{transform:'rotateY(0deg)'}],{duration:reduced?1:260,easing:'cubic-bezier(.2,.76,.2,1)',fill:'forwards'}).finished.then(()=>{g.inner.style.transform='';front?.setAttribute('aria-hidden','false');back?.setAttribute('aria-hidden','true');}).catch(()=>{g.inner.style.transform='';front?.setAttribute('aria-hidden','false');back?.setAttribute('aria-hidden','true');});}catch(_){g.inner.style.transform='';front?.setAttribute('aria-hidden','false');back?.setAttribute('aria-hidden','true');}}
+function accountCarouselTouchEnd(event){const g=accountCarouselGesture;accountCarouselStartX=null;accountCarouselGesture=null;if(!g||accountCarouselBusy)return;const end=event.changedTouches?.[0]?.clientX,delta=Number.isFinite(end)?end-g.startX:g.delta,threshold=Math.max(64,g.width*.20);if(Math.abs(delta)>threshold){const direction=delta<0?'next':'prev',target=(activeAccountCarouselIndex+(direction==='next'?1:-1)+state.accounts.length)%state.accounts.length;accountCarouselTarget(target,direction,g.inner);return;}const back=g.inner.querySelector('.account-carousel-flip-back'),front=g.inner.querySelector('.account-carousel-flip-front'),from=g.inner.style.transform||'rotateY(0deg)',reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches||(typeof isPerfModeActive==='function'&&isPerfModeActive());if(reduced){g.inner.style.transform='';g.inner.style.transition='';front?.setAttribute('aria-hidden','false');back?.setAttribute('aria-hidden','true');return;}try{g.inner.animate([{transform:from},{transform:'rotateY(0deg)'}],{duration:300,easing:'cubic-bezier(.2,.76,.2,1)',fill:'forwards'}).finished.then(()=>{g.inner.style.transform='';g.inner.style.transition='';front?.setAttribute('aria-hidden','false');back?.setAttribute('aria-hidden','true');}).catch(()=>{g.inner.style.transform='';front?.setAttribute('aria-hidden','false');back?.setAttribute('aria-hidden','true');});}catch(_){g.inner.style.transform='';front?.setAttribute('aria-hidden','false');back?.setAttribute('aria-hidden','true');}}
+function accountCarouselTouchCancel(){accountCarouselStartX=null;const g=accountCarouselGesture;accountCarouselGesture=null;if(!g)return;const back=g.inner.querySelector('.account-carousel-flip-back'),front=g.inner.querySelector('.account-carousel-flip-front'),from=g.inner.style.transform||'rotateY(0deg)',reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches||(typeof isPerfModeActive==='function'&&isPerfModeActive());if(reduced){g.inner.style.transform='';front?.setAttribute('aria-hidden','false');back?.setAttribute('aria-hidden','true');return;}try{g.inner.animate([{transform:from},{transform:'rotateY(0deg)'}],{duration:260,easing:'cubic-bezier(.2,.76,.2,1)',fill:'forwards'}).finished.then(()=>{g.inner.style.transform='';front?.setAttribute('aria-hidden','false');back?.setAttribute('aria-hidden','true');}).catch(()=>{g.inner.style.transform='';front?.setAttribute('aria-hidden','false');back?.setAttribute('aria-hidden','true');});}catch(_){g.inner.style.transform='';front?.setAttribute('aria-hidden','false');back?.setAttribute('aria-hidden','true');}}
 const ACCOUNTS_KEY='malyar_accounts_v1';
 const DATA_PREFIX='malyar_data_';
 let currentAccount=null;
@@ -31168,7 +31198,7 @@ function moveNavDrop(animateMove=true){
   const nr=nav.getBoundingClientRect(),ir=icon.getBoundingClientRect(),size=drop.offsetWidth||36,originLeft=nr.left+nav.clientLeft,originTop=nr.top+nav.clientTop;
   const targetCx=ir.left+ir.width/2-originLeft,targetCy=ir.top+ir.height/2-originTop,ready=drop.classList.contains('is-ready');
   const visible=drop.getBoundingClientRect(),fromCx=visible.left+visible.width/2-originLeft,fromCy=visible.top+visible.height/2-originTop,startSx=ready?Math.max(.72,Math.min(2,visible.width/size)):1,startSy=ready?Math.max(.72,Math.min(1.3,visible.height/size)):1;
-  const dx=targetCx-fromCx,dy=targetCy-fromCy,dist=Math.hypot(dx,dy),animate=animateMove&&ready&&dist>2;
+  const dx=targetCx-fromCx,dy=targetCy-fromCy,dist=Math.hypot(dx,dy),animate=animateMove&&ready&&dist>2&&!(typeof isPerfModeActive==='function'&&isPerfModeActive());
   if(navDropFrame){cancelAnimationFrame(navDropFrame);navDropFrame=null;}clearTimeout(navDropTimeout);
   if(navDropAnimation){navDropAnimation.onfinish=null;navDropAnimation.cancel();navDropAnimation=null;}
   const transformAt=(cx,cy,sx,sy)=>`translate3d(${cx-size*sx/2}px,${cy-size*sy/2}px,0) scale(${sx},${sy})`;
@@ -34981,7 +35011,7 @@ function installItemOptions(){if(lihoItemOptionsObserver)return;const scan=root=
 
   const petals=Array.from(menu.querySelectorAll('button[data-action]'));
   const motionQuery=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):null;
-  const reduced=()=>!!(motionQuery&&motionQuery.matches);
+  const reduced=()=>!!(motionQuery&&motionQuery.matches)||(typeof isPerfModeActive==='function'&&isPerfModeActive());
   const CLOSE_TOTAL=190;
   const GHOST_GUARD_MS=240;
 
