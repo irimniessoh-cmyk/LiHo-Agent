@@ -10364,7 +10364,7 @@ html body #view-stats .t1-stage .polar-hub .sa-hub-icon { display: none !importa
 </style>
 <!-- LIHO:V18:CSS:END -->
 <!-- LIHO:STEP6:CSS:START -->
-<style id="lihoStep6Styles" data-stitch-css-vh="b1620682ce04b55a===
+<style id="lihoStep6Styles" data-stitch-css-vh="b090a2cd433d4aaa===
 /* ---- prism_materials.css (scoped) ---- */
 #view-stats .t1-stage{
   --prism-v1:#6E4CFF;
@@ -16405,6 +16405,49 @@ html body.dark .liho-hero .currency-switch.lg-tab-ready &gt; button[aria-pressed
 html body.t1-dark #view-stats .t1-stage .lg-tab-ready &gt; button:is([aria-selected=&#34;true&#34;], [aria-pressed=&#34;true&#34;]) {
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
+}
+
+/* ---------- Performance / Light Mode (Android &amp; low-end devices) ---------- */
+body.liho-perf *,
+body.liho-perf *::before,
+body.liho-perf *::after {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.08s !important;
+}
+body.liho-perf #lihoBgArt,
+body.liho-perf .bg-orb,
+body.liho-perf .bg-blob,
+body.liho-perf .settings-hero-spark {
+  display: none !important;
+}
+body.liho-perf .ara-nav,
+body.liho-perf #lihoTopbar,
+body.liho-perf .modal-sheet,
+body.liho-perf .liho-quick-pop,
+body.liho-perf .card,
+body.liho-perf #view-tx #allTx .tx {
+  background: var(--card, #ffffff) !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06) !important;
+}
+body.liho-perf.dark .ara-nav,
+body.liho-perf.dark #lihoTopbar,
+body.liho-perf.dark .modal-sheet,
+body.liho-perf.dark .liho-quick-pop,
+body.liho-perf.dark .card,
+body.liho-perf.dark #view-tx #allTx .tx {
+  background: var(--card, #181826) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28) !important;
+}
+body.liho-perf .modal {
+  background: rgba(15, 23, 42, 0.56) !important;
+}
+body.liho-perf #view-tx #allTx .tx,
+body.liho-perf .workout-ex-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 72px;
 }
 ">
 /* ---- prism_materials.css (scoped) ---- */
@@ -22448,6 +22491,49 @@ html body.t1-dark #view-stats .t1-stage .lg-tab-ready > button:is([aria-selected
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
 }
+
+/* ---------- Performance / Light Mode (Android & low-end devices) ---------- */
+body.liho-perf *,
+body.liho-perf *::before,
+body.liho-perf *::after {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.08s !important;
+}
+body.liho-perf #lihoBgArt,
+body.liho-perf .bg-orb,
+body.liho-perf .bg-blob,
+body.liho-perf .settings-hero-spark {
+  display: none !important;
+}
+body.liho-perf .ara-nav,
+body.liho-perf #lihoTopbar,
+body.liho-perf .modal-sheet,
+body.liho-perf .liho-quick-pop,
+body.liho-perf .card,
+body.liho-perf #view-tx #allTx .tx {
+  background: var(--card, #ffffff) !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06) !important;
+}
+body.liho-perf.dark .ara-nav,
+body.liho-perf.dark #lihoTopbar,
+body.liho-perf.dark .modal-sheet,
+body.liho-perf.dark .liho-quick-pop,
+body.liho-perf.dark .card,
+body.liho-perf.dark #view-tx #allTx .tx {
+  background: var(--card, #181826) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28) !important;
+}
+body.liho-perf .modal {
+  background: rgba(15, 23, 42, 0.56) !important;
+}
+body.liho-perf #view-tx #allTx .tx,
+body.liho-perf .workout-ex-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 72px;
+}
 </style>
 <!-- LIHO:STEP6:CSS:END -->
 </head>
@@ -24327,6 +24413,7 @@ html body.t1-dark #view-stats .t1-stage .lg-tab-ready > button:is([aria-selected
       <div class="settings-hero"><span class="settings-hero-icon">✦</span><div><b>فضای Liho خودت را مرتب کن</b><p>ظاهر، قفل و پشتیبان‌گیری را یک‌جا مدیریت کن.</p></div><span class="settings-hero-spark" aria-hidden="true">✧</span></div>
       <section class="settings-group"><div class="settings-group-title"><b>شخصی‌سازی</b><small>حساب را با سلیقهٔ خودت تنظیم کن</small></div><div class="card settings-card">
         <div class="settings-row appearance-settings-row"><div><b>🌗 روشنایی برنامه</b><p>روشن، تاریک یا پیروی از دستگاه</p></div><div class="appearance-mode-picker" role="group" aria-label="حالت نمایش"><button type="button" data-appearance="light" onclick="setAppearanceMode(&#39;light&#39;)"><span class="fl-label">روشن</span></button><button type="button" data-appearance="dark" onclick="setAppearanceMode(&#39;dark&#39;)"><span class="fl-label">تاریک</span></button><button type="button" data-appearance="system" onclick="setAppearanceMode(&#39;system&#39;)"><span class="fl-label">خودکار</span></button></div></div>
+        <div class="settings-row appearance-settings-row"><div><b>⚡ حالت سریع و سبک</b><p>حذف تاری و انیمیشن‌های سنگین برای گوشی‌های کند</p></div><div class="appearance-mode-picker" role="group" aria-label="حالت سریع"><button type="button" data-perf="on" onclick="setPerfMode(&#39;on&#39;)"><span class="fl-label">روشن</span></button><button type="button" data-perf="off" onclick="setPerfMode(&#39;off&#39;)"><span class="fl-label">خاموش</span></button><button type="button" data-perf="auto" onclick="setPerfMode(&#39;auto&#39;)"><span class="fl-label">خودکار</span></button></div></div>
         <div class="settings-theme-panel"><div class="settings-theme-heading"><div><b>🎨 تم و رنگ برنامه</b><p>پس‌زمینه، کارت‌ها و دکمه‌ها با چند رنگ هماهنگ می‌شوند.</p></div><span class="settings-theme-live" aria-hidden="true">✦</span></div><div class="theme-picker-grid" id="themePickerGrid">
           <button type="button" class="theme-choice" data-theme-choice="classic" onclick="setTheme(&#39;classic&#39;)" aria-pressed="false"><span class="theme-swatch" style="--swatch:#7252df;--swatch-second:#69a9c9;--swatch-soft:#ece7ff"></span><span class="theme-choice-copy"><b>یاسی کلاسیک</b><small>رنگ اصلی Liho</small></span><span class="theme-choice-check">✓</span></button>
           <button type="button" class="theme-choice" data-theme-choice="rose" onclick="setTheme(&#39;rose&#39;)" aria-pressed="false"><span class="theme-swatch" style="--swatch:#ff4f9a;--swatch-second:#ff85b8;--swatch-soft:#ffe6f1"></span><span class="theme-choice-copy"><b>صورتی پاستلی</b><small>صورتی شاداب و لطیف</small></span><span class="theme-choice-check">✓</span></button>
@@ -25786,7 +25873,7 @@ let editingCategoryId=null,categoryGridEditMode=false;
 
 function uid(){ return Date.now()+Math.floor(Math.random()*10000); }
 function defaultState(){
-  return { v:2, txs:[], budgets:{}, goals:[], name:'', firstName:'', lastName:'', birthDate:'', profileTitle:'', profilePhone:'', profileEmail:'', profileBio:'', profilePhoto:'', profilePhotoRaw:'', profilePhotoCrop:null, pin:'', pinMode:'', dark:false, appearanceMode:'system', theme:'classic', customPalette:{...CUSTOM_THEME_DEFAULTS}, themeSettings:{gradient:70}, savedThemes:[],
+  return { v:2, txs:[], budgets:{}, goals:[], name:'', firstName:'', lastName:'', birthDate:'', profileTitle:'', profilePhone:'', profileEmail:'', profileBio:'', profilePhoto:'', profilePhotoRaw:'', profilePhotoCrop:null, pin:'', pinMode:'', dark:false, appearanceMode:'system', perfMode:'auto', theme:'classic', customPalette:{...CUSTOM_THEME_DEFAULTS}, themeSettings:{gradient:70}, savedThemes:[],
     accounts:[],
     people:[], debts:[], cheques:[], installments:[], reminders:[], tasks:[], customCats:[], hiddenCats:[], categoryOverrides:{}, recurring:[], quickTemplates:[] };
 }
@@ -32895,12 +32982,25 @@ function renderColorSwatches(containerId,inputId,selectedColor,onPickFn){
   const wrap=document.getElementById(containerId);
   if(!wrap)return;
   const cur=String(selectedColor||'').trim().toLowerCase();
+  const nativeVal=/^#[0-9a-f]{6}$/i.test(cur)?cur:'#7c3aed';
+  const existingSwatches=wrap.querySelectorAll('.cat-color-swatch');
+  const existingNative=wrap.querySelector('.cat-color-native-wrap input[type="color"]');
+  if(existingSwatches.length===LIHO_CAT_COLOR_SWATCHES.length&&existingNative&&wrap.dataset.onPickFn===onPickFn){
+    existingSwatches.forEach((btn,idx)=>{
+      const col=LIHO_CAT_COLOR_SWATCHES[idx];
+      btn.classList.toggle('is-selected',cur===col.toLowerCase());
+    });
+    if(existingNative.value.toLowerCase()!==nativeVal.toLowerCase()){
+      existingNative.value=nativeVal;
+    }
+    return;
+  }
+  wrap.dataset.onPickFn=onPickFn;
   const swatches=LIHO_CAT_COLOR_SWATCHES.map(col=>{
     const active=cur===col.toLowerCase();
     return `<button type="button" class="cat-color-swatch${active?' is-selected':''}" style="background:${col}" title="${col}" aria-label="رنگ ${col}" onclick="${onPickFn}('${col}')"></button>`;
   }).join('');
-  const nativeVal=/^#[0-9a-f]{6}$/i.test(cur)?cur:'#7c3aed';
-  const native=`<label class="cat-color-native-wrap" title="انتخاب رنگ دلخواه"><input type="color" value="${nativeVal}" oninput="${onPickFn}(this.value)" onchange="${onPickFn}(this.value)"></label>`;
+  const native=`<label class="cat-color-native-wrap" title="انتخاب رنگ دلخواه" onclick="event.stopPropagation()"><input type="color" value="${nativeVal}" oninput="${onPickFn}(this.value)" onchange="${onPickFn}(this.value)"></label>`;
   wrap.innerHTML=swatches+native;
 }
 function getAllTaskSearchIcons(){
@@ -33694,11 +33794,34 @@ function setBgPattern(pat){
 }
 function setCustomThemeColor(key,value){if(!Object.prototype.hasOwnProperty.call(CUSTOM_THEME_DEFAULTS,key)||!/^#[0-9a-f]{6}$/i.test(String(value||'')))return;state.customPalette={...getCustomPalette(),[key]:value};state.theme='custom';save();applyTheme();}
 function resetCustomTheme(){state.customPalette={...CUSTOM_THEME_DEFAULTS};state.theme='custom';save();applyTheme();toast('🎨 رنگ‌های پیشنهادی بازگردانده شد');}
+function isPerfModeActive(){
+  const mode=['on','off','auto'].includes(state?.perfMode)?state.perfMode:'auto';
+  if(mode==='on')return true;
+  if(mode==='off')return false;
+  const ua=navigator.userAgent||'';
+  const isAndroid=/Android/i.test(ua);
+  const lowMem=typeof navigator.deviceMemory==='number'&&navigator.deviceMemory<=4;
+  const reduced=!!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  return isAndroid||lowMem||reduced;
+}
+function applyPerfMode(){
+  const mode=['on','off','auto'].includes(state?.perfMode)?state.perfMode:'auto';
+  const active=isPerfModeActive();
+  document.body.classList.toggle('liho-perf',active);
+  document.querySelectorAll('[data-perf]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.perf===mode)));
+}
+function setPerfMode(mode){
+  if(!['on','off','auto'].includes(mode))return;
+  state.perfMode=mode;
+  save();
+  applyPerfMode();
+  toast(mode==='on'?'⚡ حالت سریع و سبک روشن شد':mode==='off'?'✨ حالت کامل گرافیکی فعال شد':'⚡ حالت سریع روی تشخیص خودکار قرار گرفت');
+}
 function syncSettingsUI(){
   if(!['light','dark','system'].includes(state.appearanceMode))state.appearanceMode=state.dark?'dark':'light';if(state.appearanceMode==='system'&&window.matchMedia)state.dark=window.matchMedia('(prefers-color-scheme: dark)').matches;
   const nameInput=document.getElementById('nameInput');if(nameInput)nameInput.value=state.name||'';
   const darkToggle=document.getElementById('darkToggle');if(darkToggle)darkToggle.checked=!!state.dark;
-  document.body.classList.toggle('dark',!!state.dark);syncAppearanceControls();
+  document.body.classList.toggle('dark',!!state.dark);syncAppearanceControls();applyPerfMode();
   applyTheme();
   updateOfflineStatus();
   const pinMode=state.pinMode||(state.pin&&/^\d{4}$/.test(String(state.pin))?'numeric':'password'),pinStatusEl=document.getElementById('pinStatus'),pinEdit=document.getElementById('pinEditButton'),pinRemove=document.getElementById('pinRemoveButton');if(pinStatusEl)pinStatusEl.textContent=state.pin?(pinMode==='password'?'قفل حروف و عدد فعال است 🔒':'قفل ۴ رقمی فعال است 🔒'):'بدون قفل — هر کسی می‌تواند باز کند';if(pinEdit)pinEdit.textContent=state.pin?'ویرایش رمز':'تنظیم قفل';if(pinRemove)pinRemove.hidden=!state.pin;
@@ -34771,21 +34894,9 @@ function lihoEnsureItemOptions(record){if(!record||record.dataset.itemOptionsRea
 function lihoMarkItemOptionsButton(button){const code=button.getAttribute('onclick')||'',isEdit=/(?:editAccount|editTransaction|openEditCategoryModal|openEditInstallmentModal|editBudget|openTaskModal)\s*\(/.test(code),isDelete=/delete(?:Tx|Account|Category|Installment|Budget|Task|Goal|Person|Debt|Cheque|Recurring|Reminder)\s*\(/.test(code);if(!isEdit&&!isDelete)return;button.setAttribute(isEdit?'data-item-edit-btn':'data-item-delete-btn','');const record=lihoFindOptionRecord(button.parentElement);if(record)lihoEnsureItemOptions(record);}
 function installItemOptions(){if(lihoItemOptionsObserver)return;const scan=root=>{const selector='button[onclick], [role="button"][onclick]';if(root.matches?.(selector))lihoMarkItemOptionsButton(root);root.querySelectorAll?.(selector).forEach(lihoMarkItemOptionsButton);if(root.matches?.('[data-lp-action]'))lihoEnsureItemOptions(root);root.querySelectorAll?.('[data-lp-action]').forEach(lihoEnsureItemOptions);};scan(document);lihoItemOptionsObserver=new MutationObserver(records=>records.forEach(r=>r.addedNodes.forEach(node=>{if(node.nodeType===1)scan(node);})));lihoItemOptionsObserver.observe(document.body,{childList:true,subtree:true});}
 
-// ---------- Preview-only demo data: all names, balances, and obligations are fictional ----------
+// ---------- Clean initial state: start with zero/empty data unless restored from localStorage ----------
 (function initDemoPreview(){
-  const bumpMonth=(iso,delta)=>{const d=dateObj(iso);d.setMonth(d.getMonth()+delta);return localIso(d);};
-  const addDays=(iso,count)=>localIso(addLocalDays(dateObj(iso),count));
-  const curJStart=jalaliMonthStart(new Date());
-  const prevJStart=jalaliMonthNext(curJStart,-1);
-  const prev2JStart=jalaliMonthNext(prevJStart,-1);
-  const nextStart=jalaliMonthNext(curJStart,1);
-  const thisMonthIso=localIso(curJStart),nextIso=localIso(nextStart);
-  const prevMonthDay=day=>localIso(addLocalDays(prevJStart,Math.max(0,day-1)));
-  const prev2MonthDay=day=>localIso(addLocalDays(prev2JStart,Math.max(0,day-1)));
-  const curMonthDay=day=>{const cand=localIso(addLocalDays(curJStart,Math.max(0,day-1)));return cand<=todayStr()?cand:todayStr();};
-  const carStart=addDays(todayStr(),-125),laptopStart=addDays(todayStr(),-65);
-  const bank=findIranianBank('ملت')||IRANIAN_BANKS[0];
-  currentAccount={id:'preview-profile',name:'مریم نمونه',username:'',email:''};
+  currentAccount={id:'preview-profile',name:'',username:'',email:''};
   let lihoRestoredLocal=false;
   try{
     const forceFresh=/[?&]resetDemo=1(?:&|$)/.test(location.search);
@@ -34805,103 +34916,8 @@ function installItemOptions(){if(lihoItemOptionsObserver)return;const scan=root=
   }catch(_bootStorage){lihoRestoredLocal=false;state=defaultState();}
   window.lihoResetLocalDemo=function(){try{localStorage.removeItem(DATA_PREFIX+'preview-profile');}catch(_e){}location.reload();};
   if(!lihoRestoredLocal){
-  state=Object.assign(defaultState(),{
-    name:'مریم نمونه',firstName:'مریم',lastName:'نمونه',birthDate:'1374/06/15',
-    profileTitle:'طراح محصول دیجیتال',profilePhone:'09123456789',profileEmail:'maryam@liho.app',
-    profileBio:'مدیریت هزینه‌های روزانه، بودجه‌بندی ماهانه و پس‌انداز هدفمند با لیهو.',
-    dark:false,theme:'classic',pin:'',
-    accounts:[
-      {id:7101,name:'کارت روزمره',type:'bank',initial:32500000,bankName:bank.fa,bankId:bank.id,last4:'2468',cardNumber:'6104337912342468',holderName:'مریم نمونه',providerName:'',note:'کارت اصلی خریدهای روزمره'},
-      {id:7102,name:'کیف پول نقدی',type:'cash',initial:1850000,bankName:'',bankId:'',last4:'',cardNumber:'',holderName:'مریم نمونه',providerName:'',note:'پول نقد همراه'},
-      {id:7103,name:'پس‌انداز سفر',type:'savings',initial:42000000,bankName:'',bankId:'',last4:'',cardNumber:'',holderName:'مریم نمونه',providerName:'',note:'حساب ذخیره اهداف'},
-      {id:7104,name:'کیف دلار نمونه',type:'digital',currency:'USD',initial:650,bankName:'',bankId:'',last4:'',cardNumber:'',holderName:'مریم نمونه',providerName:'Demo Wallet',note:''},
-      {id:7105,name:'کیف تتر نمونه',type:'digital',currency:'USDT',initial:1200.5,bankName:'',bankId:'',last4:'',cardNumber:'',holderName:'مریم نمونه',providerName:'Demo Exchange',note:''},
-      {id:7106,name:'کیف بیت‌کوین نمونه',type:'digital',currency:'BTC',initial:0.025,bankName:'',bankId:'',last4:'',cardNumber:'',holderName:'مریم نمونه',providerName:'Demo Wallet',note:''},
-      {id:7107,name:'کیف اتریوم نمونه',type:'digital',currency:'ETH',initial:0.6,bankName:'',bankId:'',last4:'',cardNumber:'',holderName:'مریم نمونه',providerName:'Demo Wallet',note:''},
-      {id:7108,name:'کیف یورو نمونه',type:'digital',currency:'EUR',initial:820.5,bankName:'',bankId:'',last4:'',cardNumber:'',holderName:'مریم نمونه',providerName:'Demo Wallet',note:''}
-    ],
-    txs:[],budgets:{food:6500000,transport:1800000,bills:3500000,shopping:4500000,fun:2000000,sport:2000000},
-    goals:[
-      {id:7301,title:'سفر تابستانی',target:70000000,current:42000000,accountId:7103},
-      {id:7304,title:'ارتقای مک‌بوک',target:95000000,current:38000000,accountId:7103},
-      {id:7305,title:'صندوق اضطراری',target:50000000,current:32500000,accountId:7101}
-    ],
-    people:[
-      {id:7401,name:'علی نمونه',phone:'09120000000'},
-      {id:7402,name:'فروشگاه نمونه',phone:'02188001122'},
-      {id:7403,name:'سارا محمدی',phone:'09121112233'}
-    ],
-    debts:[
-      {id:7801,personId:7401,type:'borrow',amount:2500000,date:addDays(todayStr(),-12),dueDate:addDays(thisMonthIso,18),note:'بابت خرید تجهیزات',paid:false,payments:[{amount:500000,date:addDays(todayStr(),-4)}]},
-      {id:7802,personId:7403,type:'lend',amount:4000000,date:addDays(todayStr(),-20),dueDate:addDays(nextIso,10),note:'قرض دوستانه',paid:false,payments:[]}
-    ],
-    cheques:[
-      {id:7701,number:'۴۸۲۱ (نمونه)',amount:6200000,date:addDays(nextIso,12),type:'out',person:'شرکت نمونه',status:'pending'},
-      {id:7702,number:'۹۱۳۵ (نمونه)',amount:12500000,date:addDays(nextIso,5),type:'in',person:'کارفرمای پروژه',status:'pending'}
-    ],
-    installments:[],
-    recurring:[
-      {id:7901,title:'اجارهٔ خانه (نمونه)',amount:18500000,type:'out',cat:'bills',accountId:7101,frequency:'monthly',nextDate:addDays(todayStr(),-2),dayOfMonth:5,active:true},
-      {id:7902,title:'حقوق (نمونه)',amount:68000000,type:'in',cat:'salary',accountId:7101,frequency:'monthly',nextDate:addDays(nextIso,3),dayOfMonth:1,active:true},
-      {id:7903,title:'اینترنت فیبر نوری',amount:780000,type:'out',cat:'bills',accountId:7101,frequency:'monthly',nextDate:addDays(nextIso,8),dayOfMonth:10,active:true}
-    ],
-    quickTemplates:[
-      {id:7951,title:'قهوهٔ صبحگاهی',type:'out',amount:145000,cat:'preview_cafe',accountId:7101},
-      {id:7952,title:'سفر شهری',type:'out',amount:85000,cat:'transport',accountId:7102},
-      {id:7953,title:'خرید سوپرمارکت',type:'out',amount:450000,cat:'food',accountId:7101}
-    ],
-    reminders:[
-      {id:7501,title:'پرداخت قبض اینترنت',date:addDays(nextIso,8),amount:780000,done:false},
-      {id:7502,title:'تمدید بیمه بدنه خودرو',date:addDays(nextIso,15),amount:4200000,done:false},
-      {id:7503,title:'سرویس دوره‌ای ماشین',date:addDays(todayStr(),4),amount:1650000,done:false}
-    ],
-    tasks:[
-      {id:7601,title:'بررسی بودجهٔ این ماه',note:'مقایسهٔ هزینهٔ خوراک و رفت‌وآمد با ماه قبل',date:todayStr(),time:'18:30',category:'finance',icon:'wallet',color:'#7c3aed',assignee:'خودم',weekday:'',done:false,createdAt:Date.now()-864e5},
-      {id:7602,title:'ارسال فاکتور پروژهٔ طراحی',note:'پیگیری تسویهٔ مرحلهٔ دوم با کارفرما',date:addDays(todayStr(),1),time:'11:00',category:'work',icon:'briefcase',color:'#2563eb',assignee:'خودم',weekday:'',done:false,createdAt:Date.now()-1728e5},
-      {id:7603,title:'خرید اقلام سوپرمارکت',note:'شیر، قهوه، میوه و نان تازه',date:todayStr(),time:'20:00',category:'shopping',icon:'cart',color:'#db2777',assignee:'خودم',weekday:'',done:false,createdAt:Date.now()-432e5},
-      {id:7604,title:'ثبت قبض برق و گاز',note:'پرداخت از کارت روزمره انجام شد',date:addDays(todayStr(),-1),time:'09:15',category:'bills',icon:'receipt',color:'#059669',assignee:'خودم',weekday:'',done:true,createdAt:Date.now()-2592e5}
-    ],
-    customCats:[
-      {id:'preview_cafe',t:'کافه',i:'liho-icon:cafe',c:'#9a684a',bg:'#f6ebe1',type:'out'},
-      {id:'preview_restaurant',t:'رستوران',i:'liho-icon:restaurant',c:'#d17245',bg:'#fff0e7',type:'out'},
-      {id:'preview_home',t:'خانه',i:'liho-icon:home',c:'#6c5cbd',bg:'#efecff',type:'out'}
-    ]
-  });
-  state.txs.push(
-    {id:7201,type:'in',amount:68000000,title:'حقوق ماهانه (نمونه)',cat:'salary',date:curMonthDay(1),time:'09:30',accountId:7101,note:'واریز حقوق ماه جاری'},
-    {id:7202,type:'out',amount:1250000,title:'خرید روزانه (نمونه)',cat:'food',date:todayStr(),time:'17:20',accountId:7101,note:'خرید سوپرمارکت محله'},
-    {id:7203,type:'out',amount:420000,title:'رفت‌وآمد (نمونه)',cat:'transport',date:addDays(todayStr(),-1),time:'14:10',accountId:7102},
-    {id:7204,type:'transfer',amount:3000000,title:'انتقال به پس‌انداز',date:addDays(todayStr(),-2),time:'16:00',fromId:7101,toId:7103,note:'پس‌انداز ماهانه'},
-    {id:7210,type:'in',amount:85.5,title:'واریز نمونه USD',cat:'salary',date:todayStr(),time:'10:24',accountId:7104,currency:'USD'},
-    {id:7211,type:'out',amount:12.35,title:'خرید نمونه با USD',cat:'shopping',date:todayStr(),time:'11:42',accountId:7104,currency:'USD'},
-    {id:7212,type:'in',amount:250.75,title:'دریافت نمونه USDT',cat:'salary',date:todayStr(),time:'12:10',accountId:7105,currency:'USDT'},
-    {id:7213,type:'out',amount:40.125,title:'کارمزد نمونه USDT',cat:'bills',date:todayStr(),time:'12:32',accountId:7105,currency:'USDT'},
-    {id:7214,type:'in',amount:0.004125,title:'دریافت نمونه BTC',cat:'salary',date:todayStr(),time:'13:05',accountId:7106,currency:'BTC'},
-    {id:7215,type:'out',amount:0.00000032,title:'کارمزد نمونه BTC',cat:'bills',date:todayStr(),time:'13:12',accountId:7106,currency:'BTC'},
-    {id:7216,type:'in',amount:0.125,title:'دریافت نمونه ETH',cat:'salary',date:todayStr(),time:'13:35',accountId:7107,currency:'ETH'}
-  );
-  // Preview-only three-month Jalali transaction history so comparison & report charts are always rich.
-  state.txs.push(
-    {id:7220,type:'in',amount:66000000,title:'حقوق ماهانه — دو ماه قبل',cat:'salary',date:prev2MonthDay(2),time:'09:00',accountId:7101},
-    {id:7221,type:'out',amount:3200000,title:'تفریح و سینما — دو ماه قبل',cat:'fun',date:prev2MonthDay(8),time:'20:30',accountId:7101},
-    {id:7222,type:'out',amount:850000,title:'درمان و دارو — دو ماه قبل',cat:'health',date:prev2MonthDay(14),time:'11:15',accountId:7102},
-    {id:7223,type:'out',amount:1200000,title:'قبض‌ها — دو ماه قبل',cat:'bills',date:prev2MonthDay(21),time:'10:00',accountId:7101},
-    {id:7224,type:'in',amount:70000000,title:'حقوق ماهانه — ماه قبل',cat:'salary',date:prevMonthDay(1),time:'09:15',accountId:7101},
-    {id:7225,type:'out',amount:3800000,title:'خرید خانه — ماه قبل',cat:'food',date:prevMonthDay(3),time:'18:40',accountId:7101},
-    {id:7226,type:'out',amount:1100000,title:'رفت‌وآمد — ماه قبل',cat:'transport',date:prevMonthDay(7),time:'08:50',accountId:7102},
-    {id:7227,type:'out',amount:1500000,title:'شهریه دوره — ماه قبل',cat:'edu',date:prevMonthDay(12),time:'15:20',accountId:7101},
-    {id:7231,type:'out',amount:2200000,title:'خرید پوشاک — ماه قبل',cat:'shopping',date:prevMonthDay(18),time:'19:10',accountId:7101},
-    {id:7232,type:'out',amount:980000,title:'رستوران و کافه — ماه قبل',cat:'preview_restaurant',date:prevMonthDay(24),time:'21:00',accountId:7101},
-    {id:7228,type:'out',amount:1800000,title:'باشگاه ورزشی (نمونه)',cat:'sport',date:todayStr(),time:'08:00',accountId:7101},
-    {id:7229,type:'out',amount:2650000,title:'خرید ماهانه (نمونه)',cat:'shopping',date:todayStr(),time:'16:45',accountId:7101},
-    {id:7230,type:'out',amount:245000,title:'قهوه و کافه (نمونه)',cat:'preview_cafe',date:todayStr(),time:'10:15',accountId:7101},
-    {id:7233,type:'in',amount:9500000,title:'پروژهٔ فریلنسری (نمونه)',cat:'freelance',date:curMonthDay(2),time:'13:20',accountId:7101}
-  );
-  const car={id:7302,title:'وام خودرو (نمونه)',type:'bank',amount:2000000,totalCount:12,paidCount:4,startDate:carStart,customAmounts:[],payments:[]};
-  const laptop={id:7303,title:'خرید لپ‌تاپ قسطی (نمونه)',type:'purchase',amount:3000000,totalCount:6,paidCount:2,startDate:laptopStart,customAmounts:[],payments:[]};
-  state.installments=[car,laptop];
-  [car,laptop].forEach(inst=>{for(let number=1;number<=inst.paidCount;number++){const date=installmentDateAt(inst,number),amount=installmentAmountAt(inst,number),txId=7600+inst.id+number;inst.payments.push({number,amount,date,txId});state.txs.push({id:txId,type:'out',amount,title:'قسط '+inst.title,cat:'bills',date,accountId:7101,installmentId:inst.id,installmentNumber:number});}});
-  save();
+    state=defaultState();
+    save();
   }
   calCursor=jalaliMonthStart(new Date());calSelected=todayStr();
   const allAccounts=getAccounts();
