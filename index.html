@@ -2078,7 +2078,7 @@ body.dark .time-picker-control{background:rgba(44,38,70,.94);color:#f4efff;borde
   .dark .pdf-month-picker{background:rgba(35,31,57,.8);border-color:#ffffff16}.dark #pdfMonthYear{background:#211c30;color:#f2edff;border-color:#ffffff18}.dark .pdf-month-clear{background:#302744;color:#dbceff;border-color:#ffffff16}.dark .pdf-month-choice{background:#29243a;color:#eeeaff;border-color:#ffffff15}.dark .pdf-month-choice.is-selected{background:linear-gradient(135deg,#493875,#27445a);border-color:#8d74e9;color:#fff}.dark .pdf-month-selection-summary{background:#ffffff0b;color:#e0d6f7}
   @media(max-width:360px){.pdf-month-options{grid-template-columns:repeat(2,minmax(0,1fr))}.pdf-month-picker{padding:10px}}
 </style>
-<style id="lihoExportLedgerStyles" data-stitch-css-vh="f7e61d1b48134506===
+<style id="lihoExportLedgerStyles" data-stitch-css-vh="4d9e046b76f98fd9===
 /* ===== EXCEL &amp; IMAGE/PRINT EXPORT SPACE (MATCHING #view-tx LEDGER BOOK) ===== */
 .pdf-report-shell [hidden],
 .pdf-report-shell .pdf-export-action-row[hidden],
@@ -2835,12 +2835,13 @@ body.dark .liho-imgrep-card{background:rgba(255,255,255,.045);border-color:rgba(
 body.dark .liho-imgrep-cmp-delta.in{background:#173C2B;color:#7EF0B6;border-color:#2E6A4E;}
 body.dark .liho-imgrep-cmp-delta.out{background:#421E2C;color:#FF9DB4;border-color:#6E3548;}
 body.dark .liho-imgrep-cmp-delta.net{background:#47301A;color:#FFC983;border-color:#7A5630;}
-.liho-imgrep-sankey-wrap{display:grid;grid-template-columns:72px 1fr;align-items:center;gap:6px;padding:4px 0 2px;}
+.liho-imgrep-sankey-wrap{display:grid;grid-template-columns:80px 1fr;align-items:center;gap:8px;padding:4px 0 2px;}
 .liho-imgrep-sankey-hub{
-  width:68px;height:68px;border-radius:50%;background:radial-gradient(circle at 30% 30%,var(--theme-secondary,#8b5cf6),var(--theme-accent-dark,#5232d4));color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 10px 22px -6px var(--theme-shadow,rgba(91,61,245,.32)),0 0 0 5px color-mix(in srgb,var(--theme-accent,#6d4aff) 15%,transparent);
+  width:76px;height:76px;padding:6px;box-sizing:border-box;border-radius:50%;background:radial-gradient(circle at 30% 30%,var(--theme-secondary,#8b5cf6),var(--theme-accent-dark,#5232d4));color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;box-shadow:0 10px 22px -6px var(--theme-shadow,rgba(91,61,245,.32)),0 0 0 5px color-mix(in srgb,var(--theme-accent,#6d4aff) 15%,transparent);
 }
-.liho-imgrep-sankey-hub small{font-size:8.5px;font-weight:700;opacity:.88;}
-.liho-imgrep-sankey-hub b{font-size:11px;font-weight:900;margin-top:1px;}
+#pdfImageShareTools .liho-imgrep-sankey-hub small{flex:0 0 auto;text-align:center;font-size:8px;font-weight:700;color:rgba(255,255,255,.9);opacity:1;line-height:1.2;margin:0;}
+#pdfImageShareTools .liho-imgrep-sankey-hub b{font-size:9.5px;font-weight:900;color:#fff;line-height:1.2;margin:0;font-variant-numeric:tabular-nums;direction:ltr;}
+#pdfImageShareTools .liho-imgrep-sankey-hub .liho-hub-unit{font-size:8px;font-weight:750;color:rgba(255,255,255,.9);line-height:1.2;}
 .liho-imgrep-sankey-branches{display:flex;flex-direction:column;gap:8px;min-width:0;}
 .liho-imgrep-sankey-branch{display:grid;grid-template-columns:1fr auto;align-items:center;gap:7px;min-width:0;}
 .liho-imgrep-sankey-ribbon{position:relative;height:22px;border-radius:999px;background:color-mix(in srgb,var(--branch-color) 16%,transparent);overflow:hidden;display:flex;align-items:center;padding:0 7px;}
@@ -3876,12 +3877,13 @@ body.dark .liho-imgrep-card{background:rgba(255,255,255,.045);border-color:rgba(
 body.dark .liho-imgrep-cmp-delta.in{background:#173C2B;color:#7EF0B6;border-color:#2E6A4E;}
 body.dark .liho-imgrep-cmp-delta.out{background:#421E2C;color:#FF9DB4;border-color:#6E3548;}
 body.dark .liho-imgrep-cmp-delta.net{background:#47301A;color:#FFC983;border-color:#7A5630;}
-.liho-imgrep-sankey-wrap{display:grid;grid-template-columns:72px 1fr;align-items:center;gap:6px;padding:4px 0 2px;}
+.liho-imgrep-sankey-wrap{display:grid;grid-template-columns:80px 1fr;align-items:center;gap:8px;padding:4px 0 2px;}
 .liho-imgrep-sankey-hub{
-  width:68px;height:68px;border-radius:50%;background:radial-gradient(circle at 30% 30%,var(--theme-secondary,#8b5cf6),var(--theme-accent-dark,#5232d4));color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 10px 22px -6px var(--theme-shadow,rgba(91,61,245,.32)),0 0 0 5px color-mix(in srgb,var(--theme-accent,#6d4aff) 15%,transparent);
+  width:76px;height:76px;padding:6px;box-sizing:border-box;border-radius:50%;background:radial-gradient(circle at 30% 30%,var(--theme-secondary,#8b5cf6),var(--theme-accent-dark,#5232d4));color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;box-shadow:0 10px 22px -6px var(--theme-shadow,rgba(91,61,245,.32)),0 0 0 5px color-mix(in srgb,var(--theme-accent,#6d4aff) 15%,transparent);
 }
-.liho-imgrep-sankey-hub small{font-size:8.5px;font-weight:700;opacity:.88;}
-.liho-imgrep-sankey-hub b{font-size:11px;font-weight:900;margin-top:1px;}
+#pdfImageShareTools .liho-imgrep-sankey-hub small{flex:0 0 auto;text-align:center;font-size:8px;font-weight:700;color:rgba(255,255,255,.9);opacity:1;line-height:1.2;margin:0;}
+#pdfImageShareTools .liho-imgrep-sankey-hub b{font-size:9.5px;font-weight:900;color:#fff;line-height:1.2;margin:0;font-variant-numeric:tabular-nums;direction:ltr;}
+#pdfImageShareTools .liho-imgrep-sankey-hub .liho-hub-unit{font-size:8px;font-weight:750;color:rgba(255,255,255,.9);line-height:1.2;}
 .liho-imgrep-sankey-branches{display:flex;flex-direction:column;gap:8px;min-width:0;}
 .liho-imgrep-sankey-branch{display:grid;grid-template-columns:1fr auto;align-items:center;gap:7px;min-width:0;}
 .liho-imgrep-sankey-ribbon{position:relative;height:22px;border-radius:999px;background:color-mix(in srgb,var(--branch-color) 16%,transparent);overflow:hidden;display:flex;align-items:center;padding:0 7px;}
@@ -35253,7 +35255,7 @@ function renderLihoImageReportFrame(){
   const cmp=D.comparison||{},maxIn=Math.max(1,cmp.curIn||0,cmp.prevIn||0),maxOut=Math.max(1,cmp.curOut||0,cmp.prevOut||0),maxNet=Math.max(1,Math.abs(cmp.curNet||0),Math.abs(cmp.prevNet||0));
   const barW=(val,max)=>val>0?Math.max(8,Math.min(100,Math.round(val/max*100))):0;
   const deltaText=d=>d>=0?`↗ +${fmtCount(d)}٪`:`↘ −${fmtCount(Math.abs(d))}٪`;
-  const sankeyHtml=D.sankey?.branches?.length?`<div class="liho-imgrep-sankey-wrap"><div class="liho-imgrep-sankey-hub"><small>کل خرج</small><b>${escapeHtml(D.sankey.totalCompact)}</b></div><div class="liho-imgrep-sankey-branches">${D.sankey.branches.map(b=>`<div class="liho-imgrep-sankey-branch" style="--branch-color:${escapeHtml(b.color)}"><div class="liho-imgrep-sankey-ribbon"><div class="liho-imgrep-sankey-fill" style="width:${b.fillWidth}%"></div><span class="liho-imgrep-sankey-pct">${fmtCount(b.pct)}٪</span></div><div class="liho-imgrep-sankey-cat"><div class="liho-imgrep-sankey-cat-text"><b>${escapeHtml(b.name)}</b><small>${escapeHtml(b.amountFormatted)}</small></div><div class="liho-imgrep-sankey-ico">${b.iconHtml||''}</div></div></div>`).join('')}</div></div>`:'<p class="liho-imgrep-empty">در این بازه هزینه‌ای ثبت نشده است.</p>';
+  const sankeyHtml=D.sankey?.branches?.length?`<div class="liho-imgrep-sankey-wrap"><div class="liho-imgrep-sankey-hub"><small>کل خرج</small><b>${escapeHtml(fmt(D.sankey.totalExpense||0))}</b><span class="liho-hub-unit">${escapeHtml(currencyUnit())}</span></div><div class="liho-imgrep-sankey-branches">${D.sankey.branches.map(b=>`<div class="liho-imgrep-sankey-branch" style="--branch-color:${escapeHtml(b.color)}"><div class="liho-imgrep-sankey-ribbon"><div class="liho-imgrep-sankey-fill" style="width:${b.fillWidth}%"></div><span class="liho-imgrep-sankey-pct">${fmtCount(b.pct)}٪</span></div><div class="liho-imgrep-sankey-cat"><div class="liho-imgrep-sankey-cat-text"><b>${escapeHtml(b.name)}</b><small>${escapeHtml(b.amountFormatted)}</small></div><div class="liho-imgrep-sankey-ico">${b.iconHtml||''}</div></div></div>`).join('')}</div></div>`:'<p class="liho-imgrep-empty">در این بازه هزینه‌ای ثبت نشده است.</p>';
   const prismHtml=(D.prismDays||[]).map(p=>`<div class="liho-imgrep-prism-col" style="--prism-c:${escapeHtml(p.color)}"><span class="liho-imgrep-prism-top${p.isEmpty?' is-empty':''}">${escapeHtml(p.compactVal)}</span><div class="liho-imgrep-prism-tube">${p.isEmpty?'<span class="liho-imgrep-prism-pct zero">۰٪</span>':`<div class="liho-imgrep-prism-fill" style="height:${p.heightPct}%"><span class="liho-imgrep-prism-pct">${fmtCount(p.pct)}٪</span></div>`}</div><span class="liho-imgrep-prism-day">${escapeHtml(p.dayLabel)}</span></div>`).join('');
   const accShareHtml=(D.accountShare||[]).length?`<div class="liho-imgrep-share-bar">${D.accountShare.map(a=>`<div class="liho-imgrep-share-seg" style="width:${a.pct}%;background:${escapeHtml(a.color)}"></div>`).join('')}</div><div class="liho-imgrep-acc-list">${D.accountShare.map(a=>`<div class="liho-imgrep-acc-card"><div class="liho-imgrep-acc-top"><div class="liho-imgrep-acc-name"><span class="liho-imgrep-acc-dot" style="background:${escapeHtml(a.color)}"></span><b>${escapeHtml(a.name)}</b></div><span class="liho-imgrep-acc-amt">${escapeHtml(a.amountText)}</span></div><div class="liho-imgrep-acc-pills">${a.topCats.map(c=>`<span class="liho-imgrep-acc-pill">${escapeHtml(c.name)} ${fmtCount(c.pct)}٪</span>`).join('')}</div></div>`).join('')}</div>`:'<p class="liho-imgrep-empty">هزینه‌ای برای تفکیک حساب‌ها ثبت نشده است.</p>';
   const txHtml=(D.keyTransactions||[]).length?`<div class="liho-imgrep-tx-list">${D.keyTransactions.map(t=>{const cls=t.flow==='in'?'in':t.flow==='out'?'out':'tr',sign=cls==='in'?'+':cls==='out'?'−':'',badge=cls==='in'?'دریافت':cls==='out'?'پرداخت':t.type==='معاملهٔ ارز'?'معامله':'انتقال',meta=[t.date,t.category&&t.category!=='—'?t.category:'',t.account].filter(Boolean).join(' • ');return `<div class="liho-imgrep-tx-row"><div class="liho-imgrep-tx-main"><span class="liho-imgrep-tx-dot ${cls}"></span><div class="liho-imgrep-tx-text"><b>${escapeHtml(t.title)}</b><small>${escapeHtml(meta)}</small></div></div><div class="liho-imgrep-tx-amt ${cls}"><b>${sign}${escapeHtml(t.amount)}</b><span>${badge}</span></div></div>`;}).join('')}</div>`:'<p class="liho-imgrep-empty">در این بازه تراکنشی ثبت نشده است.</p>';
@@ -35386,9 +35388,10 @@ async function renderLihoImageReportPNG(slideKey=lihoActiveImgSlide,txPageIndex=
     round(M,y,CW,sh,18,T.soft,T.border);
     txt('رود هزینه‌های دوره',M+CW-14,y+24,CW-100,'900 12px Vazirmatn,sans-serif',T.text);
     txt('جریان دسته‌ها',M+14,y+24,80,'800 9px Vazirmatn,sans-serif',T.accent,'left');
-    ctx.beginPath();ctx.arc(M+CW-44,y+sh/2+10,30,0,Math.PI*2);ctx.fillStyle=T.accent;ctx.fill();
-    txt('کل خرج',M+CW-44,y+sh/2+5,50,'700 8px Vazirmatn,sans-serif','rgba(255,255,255,0.88)','center');
-    txt(D.sankey?.totalCompact||'۰',M+CW-44,y+sh/2+20,52,'900 10.5px Vazirmatn,sans-serif','#fff','center');
+    ctx.beginPath();ctx.arc(M+CW-44,y+sh/2+10,34,0,Math.PI*2);ctx.fillStyle=T.accent;ctx.fill();
+    txt('کل خرج',M+CW-44,y+sh/2-3,58,'700 7.5px Vazirmatn,sans-serif','rgba(255,255,255,0.9)','center');
+    txt(fmt(D.sankey?.totalExpense||0),M+CW-44,y+sh/2+12,60,'900 9.5px Vazirmatn,sans-serif','#fff','center');
+    txt(currencyUnit(),M+CW-44,y+sh/2+25,58,'750 7.5px Vazirmatn,sans-serif','rgba(255,255,255,0.9)','center');
     sankeyItems.forEach((b,idx)=>{
       const by=y+42+idx*34,rw=CW-190;
       round(M+104,by,rw,20,10,isDark?'rgba(255,255,255,0.08)':'rgba(0,0,0,0.06)',null);
