@@ -2078,7 +2078,7 @@ body.dark .time-picker-control{background:rgba(44,38,70,.94);color:#f4efff;borde
   .dark .pdf-month-picker{background:rgba(35,31,57,.8);border-color:#ffffff16}.dark #pdfMonthYear{background:#211c30;color:#f2edff;border-color:#ffffff18}.dark .pdf-month-clear{background:#302744;color:#dbceff;border-color:#ffffff16}.dark .pdf-month-choice{background:#29243a;color:#eeeaff;border-color:#ffffff15}.dark .pdf-month-choice.is-selected{background:linear-gradient(135deg,#493875,#27445a);border-color:#8d74e9;color:#fff}.dark .pdf-month-selection-summary{background:#ffffff0b;color:#e0d6f7}
   @media(max-width:360px){.pdf-month-options{grid-template-columns:repeat(2,minmax(0,1fr))}.pdf-month-picker{padding:10px}}
 </style>
-<style id="lihoExportLedgerStyles" data-stitch-css-vh="5092d8062287279f===
+<style id="lihoExportLedgerStyles" data-stitch-css-vh="2b1fabcf87533eb3===
 /* ===== EXCEL &amp; IMAGE/PRINT EXPORT SPACE (MATCHING #view-tx LEDGER BOOK) ===== */
 .pdf-report-shell [hidden],
 .pdf-report-shell .pdf-export-action-row[hidden],
@@ -2097,10 +2097,12 @@ body.dark .modal-overlay#pdfRangeModal{
 }
 .pdf-report-body,
 .modal-overlay#pdfRangeModal .modal.pdf-range-modal{
-  width:min(100%,520px);
-  margin:0 auto;
+  width:100%!important;
+  max-width:520px!important;
+  margin:0 auto!important;
   padding:calc(14px + env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom))!important;
-  box-sizing:border-box;
+  box-sizing:border-box!important;
+  overflow-x:hidden!important;
 }
 .pdf-report-shell .pdf-report-toolbar,
 .modal-overlay#pdfRangeModal .pdf-report-toolbar{
@@ -2261,13 +2263,13 @@ body.dark .pdf-report-shell .pdf-export-action-row{
 }
 .pdf-report-shell .pdf-export-action-row button,
 .pdf-report-shell #excelSaveButton{
-  min-height:42px!important;
-  padding:0 16px!important;
+  min-height:38px!important;
+  padding:0 12px!important;
   border:0!important;
-  border-radius:15px!important;
+  border-radius:14px!important;
   background:linear-gradient(135deg,var(--theme-accent,#7c3aed),var(--theme-secondary,#5b21b6))!important;
   color:#fff!important;
-  font:850 12.5px Vazirmatn,sans-serif!important;
+  font:850 11.5px Vazirmatn,sans-serif!important;
   box-shadow:0 8px 20px var(--theme-shadow,rgba(124,58,237,.25))!important;
   white-space:nowrap!important;
   flex-shrink:0!important;
@@ -2281,6 +2283,8 @@ body.dark .pdf-report-shell .pdf-export-action-row{
   line-height:1.7!important;
   text-align:right!important;
   margin:0!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
 }
 
 /* Excel Ledger Layout */
@@ -2289,20 +2293,25 @@ body.dark .pdf-report-shell .pdf-export-action-row{
   flex-direction:column!important;
   align-items:stretch!important;
   gap:12px!important;
+  width:100%!important;
   min-width:0!important;
   max-width:100%!important;
+  box-sizing:border-box!important;
   overflow:hidden!important;
 }
 .excel-export-head{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:10px;
+  gap:8px;
+  width:100%;
+  min-width:0;
 }
 .excel-export-head-info{
   display:flex;
   flex-direction:column;
   gap:2px;
+  flex:1 1 0;
   min-width:0;
 }
 .excel-export-head-info b{
@@ -2484,22 +2493,35 @@ body.dark .excel-tx-card{
 
 /* Theme-matched Excel Table View */
 .excel-workbook-preview{
+  display:block!important;
+  flex:0 0 auto!important;
   width:100%!important;
   max-width:100%!important;
   min-width:0!important;
   box-sizing:border-box!important;
-  max-height:54vh!important;
+  max-height:62vh!important;
+  overflow:auto!important;
   border-radius:18px!important;
   border:1px solid var(--theme-border,rgba(124,58,237,.16))!important;
   background:color-mix(in srgb,var(--card,#fff) 92%,transparent)!important;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
 }
 body.dark .excel-workbook-preview{
   background:rgba(20,24,36,.88)!important;
   border-color:rgba(255,255,255,.1)!important;
 }
 .excel-workbook-preview table{
+  width:max-content!important;
+  min-width:100%!important;
+  border-collapse:collapse!important;
+  font-size:11px!important;
   background:transparent!important;
   color:var(--text)!important;
+}
+.excel-workbook-preview th,
+.excel-workbook-preview td{
+  padding:8px 9px!important;
 }
 .excel-workbook-preview thead th{
   background:color-mix(in srgb,var(--theme-accent,#7c3aed) 14%,var(--card,#fff))!important;
@@ -2581,6 +2603,285 @@ body.dark .pdf-report-shell .report-image-preview{
   border:1px solid var(--theme-border,rgba(124,58,237,.16))!important;
   box-shadow:0 16px 40px var(--theme-shadow,rgba(15,23,42,.08))!important;
 }
+/* Liho 3-Slide Image Report (#pdfImageShareTools) */
+.pdf-report-shell #pdfImageShareTools:not([hidden]){
+  width:min(100%,430px)!important;
+  margin:0 auto 12px!important;
+  padding:0!important;
+  border:0!important;
+  background:transparent!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+  box-shadow:none!important;
+  display:flex!important;
+  flex-direction:column!important;
+  gap:11px!important;
+}
+.liho-imgrep-tabs{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:5px;
+  padding:5px;
+  border-radius:18px;
+  background:var(--card,rgba(255,255,255,.9));
+  border:1px solid var(--theme-border,rgba(124,58,237,.16));
+  box-shadow:0 8px 20px var(--theme-shadow,rgba(91,61,245,.12));
+}
+body.dark .liho-imgrep-tabs{
+  background:rgba(27,25,45,.92);
+  border-color:rgba(255,255,255,.11);
+}
+.liho-imgrep-tab{
+  border:0;
+  border-radius:13px;
+  padding:8px 4px;
+  background:transparent;
+  color:var(--muted);
+  font:800 10.5px &#39;Vazirmatn&#39;,sans-serif;
+  cursor:pointer;
+  transition:background .18s ease,color .18s ease;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.liho-imgrep-tab.active{
+  background:linear-gradient(135deg,var(--theme-accent,#6d4aff),var(--theme-secondary,#8b5cf6));
+  color:#fff;
+  box-shadow:0 6px 14px var(--theme-shadow,rgba(91,61,245,.25));
+}
+.liho-imgrep-actions{
+  display:grid;
+  grid-template-columns:1fr auto auto;
+  gap:7px;
+  align-items:center;
+}
+.liho-imgrep-save-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  min-height:46px;
+  padding:0 12px;
+  border:0;
+  border-radius:16px;
+  background:linear-gradient(135deg,var(--theme-accent-dark,#5232d4) 0%,var(--theme-accent,#6d4aff) 55%,var(--theme-secondary,#8b5cf6) 100%);
+  color:#fff;
+  font:850 12.5px &#39;Vazirmatn&#39;,sans-serif;
+  cursor:pointer;
+  white-space:nowrap;
+  box-shadow:0 12px 24px -8px var(--theme-shadow,rgba(91,61,245,.32)),inset 0 1px 0 rgba(255,255,255,.28);
+}
+.liho-imgrep-save-all-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  min-height:46px;
+  padding:0 12px;
+  border-radius:16px;
+  border:1px solid var(--theme-border,rgba(124,58,237,.22));
+  background:rgba(109,74,255,.12);
+  color:var(--theme-accent-dark,#5232d4);
+  font:850 12px &#39;Vazirmatn&#39;,sans-serif;
+  cursor:pointer;
+  white-space:nowrap;
+  box-shadow:0 6px 16px var(--theme-shadow,rgba(91,61,245,.1));
+}
+body.dark .liho-imgrep-save-all-btn{
+  background:rgba(139,92,246,.2);
+  border-color:rgba(167,139,250,.32);
+  color:#e9e2ff;
+}
+.liho-imgrep-share-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  min-height:46px;
+  padding:0 11px;
+  border-radius:16px;
+  border:1px solid var(--theme-border,rgba(124,58,237,.18));
+  background:var(--card,rgba(255,255,255,.92));
+  color:var(--text);
+  font:800 12px &#39;Vazirmatn&#39;,sans-serif;
+  cursor:pointer;
+  white-space:nowrap;
+  box-shadow:0 6px 16px var(--theme-shadow,rgba(91,61,245,.1));
+}
+body.dark .liho-imgrep-share-btn{
+  background:rgba(27,25,45,.92);
+  border-color:rgba(255,255,255,.12);
+}
+.liho-imgrep-save-btn svg,.liho-imgrep-save-all-btn svg,.liho-imgrep-share-btn svg{
+  width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;
+}
+.liho-imgrep-hint{
+  margin:-3px 0 0;
+  font-size:10.5px;
+  font-weight:650;
+  color:rgba(255,255,255,.88);
+  text-align:center;
+}
+.liho-imgrep-frame{
+  position:relative;
+  border-radius:26px;
+  padding:14px;
+  background:var(--card,#ffffff);
+  border:1px solid var(--theme-border,rgba(124,58,237,.18));
+  box-shadow:0 20px 44px -12px var(--theme-shadow,rgba(91,61,245,.22));
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  overflow:hidden;
+  color:var(--text);
+}
+body.dark .liho-imgrep-frame{
+  background:#1b192d;
+  border-color:rgba(255,255,255,.12);
+}
+.liho-imgrep-slide{display:none;flex-direction:column;gap:12px;}
+.liho-imgrep-slide.active{display:flex;}
+.liho-imgrep-hero{
+  position:relative;
+  overflow:hidden;
+  padding:15px;
+  border-radius:20px;
+  background:linear-gradient(135deg,var(--theme-accent-dark,#5232d4) 0%,var(--theme-accent,#6d4aff) 56%,var(--theme-secondary,#8b5cf6) 100%);
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  box-shadow:0 14px 28px -10px var(--theme-shadow,rgba(91,61,245,.28));
+}
+.liho-imgrep-hero::after{
+  content:&#34;&#34;;
+  position:absolute;
+  width:130px;height:130px;
+  left:-34px;top:-46px;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.22);
+  box-shadow:0 0 0 14px rgba(255,255,255,.06);
+  pointer-events:none;
+}
+.liho-imgrep-hero-brand{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.liho-imgrep-brand-row{display:flex;align-items:center;gap:7px;}
+.liho-imgrep-logo-pill{
+  padding:2px 9px;border-radius:999px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.32);font-size:11px;font-weight:900;
+}
+.liho-imgrep-hero-brand h2{margin:0;font-size:15.5px;font-weight:900;color:#fff;}
+.liho-imgrep-hero-brand small{font-size:10px;font-weight:600;color:rgba(255,255,255,.85);}
+.liho-imgrep-period-badge{
+  flex-shrink:0;max-width:142px;padding:7px 11px;border-radius:13px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);text-align:center;
+}
+.liho-imgrep-period-badge span{display:block;font-size:9px;font-weight:650;color:rgba(255,255,255,.82);}
+.liho-imgrep-period-badge b{display:block;margin-top:1px;font-size:10.5px;font-weight:900;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.liho-imgrep-kpi-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+.liho-imgrep-kpi{
+  padding:10px 12px;border-radius:16px;background:color-mix(in srgb,var(--theme-accent,#6d4aff) 5%,var(--card,#fff));border:1px solid var(--theme-border,rgba(124,58,237,.15));display:flex;flex-direction:column;gap:3px;min-width:0;
+}
+body.dark .liho-imgrep-kpi{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.09);}
+.liho-imgrep-kpi.is-income{background:rgba(16,185,129,.1);border-color:rgba(16,185,129,.22);}
+.liho-imgrep-kpi.is-expense{background:rgba(239,68,68,.09);border-color:rgba(239,68,68,.2);}
+.liho-imgrep-kpi-label{font-size:10px;font-weight:750;color:var(--muted);}
+.liho-imgrep-kpi-val{font-size:13px;font-weight:900;color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.liho-imgrep-kpi.is-income .liho-imgrep-kpi-val{color:#059669;}
+body.dark .liho-imgrep-kpi.is-income .liho-imgrep-kpi-val{color:#34d399;}
+.liho-imgrep-kpi.is-expense .liho-imgrep-kpi-val{color:#dc2626;}
+body.dark .liho-imgrep-kpi.is-expense .liho-imgrep-kpi-val{color:#f87171;}
+.liho-imgrep-kpi-sub{font-size:9.5px;font-weight:700;color:var(--muted);}
+.liho-imgrep-card{
+  padding:13px;border-radius:20px;background:color-mix(in srgb,var(--theme-accent,#6d4aff) 4%,var(--card,#fff));border:1px solid var(--theme-border,rgba(124,58,237,.15));display:flex;flex-direction:column;gap:10px;
+}
+body.dark .liho-imgrep-card{background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.09);}
+.liho-imgrep-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.liho-imgrep-card-title{display:flex;align-items:center;gap:6px;min-width:0;}
+.liho-imgrep-card-ico{
+  width:26px;height:26px;border-radius:9px;background:color-mix(in srgb,var(--theme-accent,#6d4aff) 13%,transparent);color:var(--theme-accent,#6d4aff);display:grid;place-items:center;flex-shrink:0;
+}
+.liho-imgrep-card-ico svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.liho-imgrep-card-head h3{margin:0;font-size:12.5px;font-weight:900;color:var(--text);}
+.liho-imgrep-card-pill{
+  font-size:9.5px;font-weight:800;color:var(--theme-accent,#6d4aff);padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--theme-accent,#6d4aff) 11%,transparent);white-space:nowrap;
+}
+.liho-imgrep-cmp-list{display:flex;flex-direction:column;gap:10px;}
+.liho-imgrep-cmp-row{display:grid;grid-template-columns:72px 1fr auto;align-items:center;gap:8px;}
+.liho-imgrep-cmp-meta b{display:block;font-size:11px;font-weight:900;color:var(--text);}
+.liho-imgrep-cmp-meta small{display:block;font-size:9px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;}
+.liho-imgrep-cmp-bars{display:flex;flex-direction:column;gap:5px;min-width:0;}
+.liho-imgrep-cmp-line{display:flex;align-items:center;gap:5px;}
+.liho-imgrep-cmp-line span{font-size:8.5px;font-weight:800;color:var(--muted);width:26px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex-shrink:0;}
+.liho-imgrep-cmp-track{flex:1;height:8px;border-radius:999px;background:color-mix(in srgb,var(--text) 7%,transparent);overflow:hidden;}
+.liho-imgrep-cmp-fill{height:100%;border-radius:999px;}
+.liho-imgrep-cmp-delta{padding:4px 8px;border-radius:10px;font-size:9.5px;font-weight:900;white-space:nowrap;border:1px solid transparent;}
+.liho-imgrep-cmp-delta.in{background:#DDF4E8;color:#0B7A47;border-color:#B7E3CC;}
+.liho-imgrep-cmp-delta.out{background:#FCE3E8;color:#B3213F;border-color:#F2BCC9;}
+.liho-imgrep-cmp-delta.net{background:#FFEBD0;color:#9A5100;border-color:#F5CD94;}
+body.dark .liho-imgrep-cmp-delta.in{background:#173C2B;color:#7EF0B6;border-color:#2E6A4E;}
+body.dark .liho-imgrep-cmp-delta.out{background:#421E2C;color:#FF9DB4;border-color:#6E3548;}
+body.dark .liho-imgrep-cmp-delta.net{background:#47301A;color:#FFC983;border-color:#7A5630;}
+.liho-imgrep-sankey-wrap{display:grid;grid-template-columns:72px 1fr;align-items:center;gap:6px;padding:4px 0 2px;}
+.liho-imgrep-sankey-hub{
+  width:68px;height:68px;border-radius:50%;background:radial-gradient(circle at 30% 30%,var(--theme-secondary,#8b5cf6),var(--theme-accent-dark,#5232d4));color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 10px 22px -6px var(--theme-shadow,rgba(91,61,245,.32)),0 0 0 5px color-mix(in srgb,var(--theme-accent,#6d4aff) 15%,transparent);
+}
+.liho-imgrep-sankey-hub small{font-size:8.5px;font-weight:700;opacity:.88;}
+.liho-imgrep-sankey-hub b{font-size:11px;font-weight:900;margin-top:1px;}
+.liho-imgrep-sankey-branches{display:flex;flex-direction:column;gap:8px;min-width:0;}
+.liho-imgrep-sankey-branch{display:grid;grid-template-columns:1fr auto;align-items:center;gap:7px;min-width:0;}
+.liho-imgrep-sankey-ribbon{position:relative;height:22px;border-radius:999px;background:color-mix(in srgb,var(--branch-color) 16%,transparent);overflow:hidden;display:flex;align-items:center;padding:0 7px;}
+.liho-imgrep-sankey-fill{position:absolute;right:0;top:0;bottom:0;border-radius:999px;background:linear-gradient(90deg,color-mix(in srgb,var(--branch-color) 72%,#fff),var(--branch-color));}
+.liho-imgrep-sankey-pct{position:relative;z-index:1;padding:1px 7px;border-radius:999px;background:rgba(255,255,255,.92);color:#1f1b33;font-size:9px;font-weight:900;}
+.liho-imgrep-sankey-cat{display:flex;align-items:center;gap:6px;min-width:96px;justify-content:flex-end;text-align:left;}
+.liho-imgrep-sankey-cat-text b{display:block;font-size:10.5px;font-weight:850;color:var(--text);max-width:68px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.liho-imgrep-sankey-cat-text small{display:block;font-size:9px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;}
+.liho-imgrep-sankey-ico{width:26px;height:26px;border-radius:8px;background:color-mix(in srgb,var(--branch-color) 14%,transparent);color:var(--branch-color);display:grid;place-items:center;flex-shrink:0;}
+.liho-imgrep-sankey-ico svg{width:14px;height:14px;}
+.liho-imgrep-prism-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;padding-top:6px;}
+.liho-imgrep-prism-col{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;}
+.liho-imgrep-prism-top{min-height:16px;padding:1px 5px;border-radius:999px;background:color-mix(in srgb,var(--text) 7%,transparent);font-size:8px;font-weight:850;color:var(--text);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;}
+.liho-imgrep-prism-top.is-empty{opacity:0;}
+.liho-imgrep-prism-tube{
+  position:relative;width:100%;height:112px;border-radius:10px;border:1px solid color-mix(in srgb,var(--theme-accent,#6d4aff) 22%,transparent);background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,.15));display:flex;align-items:flex-end;justify-content:center;padding:3px;overflow:hidden;
+}
+body.dark .liho-imgrep-prism-tube{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border-color:rgba(255,255,255,.14);}
+.liho-imgrep-prism-fill{width:100%;border-radius:7px;background:linear-gradient(180deg,color-mix(in srgb,var(--prism-c) 76%,#fff),var(--prism-c));box-shadow:0 0 12px color-mix(in srgb,var(--prism-c) 45%,transparent);display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px;}
+.liho-imgrep-prism-pct{padding:1px 4px;border-radius:6px;background:rgba(255,255,255,.88);color:#1f1b33;font-size:7.5px;font-weight:900;}
+.liho-imgrep-prism-pct.zero{background:transparent;color:var(--muted);margin-bottom:4px;}
+.liho-imgrep-prism-day{font-size:9px;font-weight:800;color:var(--muted);}
+.liho-imgrep-share-bar{height:10px;border-radius:999px;overflow:hidden;display:flex;gap:2px;background:color-mix(in srgb,var(--text) 7%,transparent);}
+.liho-imgrep-share-seg{height:100%;border-radius:999px;}
+.liho-imgrep-acc-list{display:flex;flex-direction:column;gap:7px;}
+.liho-imgrep-acc-card{padding:10px 11px;border-radius:15px;background:var(--card,#fff);border:1px solid var(--theme-border,rgba(124,58,237,.15));display:flex;flex-direction:column;gap:7px;}
+body.dark .liho-imgrep-acc-card{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.09);}
+.liho-imgrep-acc-top{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.liho-imgrep-acc-name{display:flex;align-items:center;gap:7px;min-width:0;}
+.liho-imgrep-acc-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
+.liho-imgrep-acc-name b{font-size:11.5px;font-weight:850;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.liho-imgrep-acc-amt{font-size:11.5px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--text);}
+.liho-imgrep-acc-pills{display:flex;flex-wrap:wrap;gap:5px;}
+.liho-imgrep-acc-pill{padding:2px 8px;border-radius:999px;font-size:9px;font-weight:800;background:color-mix(in srgb,var(--theme-accent,#6d4aff) 10%,transparent);color:var(--text);}
+.liho-imgrep-tx-list{display:flex;flex-direction:column;gap:7px;}
+.liho-imgrep-tx-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:15px;background:var(--card,#fff);border:1px solid var(--theme-border,rgba(124,58,237,.15));}
+body.dark .liho-imgrep-tx-row{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.09);}
+.liho-imgrep-tx-main{display:flex;align-items:center;gap:9px;min-width:0;flex:1;}
+.liho-imgrep-tx-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
+.liho-imgrep-tx-dot.in{background:#10b981;box-shadow:0 0 0 4px rgba(16,185,129,.16);}
+.liho-imgrep-tx-dot.out{background:#ef4444;box-shadow:0 0 0 4px rgba(239,68,68,.15);}
+.liho-imgrep-tx-dot.tr{background:var(--theme-accent,#6d4aff);box-shadow:0 0 0 4px rgba(109,74,255,.15);}
+.liho-imgrep-tx-text{min-width:0;}
+.liho-imgrep-tx-text b{display:block;font-size:11.5px;font-weight:850;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text);}
+.liho-imgrep-tx-text small{display:block;font-size:9.5px;font-weight:650;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.liho-imgrep-tx-amt{text-align:left;flex-shrink:0;}
+.liho-imgrep-tx-amt b{display:block;font-size:11.5px;font-weight:900;direction:ltr;font-variant-numeric:tabular-nums;}
+.liho-imgrep-tx-amt.in b{color:#059669;}
+body.dark .liho-imgrep-tx-amt.in b{color:#34d399;}
+.liho-imgrep-tx-amt.out b{color:#dc2626;}
+body.dark .liho-imgrep-tx-amt.out b{color:#f87171;}
+.liho-imgrep-tx-amt.tr b{color:var(--theme-accent,#6d4aff);}
+.liho-imgrep-tx-amt span{display:inline-block;margin-top:2px;padding:1px 7px;border-radius:999px;font-size:9px;font-weight:800;background:color-mix(in srgb,var(--theme-accent,#6d4aff) 11%,transparent);color:var(--muted);}
+.liho-imgrep-footer{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border-radius:14px;background:color-mix(in srgb,var(--theme-accent,#6d4aff) 8%,transparent);font-size:9.5px;font-weight:750;color:var(--muted);}
+.liho-imgrep-footer b{color:var(--theme-accent,#6d4aff);font-weight:900;}
+.liho-imgrep-empty{padding:18px 12px;text-align:center;color:var(--muted);font-size:11px;font-weight:700;}
 .liho-info-wrap{margin-top:12px;border-radius:20px;padding:13px;background:rgba(255,255,255,.72);border:1px solid var(--theme-border,rgba(124,58,237,.16));box-shadow:0 10px 26px rgba(15,23,42,.06);overflow:hidden}
 body.dark .liho-info-wrap{background:rgba(24,22,38,.78);border-color:rgba(255,255,255,.1)}
 .liho-info-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap}
@@ -2822,10 +3123,12 @@ body.dark .modal-overlay#pdfRangeModal{
 }
 .pdf-report-body,
 .modal-overlay#pdfRangeModal .modal.pdf-range-modal{
-  width:min(100%,520px);
-  margin:0 auto;
+  width:100%!important;
+  max-width:520px!important;
+  margin:0 auto!important;
   padding:calc(14px + env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom))!important;
-  box-sizing:border-box;
+  box-sizing:border-box!important;
+  overflow-x:hidden!important;
 }
 .pdf-report-shell .pdf-report-toolbar,
 .modal-overlay#pdfRangeModal .pdf-report-toolbar{
@@ -2986,13 +3289,13 @@ body.dark .pdf-report-shell .pdf-export-action-row{
 }
 .pdf-report-shell .pdf-export-action-row button,
 .pdf-report-shell #excelSaveButton{
-  min-height:42px!important;
-  padding:0 16px!important;
+  min-height:38px!important;
+  padding:0 12px!important;
   border:0!important;
-  border-radius:15px!important;
+  border-radius:14px!important;
   background:linear-gradient(135deg,var(--theme-accent,#7c3aed),var(--theme-secondary,#5b21b6))!important;
   color:#fff!important;
-  font:850 12.5px Vazirmatn,sans-serif!important;
+  font:850 11.5px Vazirmatn,sans-serif!important;
   box-shadow:0 8px 20px var(--theme-shadow,rgba(124,58,237,.25))!important;
   white-space:nowrap!important;
   flex-shrink:0!important;
@@ -3006,6 +3309,8 @@ body.dark .pdf-report-shell .pdf-export-action-row{
   line-height:1.7!important;
   text-align:right!important;
   margin:0!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
 }
 
 /* Excel Ledger Layout */
@@ -3014,20 +3319,25 @@ body.dark .pdf-report-shell .pdf-export-action-row{
   flex-direction:column!important;
   align-items:stretch!important;
   gap:12px!important;
+  width:100%!important;
   min-width:0!important;
   max-width:100%!important;
+  box-sizing:border-box!important;
   overflow:hidden!important;
 }
 .excel-export-head{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:10px;
+  gap:8px;
+  width:100%;
+  min-width:0;
 }
 .excel-export-head-info{
   display:flex;
   flex-direction:column;
   gap:2px;
+  flex:1 1 0;
   min-width:0;
 }
 .excel-export-head-info b{
@@ -3209,22 +3519,35 @@ body.dark .excel-tx-card{
 
 /* Theme-matched Excel Table View */
 .excel-workbook-preview{
+  display:block!important;
+  flex:0 0 auto!important;
   width:100%!important;
   max-width:100%!important;
   min-width:0!important;
   box-sizing:border-box!important;
-  max-height:477px!important;
+  max-height:548px!important;
+  overflow:auto!important;
   border-radius:18px!important;
   border:1px solid var(--theme-border,rgba(124,58,237,.16))!important;
   background:color-mix(in srgb,var(--card,#fff) 92%,transparent)!important;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
 }
 body.dark .excel-workbook-preview{
   background:rgba(20,24,36,.88)!important;
   border-color:rgba(255,255,255,.1)!important;
 }
 .excel-workbook-preview table{
+  width:max-content!important;
+  min-width:100%!important;
+  border-collapse:collapse!important;
+  font-size:11px!important;
   background:transparent!important;
   color:var(--text)!important;
+}
+.excel-workbook-preview th,
+.excel-workbook-preview td{
+  padding:8px 9px!important;
 }
 .excel-workbook-preview thead th{
   background:color-mix(in srgb,var(--theme-accent,#7c3aed) 14%,var(--card,#fff))!important;
@@ -3306,6 +3629,285 @@ body.dark .pdf-report-shell .report-image-preview{
   border:1px solid var(--theme-border,rgba(124,58,237,.16))!important;
   box-shadow:0 16px 40px var(--theme-shadow,rgba(15,23,42,.08))!important;
 }
+/* Liho 3-Slide Image Report (#pdfImageShareTools) */
+.pdf-report-shell #pdfImageShareTools:not([hidden]){
+  width:min(100%,430px)!important;
+  margin:0 auto 12px!important;
+  padding:0!important;
+  border:0!important;
+  background:transparent!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+  box-shadow:none!important;
+  display:flex!important;
+  flex-direction:column!important;
+  gap:11px!important;
+}
+.liho-imgrep-tabs{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:5px;
+  padding:5px;
+  border-radius:18px;
+  background:var(--card,rgba(255,255,255,.9));
+  border:1px solid var(--theme-border,rgba(124,58,237,.16));
+  box-shadow:0 8px 20px var(--theme-shadow,rgba(91,61,245,.12));
+}
+body.dark .liho-imgrep-tabs{
+  background:rgba(27,25,45,.92);
+  border-color:rgba(255,255,255,.11);
+}
+.liho-imgrep-tab{
+  border:0;
+  border-radius:13px;
+  padding:8px 4px;
+  background:transparent;
+  color:var(--muted);
+  font:800 10.5px 'Vazirmatn',sans-serif;
+  cursor:pointer;
+  transition:background .18s ease,color .18s ease;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.liho-imgrep-tab.active{
+  background:linear-gradient(135deg,var(--theme-accent,#6d4aff),var(--theme-secondary,#8b5cf6));
+  color:#fff;
+  box-shadow:0 6px 14px var(--theme-shadow,rgba(91,61,245,.25));
+}
+.liho-imgrep-actions{
+  display:grid;
+  grid-template-columns:1fr auto auto;
+  gap:7px;
+  align-items:center;
+}
+.liho-imgrep-save-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  min-height:46px;
+  padding:0 12px;
+  border:0;
+  border-radius:16px;
+  background:linear-gradient(135deg,var(--theme-accent-dark,#5232d4) 0%,var(--theme-accent,#6d4aff) 55%,var(--theme-secondary,#8b5cf6) 100%);
+  color:#fff;
+  font:850 12.5px 'Vazirmatn',sans-serif;
+  cursor:pointer;
+  white-space:nowrap;
+  box-shadow:0 12px 24px -8px var(--theme-shadow,rgba(91,61,245,.32)),inset 0 1px 0 rgba(255,255,255,.28);
+}
+.liho-imgrep-save-all-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  min-height:46px;
+  padding:0 12px;
+  border-radius:16px;
+  border:1px solid var(--theme-border,rgba(124,58,237,.22));
+  background:rgba(109,74,255,.12);
+  color:var(--theme-accent-dark,#5232d4);
+  font:850 12px 'Vazirmatn',sans-serif;
+  cursor:pointer;
+  white-space:nowrap;
+  box-shadow:0 6px 16px var(--theme-shadow,rgba(91,61,245,.1));
+}
+body.dark .liho-imgrep-save-all-btn{
+  background:rgba(139,92,246,.2);
+  border-color:rgba(167,139,250,.32);
+  color:#e9e2ff;
+}
+.liho-imgrep-share-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  min-height:46px;
+  padding:0 11px;
+  border-radius:16px;
+  border:1px solid var(--theme-border,rgba(124,58,237,.18));
+  background:var(--card,rgba(255,255,255,.92));
+  color:var(--text);
+  font:800 12px 'Vazirmatn',sans-serif;
+  cursor:pointer;
+  white-space:nowrap;
+  box-shadow:0 6px 16px var(--theme-shadow,rgba(91,61,245,.1));
+}
+body.dark .liho-imgrep-share-btn{
+  background:rgba(27,25,45,.92);
+  border-color:rgba(255,255,255,.12);
+}
+.liho-imgrep-save-btn svg,.liho-imgrep-save-all-btn svg,.liho-imgrep-share-btn svg{
+  width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;
+}
+.liho-imgrep-hint{
+  margin:-3px 0 0;
+  font-size:10.5px;
+  font-weight:650;
+  color:rgba(255,255,255,.88);
+  text-align:center;
+}
+.liho-imgrep-frame{
+  position:relative;
+  border-radius:26px;
+  padding:14px;
+  background:var(--card,#ffffff);
+  border:1px solid var(--theme-border,rgba(124,58,237,.18));
+  box-shadow:0 20px 44px -12px var(--theme-shadow,rgba(91,61,245,.22));
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  overflow:hidden;
+  color:var(--text);
+}
+body.dark .liho-imgrep-frame{
+  background:#1b192d;
+  border-color:rgba(255,255,255,.12);
+}
+.liho-imgrep-slide{display:none;flex-direction:column;gap:12px;}
+.liho-imgrep-slide.active{display:flex;}
+.liho-imgrep-hero{
+  position:relative;
+  overflow:hidden;
+  padding:15px;
+  border-radius:20px;
+  background:linear-gradient(135deg,var(--theme-accent-dark,#5232d4) 0%,var(--theme-accent,#6d4aff) 56%,var(--theme-secondary,#8b5cf6) 100%);
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  box-shadow:0 14px 28px -10px var(--theme-shadow,rgba(91,61,245,.28));
+}
+.liho-imgrep-hero::after{
+  content:"";
+  position:absolute;
+  width:130px;height:130px;
+  left:-34px;top:-46px;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.22);
+  box-shadow:0 0 0 14px rgba(255,255,255,.06);
+  pointer-events:none;
+}
+.liho-imgrep-hero-brand{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.liho-imgrep-brand-row{display:flex;align-items:center;gap:7px;}
+.liho-imgrep-logo-pill{
+  padding:2px 9px;border-radius:999px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.32);font-size:11px;font-weight:900;
+}
+.liho-imgrep-hero-brand h2{margin:0;font-size:15.5px;font-weight:900;color:#fff;}
+.liho-imgrep-hero-brand small{font-size:10px;font-weight:600;color:rgba(255,255,255,.85);}
+.liho-imgrep-period-badge{
+  flex-shrink:0;max-width:142px;padding:7px 11px;border-radius:13px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);text-align:center;
+}
+.liho-imgrep-period-badge span{display:block;font-size:9px;font-weight:650;color:rgba(255,255,255,.82);}
+.liho-imgrep-period-badge b{display:block;margin-top:1px;font-size:10.5px;font-weight:900;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.liho-imgrep-kpi-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+.liho-imgrep-kpi{
+  padding:10px 12px;border-radius:16px;background:color-mix(in srgb,var(--theme-accent,#6d4aff) 5%,var(--card,#fff));border:1px solid var(--theme-border,rgba(124,58,237,.15));display:flex;flex-direction:column;gap:3px;min-width:0;
+}
+body.dark .liho-imgrep-kpi{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.09);}
+.liho-imgrep-kpi.is-income{background:rgba(16,185,129,.1);border-color:rgba(16,185,129,.22);}
+.liho-imgrep-kpi.is-expense{background:rgba(239,68,68,.09);border-color:rgba(239,68,68,.2);}
+.liho-imgrep-kpi-label{font-size:10px;font-weight:750;color:var(--muted);}
+.liho-imgrep-kpi-val{font-size:13px;font-weight:900;color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.liho-imgrep-kpi.is-income .liho-imgrep-kpi-val{color:#059669;}
+body.dark .liho-imgrep-kpi.is-income .liho-imgrep-kpi-val{color:#34d399;}
+.liho-imgrep-kpi.is-expense .liho-imgrep-kpi-val{color:#dc2626;}
+body.dark .liho-imgrep-kpi.is-expense .liho-imgrep-kpi-val{color:#f87171;}
+.liho-imgrep-kpi-sub{font-size:9.5px;font-weight:700;color:var(--muted);}
+.liho-imgrep-card{
+  padding:13px;border-radius:20px;background:color-mix(in srgb,var(--theme-accent,#6d4aff) 4%,var(--card,#fff));border:1px solid var(--theme-border,rgba(124,58,237,.15));display:flex;flex-direction:column;gap:10px;
+}
+body.dark .liho-imgrep-card{background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.09);}
+.liho-imgrep-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.liho-imgrep-card-title{display:flex;align-items:center;gap:6px;min-width:0;}
+.liho-imgrep-card-ico{
+  width:26px;height:26px;border-radius:9px;background:color-mix(in srgb,var(--theme-accent,#6d4aff) 13%,transparent);color:var(--theme-accent,#6d4aff);display:grid;place-items:center;flex-shrink:0;
+}
+.liho-imgrep-card-ico svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.liho-imgrep-card-head h3{margin:0;font-size:12.5px;font-weight:900;color:var(--text);}
+.liho-imgrep-card-pill{
+  font-size:9.5px;font-weight:800;color:var(--theme-accent,#6d4aff);padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--theme-accent,#6d4aff) 11%,transparent);white-space:nowrap;
+}
+.liho-imgrep-cmp-list{display:flex;flex-direction:column;gap:10px;}
+.liho-imgrep-cmp-row{display:grid;grid-template-columns:72px 1fr auto;align-items:center;gap:8px;}
+.liho-imgrep-cmp-meta b{display:block;font-size:11px;font-weight:900;color:var(--text);}
+.liho-imgrep-cmp-meta small{display:block;font-size:9px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;}
+.liho-imgrep-cmp-bars{display:flex;flex-direction:column;gap:5px;min-width:0;}
+.liho-imgrep-cmp-line{display:flex;align-items:center;gap:5px;}
+.liho-imgrep-cmp-line span{font-size:8.5px;font-weight:800;color:var(--muted);width:26px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex-shrink:0;}
+.liho-imgrep-cmp-track{flex:1;height:8px;border-radius:999px;background:color-mix(in srgb,var(--text) 7%,transparent);overflow:hidden;}
+.liho-imgrep-cmp-fill{height:100%;border-radius:999px;}
+.liho-imgrep-cmp-delta{padding:4px 8px;border-radius:10px;font-size:9.5px;font-weight:900;white-space:nowrap;border:1px solid transparent;}
+.liho-imgrep-cmp-delta.in{background:#DDF4E8;color:#0B7A47;border-color:#B7E3CC;}
+.liho-imgrep-cmp-delta.out{background:#FCE3E8;color:#B3213F;border-color:#F2BCC9;}
+.liho-imgrep-cmp-delta.net{background:#FFEBD0;color:#9A5100;border-color:#F5CD94;}
+body.dark .liho-imgrep-cmp-delta.in{background:#173C2B;color:#7EF0B6;border-color:#2E6A4E;}
+body.dark .liho-imgrep-cmp-delta.out{background:#421E2C;color:#FF9DB4;border-color:#6E3548;}
+body.dark .liho-imgrep-cmp-delta.net{background:#47301A;color:#FFC983;border-color:#7A5630;}
+.liho-imgrep-sankey-wrap{display:grid;grid-template-columns:72px 1fr;align-items:center;gap:6px;padding:4px 0 2px;}
+.liho-imgrep-sankey-hub{
+  width:68px;height:68px;border-radius:50%;background:radial-gradient(circle at 30% 30%,var(--theme-secondary,#8b5cf6),var(--theme-accent-dark,#5232d4));color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 10px 22px -6px var(--theme-shadow,rgba(91,61,245,.32)),0 0 0 5px color-mix(in srgb,var(--theme-accent,#6d4aff) 15%,transparent);
+}
+.liho-imgrep-sankey-hub small{font-size:8.5px;font-weight:700;opacity:.88;}
+.liho-imgrep-sankey-hub b{font-size:11px;font-weight:900;margin-top:1px;}
+.liho-imgrep-sankey-branches{display:flex;flex-direction:column;gap:8px;min-width:0;}
+.liho-imgrep-sankey-branch{display:grid;grid-template-columns:1fr auto;align-items:center;gap:7px;min-width:0;}
+.liho-imgrep-sankey-ribbon{position:relative;height:22px;border-radius:999px;background:color-mix(in srgb,var(--branch-color) 16%,transparent);overflow:hidden;display:flex;align-items:center;padding:0 7px;}
+.liho-imgrep-sankey-fill{position:absolute;right:0;top:0;bottom:0;border-radius:999px;background:linear-gradient(90deg,color-mix(in srgb,var(--branch-color) 72%,#fff),var(--branch-color));}
+.liho-imgrep-sankey-pct{position:relative;z-index:1;padding:1px 7px;border-radius:999px;background:rgba(255,255,255,.92);color:#1f1b33;font-size:9px;font-weight:900;}
+.liho-imgrep-sankey-cat{display:flex;align-items:center;gap:6px;min-width:96px;justify-content:flex-end;text-align:left;}
+.liho-imgrep-sankey-cat-text b{display:block;font-size:10.5px;font-weight:850;color:var(--text);max-width:68px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.liho-imgrep-sankey-cat-text small{display:block;font-size:9px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;}
+.liho-imgrep-sankey-ico{width:26px;height:26px;border-radius:8px;background:color-mix(in srgb,var(--branch-color) 14%,transparent);color:var(--branch-color);display:grid;place-items:center;flex-shrink:0;}
+.liho-imgrep-sankey-ico svg{width:14px;height:14px;}
+.liho-imgrep-prism-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;padding-top:6px;}
+.liho-imgrep-prism-col{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;}
+.liho-imgrep-prism-top{min-height:16px;padding:1px 5px;border-radius:999px;background:color-mix(in srgb,var(--text) 7%,transparent);font-size:8px;font-weight:850;color:var(--text);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;}
+.liho-imgrep-prism-top.is-empty{opacity:0;}
+.liho-imgrep-prism-tube{
+  position:relative;width:100%;height:112px;border-radius:10px;border:1px solid color-mix(in srgb,var(--theme-accent,#6d4aff) 22%,transparent);background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,.15));display:flex;align-items:flex-end;justify-content:center;padding:3px;overflow:hidden;
+}
+body.dark .liho-imgrep-prism-tube{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border-color:rgba(255,255,255,.14);}
+.liho-imgrep-prism-fill{width:100%;border-radius:7px;background:linear-gradient(180deg,color-mix(in srgb,var(--prism-c) 76%,#fff),var(--prism-c));box-shadow:0 0 12px color-mix(in srgb,var(--prism-c) 45%,transparent);display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px;}
+.liho-imgrep-prism-pct{padding:1px 4px;border-radius:6px;background:rgba(255,255,255,.88);color:#1f1b33;font-size:7.5px;font-weight:900;}
+.liho-imgrep-prism-pct.zero{background:transparent;color:var(--muted);margin-bottom:4px;}
+.liho-imgrep-prism-day{font-size:9px;font-weight:800;color:var(--muted);}
+.liho-imgrep-share-bar{height:10px;border-radius:999px;overflow:hidden;display:flex;gap:2px;background:color-mix(in srgb,var(--text) 7%,transparent);}
+.liho-imgrep-share-seg{height:100%;border-radius:999px;}
+.liho-imgrep-acc-list{display:flex;flex-direction:column;gap:7px;}
+.liho-imgrep-acc-card{padding:10px 11px;border-radius:15px;background:var(--card,#fff);border:1px solid var(--theme-border,rgba(124,58,237,.15));display:flex;flex-direction:column;gap:7px;}
+body.dark .liho-imgrep-acc-card{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.09);}
+.liho-imgrep-acc-top{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.liho-imgrep-acc-name{display:flex;align-items:center;gap:7px;min-width:0;}
+.liho-imgrep-acc-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
+.liho-imgrep-acc-name b{font-size:11.5px;font-weight:850;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.liho-imgrep-acc-amt{font-size:11.5px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--text);}
+.liho-imgrep-acc-pills{display:flex;flex-wrap:wrap;gap:5px;}
+.liho-imgrep-acc-pill{padding:2px 8px;border-radius:999px;font-size:9px;font-weight:800;background:color-mix(in srgb,var(--theme-accent,#6d4aff) 10%,transparent);color:var(--text);}
+.liho-imgrep-tx-list{display:flex;flex-direction:column;gap:7px;}
+.liho-imgrep-tx-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:15px;background:var(--card,#fff);border:1px solid var(--theme-border,rgba(124,58,237,.15));}
+body.dark .liho-imgrep-tx-row{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.09);}
+.liho-imgrep-tx-main{display:flex;align-items:center;gap:9px;min-width:0;flex:1;}
+.liho-imgrep-tx-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
+.liho-imgrep-tx-dot.in{background:#10b981;box-shadow:0 0 0 4px rgba(16,185,129,.16);}
+.liho-imgrep-tx-dot.out{background:#ef4444;box-shadow:0 0 0 4px rgba(239,68,68,.15);}
+.liho-imgrep-tx-dot.tr{background:var(--theme-accent,#6d4aff);box-shadow:0 0 0 4px rgba(109,74,255,.15);}
+.liho-imgrep-tx-text{min-width:0;}
+.liho-imgrep-tx-text b{display:block;font-size:11.5px;font-weight:850;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text);}
+.liho-imgrep-tx-text small{display:block;font-size:9.5px;font-weight:650;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.liho-imgrep-tx-amt{text-align:left;flex-shrink:0;}
+.liho-imgrep-tx-amt b{display:block;font-size:11.5px;font-weight:900;direction:ltr;font-variant-numeric:tabular-nums;}
+.liho-imgrep-tx-amt.in b{color:#059669;}
+body.dark .liho-imgrep-tx-amt.in b{color:#34d399;}
+.liho-imgrep-tx-amt.out b{color:#dc2626;}
+body.dark .liho-imgrep-tx-amt.out b{color:#f87171;}
+.liho-imgrep-tx-amt.tr b{color:var(--theme-accent,#6d4aff);}
+.liho-imgrep-tx-amt span{display:inline-block;margin-top:2px;padding:1px 7px;border-radius:999px;font-size:9px;font-weight:800;background:color-mix(in srgb,var(--theme-accent,#6d4aff) 11%,transparent);color:var(--muted);}
+.liho-imgrep-footer{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border-radius:14px;background:color-mix(in srgb,var(--theme-accent,#6d4aff) 8%,transparent);font-size:9.5px;font-weight:750;color:var(--muted);}
+.liho-imgrep-footer b{color:var(--theme-accent,#6d4aff);font-weight:900;}
+.liho-imgrep-empty{padding:18px 12px;text-align:center;color:var(--muted);font-size:11px;font-weight:700;}
 .liho-info-wrap{margin-top:12px;border-radius:20px;padding:13px;background:rgba(255,255,255,.72);border:1px solid var(--theme-border,rgba(124,58,237,.16));box-shadow:0 10px 26px rgba(15,23,42,.06);overflow:hidden}
 body.dark .liho-info-wrap{background:rgba(24,22,38,.78);border-color:rgba(255,255,255,.1)}
 .liho-info-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap}
@@ -25806,8 +26408,32 @@ body.dark .phone .cash-note-art {
   <div class="pdf-report-body" id="pdfReportBody">
   <div class="pdf-report-toolbar"><button type="button" onclick="closePDFReport()">بازگشت</button><b id="pdfReportToolbarTitle">گزارش مالی آماده است</b><span class="pdf-toolbar-spacer" aria-hidden="true"></span></div>
   <div class="pdf-export-action-row" id="pdfExportActionRow" hidden><button type="button" class="pdf-print-button" id="pdfReportPrintButton" onclick="saveReportPDF()">چاپ / ذخیرهٔ PDF</button><small id="pdfSaveHint">برای PDF متنی، دکمه را بزن و در پنجرهٔ چاپ «ذخیره به‌صورت PDF» را انتخاب کن. در آیفون، پیش‌نمایش چاپ را با دو انگشت باز کن؛ سپس «اشتراک‌گذاری ← ذخیره در Files» را بزن.</small></div>
-  <div class="pdf-image-share-tools excel-export-tools" id="excelExportTools" hidden><div class="excel-export-head"><div class="excel-export-head-info"><b>خروجی اکسل تراکنش‌ها</b><p class="report-image-status" id="excelExportStatus" role="status" aria-live="polite">پیش‌نمایش فایل اکسل آماده است.</p></div><button type="button" id="excelSaveButton" onclick="saveCurrentExcelFile()">ذخیره در پوشه</button></div><div class="excel-summary-strip" id="excelSummaryStrip"></div><div class="excel-export-tabs" role="tablist"><button type="button" class="excel-export-tab active" data-excel-tab="cards" onclick="setExcelPreviewMode(&#39;cards&#39;,this)">نمای تراکنش</button><button type="button" class="excel-export-tab" data-excel-tab="table" onclick="setExcelPreviewMode(&#39;table&#39;,this)">جدول اکسل</button></div><div class="excel-tx-list" id="excelTxList"></div><div class="excel-workbook-preview" id="excelWorkbookPreview" hidden></div></div>
-  <div class="pdf-image-share-tools" id="pdfImageShareTools" hidden><label>صفحهٔ تصویر<select id="reportImagePageSelect" onchange="resetPreparedReportImage()"></select></label><p class="report-image-status" id="reportImageStatus" role="status" aria-live="polite">برای ذخیره، انگشت را چند لحظه روی عکس نگه‌دار و از منوی مرورگر «ذخیرهٔ تصویر / Save Image» را انتخاب کن.</p><div class="report-image-preview" id="reportImagePreview" hidden><img id="reportImagePreviewImg" alt="تصویر عمودی صفحهٔ گزارش"><small>برای ذخیرهٔ این صفحه، انگشت را چند لحظه روی خودِ عکس نگه‌دار و «ذخیرهٔ تصویر / Save Image» را بزن.</small></div></div>
+  <div class="pdf-image-share-tools excel-export-tools" id="excelExportTools" hidden><div class="excel-export-head"><div class="excel-export-head-info"><b>خروجی اکسل تراکنش‌ها</b><p class="report-image-status" id="excelExportStatus" role="status" aria-live="polite">پیش‌نمایش فایل اکسل آماده است.</p></div><button type="button" id="excelSaveButton" onclick="saveCurrentExcelFile()">ذخیره در پوشه</button></div><div class="excel-summary-strip" id="excelSummaryStrip"></div><div class="excel-workbook-preview" id="excelWorkbookPreview"></div></div>
+  <div class="pdf-image-share-tools" id="pdfImageShareTools" hidden>
+    <div class="liho-imgrep-tabs" role="tablist" aria-label="صفحه‌های گزارش تصویری">
+      <button type="button" class="liho-imgrep-tab active" data-slide="overview" onclick="switchLihoImageReportSlide(&#39;overview&#39;,this)">۱. خلاصه و رود هزینه</button>
+      <button type="button" class="liho-imgrep-tab" data-slide="rhythm" onclick="switchLihoImageReportSlide(&#39;rhythm&#39;,this)">۲. ریتم و حساب‌ها</button>
+      <button type="button" class="liho-imgrep-tab" data-slide="txs" onclick="switchLihoImageReportSlide(&#39;txs&#39;,this)">۳. همهٔ تراکنش‌ها</button>
+    </div>
+    <div class="liho-imgrep-actions">
+      <button type="button" class="liho-imgrep-save-btn" id="lihoImgRepSaveBtn" onclick="saveLihoImageReportToGallery()">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="M21 15l-5-5L5 21"></path></svg>
+        <span>ذخیره در گالری</span>
+      </button>
+      <button type="button" class="liho-imgrep-save-all-btn" id="lihoImgRepSaveAllBtn" onclick="saveAllLihoImageReports()">
+        <svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"></rect><path d="M5 16H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1"></path></svg>
+        <span>ذخیره همه</span>
+      </button>
+      <button type="button" class="liho-imgrep-share-btn" id="lihoImgRepShareBtn" onclick="shareLihoImageReport()">
+        <svg viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path><polyline points="16 6 12 2 8 6"></polyline><line x1="12" y1="2" x2="12" y2="15"></line></svg>
+        <span>اشتراک</span>
+      </button>
+    </div>
+    <p class="liho-imgrep-hint" id="reportImageStatus" role="status" aria-live="polite">در آیفون: روی تصویر نگه‌دار و «Save to Photos» را بزن</p>
+    <section class="liho-imgrep-frame" id="lihoImgRepFrame" aria-label="پیش‌نمایش تصویر گزارش"></section>
+    <select id="reportImagePageSelect" hidden></select>
+    <div class="report-image-preview" id="reportImagePreview" hidden><img id="reportImagePreviewImg" alt="تصویر صفحهٔ گزارش"><div id="reportImageGallery" hidden style="display:flex;flex-direction:column;gap:12px;"></div><small>برای ذخیره، انگشت را چند لحظه روی عکس نگه‌دار و «Save to Photos / ذخیرهٔ تصویر» را بزن.</small></div>
+  </div>
   <article class="pdf-report-paper" id="pdfReportContent"></article>
   </div>
 </div>
@@ -34440,15 +35066,14 @@ function getTransactionsExportRows(from=null,to=null,selectedMonths=null){
  for(const t of transactions){const from=accById(t.fromId),to=accById(t.toId),account=accById(t.accountId),type=t.tradePair?'معاملهٔ ارز':t.type==='in'?'درآمد':t.type==='out'?'هزینه':'انتقال',category=t.type==='transfer'?'—':(catById(t.cat)||{}).t||'—',accountName=t.type==='transfer'?`${from?.name||'—'} ← ${to?.name||'—'}`:account?.name||'—';let amount=Number(t.amount)||0,unit=account?accountCurrencyLabel(account):currencyUnit(),usdt='';if(t.tradePair){amount=Number(t.tradeQuantity)||0;unit=t.tradeAsset||'';usdt=Number(t.tradeTotalUsdt)||0;}else if(t.type==='transfer'&&from){unit=accountCurrencyLabel(from);}if(unit==='تومان'||unit==='ریال'){unit=currencyUnit();if(currentCurrencyUnit==='rial')amount=Math.round(amount*10);}rows.push([faDateWeekdayFirst(t.date||todayStr()),type,t.title||type,category,accountName,amount,unit,usdt]);}
  return rows;
 }
-function setExcelPreviewMode(mode,btn){
- const cards=document.getElementById('excelTxList'),table=document.getElementById('excelWorkbookPreview');
- document.querySelectorAll('.excel-export-tab').forEach(b=>b.classList.toggle('active',btn?b===btn:b.dataset.excelTab===mode));
- if(cards)cards.hidden=mode!=='cards';
- if(table)table.hidden=mode==='cards';
+function setExcelPreviewMode(){
+ const table=document.getElementById('excelWorkbookPreview');
+ if(table)table.hidden=false;
 }
 function renderExcelPreview(rows){
- const host=document.getElementById('excelWorkbookPreview'),cardsHost=document.getElementById('excelTxList'),sumHost=document.getElementById('excelSummaryStrip');
+ const host=document.getElementById('excelWorkbookPreview'),sumHost=document.getElementById('excelSummaryStrip');
  if(!host)return;
+ host.hidden=false;
  const headers=rows[0]||[],body=rows.slice(1),tableHead=headers.map(h=>`<th>${escapeHtml(h)}</th>`).join(''),tableBody=body.map(row=>`<tr>${row.map((v,i)=>`<td class="${typeof v==='number'?'num':''}">${escapeHtml(typeof v==='number'?fmt(v):String(v??''))}</td>`).join('')}</tr>`).join('');
  host.innerHTML=`<table><thead><tr>${tableHead}</tr></thead><tbody>${tableBody||`<tr><td colspan="${headers.length}">تراکنشی برای نمایش وجود ندارد.</td></tr>`}</tbody></table>`;
  let inCount=0,outCount=0;
@@ -34456,18 +35081,6 @@ function renderExcelPreview(rows){
  if(sumHost){
   sumHost.innerHTML=`<div class="excel-sum-col"><span class="excel-sum-val">${fmtCount(body.length)} ردیف</span><span class="excel-sum-lbl">کل تراکنش‌های خروجی</span></div><div class="excel-sum-col"><span class="excel-sum-val in">${fmtCount(inCount)} دریافت</span><span class="excel-sum-val out" style="font-size:12px">${fmtCount(outCount)} پرداخت</span></div>`;
  }
- if(cardsHost){
-  cardsHost.classList.toggle('is-empty',!body.length);
-  cardsHost.innerHTML=body.length?[...body].reverse().map(r=>{
-   const[date,type,title,cat,acc,amount,unit,usdt]=r;
-   const cls=type==='درآمد'?'is-in':type==='هزینه'?'is-out':'is-tr';
-   const sign=type==='درآمد'?'+':type==='هزینه'?'−':'';
-   const amtText=`${sign}${typeof amount==='number'?fmt(amount):escapeHtml(String(amount??''))} ${escapeHtml(unit||'')}`;
-   const meta=[date,cat&&cat!=='—'?cat:'',acc].filter(Boolean).join(' • ');
-   return `<div class="excel-tx-card ${cls}"><div class="excel-tx-info"><span class="excel-tx-title">${escapeHtml(title||type)}</span><span class="excel-tx-meta">${escapeHtml(meta)}</span></div><div class="excel-tx-right"><span class="excel-tx-amount">${amtText}</span><span class="excel-tx-badge">${escapeHtml(type||'')}</span></div></div>`;
-  }).join(''):'<div style="text-align:center;padding:24px 8px;color:var(--muted);font-size:12px;font-weight:700">تراکنشی برای نمایش در این بازه وجود ندارد.</div>';
- }
- setExcelPreviewMode('cards');
 }
 function createTransactionsWorkbook(rows=getTransactionsExportRows()){
  const colName=n=>{let name='';for(n++;n;n=Math.floor((n-1)/26))name=String.fromCharCode(65+(n-1)%26)+name;return name;},cell=(value,ref)=>typeof value==='number'&&Number.isFinite(value)?`<c r="${ref}"><v>${value}</v></c>`:`<c r="${ref}" t="inlineStr"><is><t xml:space="preserve">${xmlEscape(value)}</t></is></c>`,sheetRows=rows.map((row,r)=>`<row r="${r+1}">${row.map((value,c)=>cell(value,`${colName(c)}${r+1}`)).join('')}</row>`).join(''),sheet=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView rightToLeft="1" showGridLines="1" workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="21"/><cols><col min="1" max="1" width="24" customWidth="1"/><col min="2" max="5" width="22" customWidth="1"/><col min="6" max="8" width="20" customWidth="1"/></cols><sheetData>${sheetRows}</sheetData><autoFilter ref="A1:H${rows.length}"/></worksheet>`;
@@ -34490,7 +35103,7 @@ function initPDFMonthPicker(){const select=document.getElementById('pdfMonthYear
 function selectedMonthBounds(keys){const ordered=[...keys].sort(),first=ordered[0].split('-').map(Number),last=ordered[ordered.length-1].split('-').map(Number),from=jalaliToGregorianIso(first[0],first[1],1),lastStart=dateObj(jalaliToGregorianIso(last[0],last[1],1)),to=localIso(addLocalDays(jalaliMonthNext(lastStart,1),-1));return{from,to};}
 function openPDFRangeModal(mode=reportExportMode){reportExportMode=mode;const title=document.getElementById('pdfRangeTitle'),intro=document.getElementById('pdfRangeIntro'),submit=document.getElementById('pdfRangeSubmitButton');if(title)title.textContent=mode==='image'?'🖼️ انتخاب ماه‌های تصویر':mode==='excel'?'📊 انتخاب ماه‌های اکسل':'📄 انتخاب ماه‌های گزارش';if(intro)intro.textContent=mode==='excel'?'یک یا چند ماه را تیک بزن؛ فایل اکسل فقط تراکنش‌های همان ماه‌ها را دارد.':'یک یا چند ماه را تیک بزن؛ گزارش فقط همان ماه‌های شمسی را نشان می‌دهد.';if(submit)submit.textContent=mode==='image'?'ساخت و ذخیرهٔ عکس ←':mode==='excel'?'پیش‌نمایش فایل اکسل ←':'نمایش گزارش PDF ←';initPDFMonthPicker();document.getElementById('pdfRangeModal').classList.add('open');}
 function generateSelectedPDFReport(){const keys=[...new Set(selectedReportMonthKeys)].sort();if(!keys.length){toast('برای گزارش، دست‌کم یک ماه را انتخاب کن');return;}const{from,to}=selectedMonthBounds(keys),mode=reportExportMode;closeModal('pdfRangeModal');if(mode==='excel'){buildExcelReport(from,to,keys);return;}buildPDFReport(from,to,keys);}
-function setReportShellMode(mode){const shell=document.getElementById('pdfReportShell'),title=document.getElementById('pdfReportToolbarTitle'),printRow=document.getElementById('pdfExportActionRow'),imageTools=document.getElementById('pdfImageShareTools'),excelTools=document.getElementById('excelExportTools'),paper=document.getElementById('pdfReportContent');reportExportMode=mode;if(title)title.textContent=mode==='image'?'تصویر گزارش آماده است':mode==='excel'?'فایل اکسل آماده است':'گزارش PDF آماده است';if(printRow)printRow.hidden=mode!=='pdf';const pdfButton=document.getElementById('pdfReportPrintButton');if(pdfButton){pdfButton.disabled=false;pdfButton.textContent='چاپ / ذخیرهٔ PDF';}if(imageTools)imageTools.hidden=mode!=='image';if(excelTools)excelTools.hidden=mode!=='excel';if(paper)paper.hidden=mode==='excel';if(shell){shell.hidden=false;document.body.classList.add('pdf-report-open');const body=document.getElementById('pdfReportBody');if(body)body.scrollTop=0;}}
+function setReportShellMode(mode){const shell=document.getElementById('pdfReportShell'),title=document.getElementById('pdfReportToolbarTitle'),printRow=document.getElementById('pdfExportActionRow'),imageTools=document.getElementById('pdfImageShareTools'),excelTools=document.getElementById('excelExportTools'),paper=document.getElementById('pdfReportContent');reportExportMode=mode;if(title)title.textContent=mode==='image'?'گزارش تصویری':mode==='excel'?'فایل اکسل آماده است':'گزارش PDF آماده است';if(printRow)printRow.hidden=mode!=='pdf';const pdfButton=document.getElementById('pdfReportPrintButton');if(pdfButton){pdfButton.disabled=false;pdfButton.textContent='چاپ / ذخیرهٔ PDF';}if(imageTools)imageTools.hidden=mode!=='image';if(excelTools)excelTools.hidden=mode!=='excel';if(paper)paper.hidden=mode!=='pdf';if(shell){shell.hidden=false;document.body.classList.add('pdf-report-open');const body=document.getElementById('pdfReportBody');if(body)body.scrollTop=0;}}
 function buildImageReportInsights(from,to,localRows,txs,income,expense,selectedMonths=null){
  const start=dateObj(from),end=dateObj(to),monthKeys=selectedMonths?[...new Set(selectedMonths)].sort():[];if(!selectedMonths){let cursor=jalaliMonthStart(start),endMonth=jalaliMonthStart(end),guard=0;while(cursor<=endMonth&&guard++<240){monthKeys.push(jalaliMonthKey(localIso(cursor)));cursor=jalaliMonthNext(cursor,1);}}
  // Mixed currencies cannot be added into one meaningful amount total. If a report contains
@@ -34514,24 +35127,425 @@ function buildPDFChartsSection(data){
  return `<section class="pdf-report-charts"><h2>نمودارهای گزارش</h2><div class="pdf-report-chart-grid"><div class="pdf-report-chart-card"><h3>روند درآمد و هزینه</h3><small>${escapeHtml(data.chartCaption||'')}</small><svg viewBox="0 0 600 260" role="img" aria-label="${escapeHtml(data.chartCaption||'روند درآمد و هزینه')}">${grid.join('')}${bars||'<text x="315" y="125" text-anchor="middle" class="pdf-chart-label">داده‌ای برای نمایش نیست</text>'}</svg><div class="pdf-chart-legend"><span><i style="background:#19805b"></i>${incomeLabel}</span><span><i style="background:#b84d4b"></i>${expenseLabel}</span></div></div><div class="pdf-report-chart-card"><h3>ترکیب هزینه‌ها</h3><small>${escapeHtml(data.categoryCaption||'')}</small><div class="pdf-category-chart ${categories.length>5?'has-many':''}"><svg viewBox="38 38 160 160" role="img" aria-label="ترکیب هزینه‌ها">${total?slices:'<circle cx="118" cy="119" r="61" fill="#e7e5df"/>'}<circle cx="118" cy="119" r="43" fill="#fffefa"/><text x="118" y="124" text-anchor="middle" class="pdf-chart-center">${center}</text></svg><ul>${legend||'<li class="pdf-chart-empty">هزینه‌ای برای نمایش نیست</li>'}</ul></div></div></div></section>`;
 }
 
+function buildLihoImageReportPayload(from,to,selectedMonths,txs,localRows,income,expense,savings,periodLabel,imageTransactions){
+  const unit=currencyUnit(),orderedKeys=(selectedMonths&&selectedMonths.length?[...new Set(selectedMonths)]:[jalaliMonthKey(to||todayStr())]).sort();
+  const periodShortLabel=orderedKeys.length===1?monthKeyLabel(orderedKeys[0]):orderedKeys.length===2?`${JALALI_MONTH_NAMES[(Number(orderedKeys[0].split('-')[1])||1)-1]} و ${monthKeyLabel(orderedKeys[orderedKeys.length-1])}`:`${JALALI_MONTH_NAMES[(Number(orderedKeys[0].split('-')[1])||1)-1]} تا ${monthKeyLabel(orderedKeys[orderedKeys.length-1])}`;
+  const curKey=orderedKeys[orderedKeys.length-1];
+  let prevKey=orderedKeys.length>=2?orderedKeys[orderedKeys.length-2]:'';
+  if(!prevKey&&curKey){const[cy,cm]=curKey.split('-').map(Number);prevKey=jalaliMonthKey(localIso(jalaliMonthNext(jalaliMonthStart(dateObj(jalaliToGregorianIso(cy,cm,1))),-1)));}
+  const monthSum=key=>{const rows=(state.txs||[]).filter(t=>jalaliMonthKey(t.date||'')===key&&!isForeignCurrencyTransaction(t));const inc=rows.filter(t=>t.type==='in').reduce((s,t)=>s+(Number(t.amount)||0),0),exp=rows.filter(t=>t.type==='out').reduce((s,t)=>s+(Number(t.amount)||0),0);return{inc,exp,net:inc-exp};};
+  const curStats=monthSum(curKey),prevStats=monthSum(prevKey);
+  const curMonthName=JALALI_MONTH_NAMES[(Number((curKey||'').split('-')[1])||1)-1]||'این ماه',prevMonthName=JALALI_MONTH_NAMES[(Number((prevKey||'').split('-')[1])||1)-1]||'ماه قبل';
+  const pctDelta=(a,b)=>b>0?Math.round((a-b)/b*100):(a>0?100:0);
+  const inDelta=pctDelta(curStats.inc,prevStats.inc),outDelta=pctDelta(curStats.exp,prevStats.exp);
+
+  // Sankey flow (top 4-5 expense categories)
+  const palette=['#6d4aff','#ef4444','#f59e0b','#10b981','#06b6d4','#ec4899'];
+  const catMap=new Map();
+  localRows.filter(t=>t.type==='out').forEach(t=>{
+    const c=catById(t.cat)||{},id=String(c.id||t.cat||'other'),prev=catMap.get(id)||{id,name:c.t||'سایر',icon:c.i||'liho-icon:tag',color:c.c||'',amount:0};
+    prev.amount+=Number(t.amount)||0;catMap.set(id,prev);
+  });
+  const sortedCats=[...catMap.values()].sort((a,b)=>b.amount-a.amount);
+  const maxCatAmt=Math.max(1,sortedCats[0]?.amount||1);
+  const sankeyBranches=sortedCats.slice(0,5).map((c,idx)=>({
+    name:c.name,amount:c.amount,amountFormatted:fmt(c.amount),
+    pct:expense>0?Math.max(1,Math.round(c.amount/expense*100)):0,
+    fillWidth:Math.max(18,Math.round(c.amount/maxCatAmt*88)),
+    color:c.color||palette[idx%palette.length],
+    iconHtml:categoryIconMarkup(c.icon,'',c.color||palette[idx%palette.length])
+  }));
+
+  // 7-day 3D Neon Prism Rhythm
+  const todayIso=todayStr(),anchorIso=(to&&to<todayIso)?to:todayIso,anchorDate=dateObj(anchorIso);
+  const prismPalette=['#10b981','#06b6d4','#ef4444','#f59e0b','#6d4aff','#8b5cf6','#ec4899'];
+  const rawDays=Array.from({length:7},(_,i)=>{
+    const d=addLocalDays(anchorDate,i-6),iso=localIso(d),jp=jalaliParts(iso);
+    const amt=(state.txs||[]).filter(t=>t.type==='out'&&!isForeignCurrencyTransaction(t)&&String(t.date||'')===iso).reduce((s,t)=>s+(Number(t.amount)||0),0);
+    return{iso,dayLabel:iso===todayIso?'امروز':fmtCount(jp.day),amount:amt};
+  });
+  const maxDayAmt=Math.max(1,...rawDays.map(d=>d.amount));
+  const prismDays=rawDays.map((d,i)=>{
+    const pct=d.amount>0?Math.max(4,Math.round(d.amount/maxDayAmt*100)):0;
+    const hPct=d.amount>0?Math.max(22,Math.round(d.amount/maxDayAmt*90)):0;
+    return{...d,pct,heightPct:hPct,compactVal:d.amount>0?reportCompactMoney(d.amount):'۰',color:d.amount>0?prismPalette[i%prismPalette.length]:'#94a3b8',isEmpty:d.amount<=0};
+  });
+
+  // Account Share
+  const accMap=new Map();
+  localRows.filter(t=>t.type==='out').forEach(t=>{
+    const acc=accById(t.accountId),id=String(t.accountId||'none'),name=acc?.name||'سایر حساب‌ها';
+    const row=accMap.get(id)||{id,name,amount:0,cats:new Map()},catName=(catById(t.cat)||{}).t||'سایر';
+    row.amount+=Number(t.amount)||0;
+    row.cats.set(catName,(row.cats.get(catName)||0)+(Number(t.amount)||0));
+    accMap.set(id,row);
+  });
+  const totalAccExp=[...accMap.values()].reduce((s,a)=>s+a.amount,0);
+  const accountShare=[...accMap.values()].sort((a,b)=>b.amount-a.amount).slice(0,5).map((a,i)=>({
+    name:a.name,amount:a.amount,amountText:`${fmt(a.amount)} ${unit}`,
+    pct:totalAccExp>0?Math.max(2,Math.round(a.amount/totalAccExp*100)):0,
+    color:palette[i%palette.length],
+    topCats:[...a.cats.entries()].sort((x,y)=>y[1]-x[1]).slice(0,3).map(([cn,ca])=>({name:cn,pct:a.amount>0?Math.round(ca/a.amount*100):0}))
+  }));
+
+  return{
+    unit,periodShortLabel,
+    activeAccountsCount:(state.accounts||[]).length,
+    incomeCount:localRows.filter(t=>t.type==='in').length,
+    expenseCount:localRows.filter(t=>t.type==='out').length,
+    net:income-expense,
+    comparison:{curMonthName,prevMonthName,curIn:curStats.inc,prevIn:prevStats.inc,curOut:curStats.exp,prevOut:prevStats.exp,curNet:curStats.net,prevNet:prevStats.net,inDelta,outDelta,savingsRate:curStats.inc>0?Math.round(curStats.net/curStats.inc*100):0},
+    sankey:{totalExpense:expense,totalCompact:reportCompactMoney(expense),branches:sankeyBranches},
+    prismDays,accountShare,
+    keyTransactions:imageTransactions,
+    footerDate:faDateShort(todayStr())
+  };
+}
+
 function buildPDFReport(from,to,selectedMonths=null){
  const selected=selectedMonths?new Set(selectedMonths):null,txs=[...state.txs].filter(t=>selected?selected.has(jalaliMonthKey(t.date||'')):String(t.date||'')>=from&&String(t.date||'')<=to).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))),localRows=txs.filter(t=>(t.type==='in'||t.type==='out')&&!isForeignCurrencyTransaction(t)),income=localRows.filter(t=>t.type==='in').reduce((sum,t)=>sum+(Number(t.amount)||0),0),expense=localRows.filter(t=>t.type==='out').reduce((sum,t)=>sum+(Number(t.amount)||0),0),savings=income?Math.round((income-expense)/income*100):0,periodLabel=selectedMonths?`ماه‌های انتخاب‌شده: ${selectedMonths.map(monthKeyLabel).join('، ')}`:`${faDateWeekdayFirst(from)} تا ${faDateWeekdayFirst(to)}`;
  const amountFor=t=>{const account=accById(t.accountId);if(t.tradePair)return `${formatAssetNumber(t.tradeQuantity,t.tradeAsset)} ${escapeHtml(t.tradeAsset||'')}   ${formatAssetNumber(t.tradeTotalUsdt,'USDT')} USDT`;if(t.type==='transfer'){const fromAccount=accById(t.fromId);return formatAccountAmountWithUnit(t.amount,fromAccount||{type:'cash'});}return formatAccountAmountWithUnit(t.amount,account||{type:'cash'});};
  const imageTransactions=txs.map(t=>{const type=t.tradePair?'معاملهٔ ارز':t.type==='in'?'درآمد':t.type==='out'?'هزینه':'انتقال',category=t.type==='transfer'?'—':catById(t.cat).t,account=t.type==='transfer'?`${accById(t.fromId)?.name||'—'} ← ${accById(t.toId)?.name||'—'}`:accById(t.accountId)?.name||'—';return{date:faDateWeekdayFirst(t.date||todayStr()),type,flow:t.type,title:t.title||type,category,account,amount:amountFor(t)};});
  const transactionCards=imageTransactions.length?imageTransactions.map(t=>{const kind=t.flow==='in'?'income':t.flow==='out'?'expense':'other',sign=kind==='income'?'+':kind==='expense'?'−':'',label=kind==='income'?'دریافت':kind==='expense'?'پرداخت':t.type==='معاملهٔ ارز'?'معامله':'انتقال';return `\x3carticle class="pdf-tx-card is-${kind}"><div class="pdf-tx-info"><b class="pdf-tx-title">${escapeHtml(t.title)}</b><span class="pdf-tx-account">حساب: ${escapeHtml(t.account)}</span><small class="pdf-tx-meta"><span>${escapeHtml(t.date)}</span><span>   </span><span>${escapeHtml(t.category)}</span></small></div><div class="pdf-tx-value"><bdi class="pdf-tx-amount" dir="auto">${sign}${t.amount}</bdi><span class="pdf-tx-type">${label}</span></div></article>`;}).join(''):'<p class="empty-row">در این بازه تراکنشی ثبت نشده است.</p>' ,accountRows=state.accounts.length?state.accounts.map(a=>`\x3ctr>\x3ctd>${escapeHtml(a.name)}\x3c/td>\x3ctd>${escapeHtml(accountTypeLabel(a.type))}\x3c/td>\x3ctd>${escapeHtml(formatAccountAmountWithUnit(accountBalance(a.id),a))}\x3c/td>\x3c/tr>`).join(''):'\x3ctr>\x3ctd colspan="3" class="empty-row">حسابی ثبت نشده است.\x3c/td>\x3c/tr>';
  const report=`\x3cheader class="pdf-head">\x3cdiv>\x3cdiv class="pdf-brand">Liho   گزارش مالی\x3c/div>\x3csmall>خلاصهٔ مالی و فهرست تراکنش‌ها\x3c/small>\x3csmall>تاریخ تهیه: ${escapeHtml(faDateWeekdayFirst(todayStr()))}\x3c/small>\x3c/div>\x3cspan class="pdf-period">بازه: ${escapeHtml(periodLabel)}\x3c/span>\x3c/header>\x3csection class="pdf-summary">\x3cdiv class="pdf-metric">\x3cspan>موجودی حساب‌های تومانی\x3c/span>\x3cb>${fmt(totalBalance())} ${currencyUnit()}\x3c/b>\x3c/div>\x3cdiv class="pdf-metric is-income">\x3cspan>درآمد بازه\x3c/span>\x3cb>${fmt(income)} ${currencyUnit()}\x3c/b>\x3c/div>\x3cdiv class="pdf-metric is-expense">\x3cspan>هزینهٔ بازه\x3c/span>\x3cb>${fmt(expense)} ${currencyUnit()}\x3c/b>\x3c/div>\x3cdiv class="pdf-metric">\x3cspan>درصد پس‌انداز\x3c/span>\x3cb>${fmtCount(savings)}٪\x3c/b>\x3c/div>\x3c/section>\x3csection class="pdf-group">\x3ch2>موجودی حساب‌ها\x3c/h2>\x3ctable>\x3cthead>\x3ctr>\x3cth>نام حساب\x3c/th>\x3cth>نوع\x3c/th>\x3cth>موجودی\x3c/th>\x3c/tr>\x3c/thead>\x3ctbody>${accountRows}\x3c/tbody>\x3c/table>\x3c/section>\x3csection class="pdf-group">\x3ch2>تراکنش‌ها\x3c/h2>\x3cp class="pdf-muted">${fmtCount(txs.length)} ردیف   درآمد و هزینهٔ خلاصه بر اساس ارز محلی هستند.\x3c/p>\x3cdiv class="pdf-transaction-list">${transactionCards}\x3c/div>\x3c/section>\x3cfooter class="pdf-footer">Liho   این گزارش روی دستگاه شما ساخته شده است.\x3c/footer>`;
- const host=document.getElementById('pdfReportContent'),shell=document.getElementById('pdfReportShell');if(!host||!shell){toast('ساخت گزارش ممکن نشد');return;}const imageInsights=buildImageReportInsights(from,to,localRows,txs,income,expense,selectedMonths);host.innerHTML=report.replace('<section class="pdf-group"><h2>موجودی حساب‌ها</h2>',`${buildPDFChartsSection(imageInsights)}<section class="pdf-group"><h2>موجودی حساب‌ها</h2>`);reportImageData={from,to,periodLabel,income,expense,savings,balances:state.accounts.map(a=>({name:a.name,type:accountTypeLabel(a.type),amount:formatAccountAmountWithUnit(accountBalance(a.id),a)})),transactions:imageTransactions,totalBalance:`${fmt(totalBalance())} ${currencyUnit()}`,incomeText:`${fmt(income)} ${currencyUnit()}`,expenseText:`${fmt(expense)} ${currencyUnit()}`,...imageInsights};reportImageFiles=[];setReportShellMode(reportExportMode);if(reportExportMode==='image')initReportImagePages();toast(reportExportMode==='image'?'گزارش تصویری آماده می‌شود؛ پس از نمایش عکس، انگشت را روی آن نگه‌دار و گزینهٔ ذخیره را بزن.':reportExportMode==='excel'?'گزارش آماده است؛ فایل اکسل را دریافت کن.':'گزارش PDF آماده است.');
+ const host=document.getElementById('pdfReportContent'),shell=document.getElementById('pdfReportShell');if(!host||!shell){toast('ساخت گزارش ممکن نشد');return;}const imageInsights=buildImageReportInsights(from,to,localRows,txs,income,expense,selectedMonths);host.innerHTML=report.replace('<section class="pdf-group"><h2>موجودی حساب‌ها</h2>',`${buildPDFChartsSection(imageInsights)}<section class="pdf-group"><h2>موجودی حساب‌ها</h2>`);
+ const lihoImgPayload=buildLihoImageReportPayload(from,to,selectedMonths,txs,localRows,income,expense,savings,periodLabel,imageTransactions);
+ reportImageData={from,to,periodLabel,income,expense,savings,balances:state.accounts.map(a=>({name:a.name,type:accountTypeLabel(a.type),amount:formatAccountAmountWithUnit(accountBalance(a.id),a)})),transactions:imageTransactions,totalBalance:`${fmt(totalBalance())} ${currencyUnit()}`,incomeText:`${fmt(income)} ${currencyUnit()}`,expenseText:`${fmt(expense)} ${currencyUnit()}`,...imageInsights,...lihoImgPayload};reportImageFiles=[];setReportShellMode(reportExportMode);if(reportExportMode==='image')initReportImagePages();toast(reportExportMode==='image'?'گزارش تصویری آماده شد':reportExportMode==='excel'?'گزارش آماده است؛ فایل اکسل را دریافت کن.':'گزارش PDF آماده است.');
 }
-function legacyReportImageLayout(){const W=1170,H=2532,M=56,footerH=76,rowH=150,headerY=48,headerH=150,summaryY=226,summaryCardH=112,summaryGap=12,summaryEnd=summaryY+summaryCardH*2+summaryGap,chartTitleY=summaryEnd+34,trendY=chartTitleY+54,trendH=350,categoryY=trendY+trendH+20,categoryRows=Math.max(1,reportImageData?.categories?.length||0),categoryH=178+categoryRows*38,accountsTitleY=categoryY+categoryH+18,accountRows=Math.max(1,reportImageData?.balances?.length||0),accountTableY=accountsTitleY+47,accountH=46+accountRows*43,transactionTitleY=accountTableY+accountH+20,firstStart=transactionTitleY+91,otherStart=270,firstCap=Math.max(0,Math.floor((H-footerH-firstStart)/rowH)),otherCap=Math.max(1,Math.floor((H-footerH-otherStart)/rowH)),totalRows=reportImageData?.transactions?.length||0,pages=totalRows<=firstCap?1:1+Math.ceil((totalRows-firstCap)/otherCap);return{W,H,M,footerH,rowH,headerY,headerH,summaryY,summaryCardH,summaryGap,summaryEnd,chartTitleY,trendY,trendH,categoryY,categoryRows,categoryH,accountsTitleY,accountTableY,accountH,transactionTitleY,firstStart,otherStart,firstCap,otherCap,pages};}
-function buildPhoneCanvasLayout(){const W=1170,H=2532,scale=3,footerPx=68,cssW=W/scale,sliceHeight=(H-footerPx)/scale,M=12,contentW=cssW-2*M,headerY=12,headerH=136,summaryY=160,metricH=86,summaryGap=6,summaryEnd=summaryY+metricH,chartTitleY=summaryEnd+16,chartTitleH=22,trendY=chartTitleY+30,trendH=252,categoryY=trendY+trendH+12,categories=reportImageData?.categories||[],categoryRowH=categories.length>5?19:22,categoryH=66+Math.max(122,categories.length*categoryRowH)+10,accountsTitleY=categoryY+categoryH+12,accountTableY=accountsTitleY+27,balances=reportImageData?.balances||[],accountRowH=23,accountH=23+Math.max(1,balances.length)*accountRowH,transactionTitleY=accountTableY+accountH+12,transactionStart=transactionTitleY+43,transactionCardH=58,transactionGap=5,totalRows=reportImageData?.transactions?.length||0,footerY=transactionStart+Math.max(1,totalRows)*(transactionCardH+transactionGap)+16,totalHeight=footerY+36,pages=Math.max(1,Math.ceil(totalHeight/sliceHeight)),breaks=Array.from({length:pages},(_,i)=>({start:i*sliceHeight,end:Math.min(totalHeight,(i+1)*sliceHeight)}));return{W,H,scale,footerPx,cssW,sliceHeight,M,contentW,headerY,headerH,summaryY,metricH,summaryGap,summaryEnd,chartTitleY,chartTitleH,trendY,trendH,categoryY,categoryH,categoryRowH,accountsTitleY,accountTableY,accountH,accountRowH,transactionTitleY,transactionStart,transactionCardH,transactionGap,footerY,totalHeight,pages,breaks};}
-function reportImageLayout(){const base=legacyReportImageLayout();if(reportImageCapture)return{...base,W:reportImageCapture.W,H:reportImageCapture.H,pages:reportImageCapture.breaks.length,phoneCssWidth:reportImageCapture.cssW,phoneCssHeight:reportImageCapture.sliceHeight};return base;}
+let lihoActiveImgSlide='overview';
+function switchLihoImageReportSlide(name,btn){
+  lihoActiveImgSlide=name||'overview';
+  document.querySelectorAll('#pdfImageShareTools .liho-imgrep-tab').forEach(b=>b.classList.toggle('active',b===btn||b.dataset.slide===lihoActiveImgSlide));
+  document.querySelectorAll('#lihoImgRepFrame .liho-imgrep-slide').forEach(s=>s.classList.toggle('active',s.id===`liho-slide-${lihoActiveImgSlide}`));
+}
+function renderLihoImageReportFrame(){
+  const frame=document.getElementById('lihoImgRepFrame'),D=reportImageData;if(!frame||!D)return;
+  const cmp=D.comparison||{},maxIn=Math.max(1,cmp.curIn||0,cmp.prevIn||0),maxOut=Math.max(1,cmp.curOut||0,cmp.prevOut||0),maxNet=Math.max(1,Math.abs(cmp.curNet||0),Math.abs(cmp.prevNet||0));
+  const barW=(val,max)=>val>0?Math.max(8,Math.min(100,Math.round(val/max*100))):0;
+  const deltaText=d=>d>=0?`↗ +${fmtCount(d)}٪`:`↘ −${fmtCount(Math.abs(d))}٪`;
+  const sankeyHtml=D.sankey?.branches?.length?`<div class="liho-imgrep-sankey-wrap"><div class="liho-imgrep-sankey-hub"><small>کل خرج</small><b>${escapeHtml(D.sankey.totalCompact)}</b></div><div class="liho-imgrep-sankey-branches">${D.sankey.branches.map(b=>`<div class="liho-imgrep-sankey-branch" style="--branch-color:${escapeHtml(b.color)}"><div class="liho-imgrep-sankey-ribbon"><div class="liho-imgrep-sankey-fill" style="width:${b.fillWidth}%"></div><span class="liho-imgrep-sankey-pct">${fmtCount(b.pct)}٪</span></div><div class="liho-imgrep-sankey-cat"><div class="liho-imgrep-sankey-cat-text"><b>${escapeHtml(b.name)}</b><small>${escapeHtml(b.amountFormatted)}</small></div><div class="liho-imgrep-sankey-ico">${b.iconHtml||''}</div></div></div>`).join('')}</div></div>`:'<p class="liho-imgrep-empty">در این بازه هزینه‌ای ثبت نشده است.</p>';
+  const prismHtml=(D.prismDays||[]).map(p=>`<div class="liho-imgrep-prism-col" style="--prism-c:${escapeHtml(p.color)}"><span class="liho-imgrep-prism-top${p.isEmpty?' is-empty':''}">${escapeHtml(p.compactVal)}</span><div class="liho-imgrep-prism-tube">${p.isEmpty?'<span class="liho-imgrep-prism-pct zero">۰٪</span>':`<div class="liho-imgrep-prism-fill" style="height:${p.heightPct}%"><span class="liho-imgrep-prism-pct">${fmtCount(p.pct)}٪</span></div>`}</div><span class="liho-imgrep-prism-day">${escapeHtml(p.dayLabel)}</span></div>`).join('');
+  const accShareHtml=(D.accountShare||[]).length?`<div class="liho-imgrep-share-bar">${D.accountShare.map(a=>`<div class="liho-imgrep-share-seg" style="width:${a.pct}%;background:${escapeHtml(a.color)}"></div>`).join('')}</div><div class="liho-imgrep-acc-list">${D.accountShare.map(a=>`<div class="liho-imgrep-acc-card"><div class="liho-imgrep-acc-top"><div class="liho-imgrep-acc-name"><span class="liho-imgrep-acc-dot" style="background:${escapeHtml(a.color)}"></span><b>${escapeHtml(a.name)}</b></div><span class="liho-imgrep-acc-amt">${escapeHtml(a.amountText)}</span></div><div class="liho-imgrep-acc-pills">${a.topCats.map(c=>`<span class="liho-imgrep-acc-pill">${escapeHtml(c.name)} ${fmtCount(c.pct)}٪</span>`).join('')}</div></div>`).join('')}</div>`:'<p class="liho-imgrep-empty">هزینه‌ای برای تفکیک حساب‌ها ثبت نشده است.</p>';
+  const txHtml=(D.keyTransactions||[]).length?`<div class="liho-imgrep-tx-list">${D.keyTransactions.map(t=>{const cls=t.flow==='in'?'in':t.flow==='out'?'out':'tr',sign=cls==='in'?'+':cls==='out'?'−':'',badge=cls==='in'?'دریافت':cls==='out'?'پرداخت':t.type==='معاملهٔ ارز'?'معامله':'انتقال',meta=[t.date,t.category&&t.category!=='—'?t.category:'',t.account].filter(Boolean).join(' • ');return `<div class="liho-imgrep-tx-row"><div class="liho-imgrep-tx-main"><span class="liho-imgrep-tx-dot ${cls}"></span><div class="liho-imgrep-tx-text"><b>${escapeHtml(t.title)}</b><small>${escapeHtml(meta)}</small></div></div><div class="liho-imgrep-tx-amt ${cls}"><b>${sign}${escapeHtml(t.amount)}</b><span>${badge}</span></div></div>`;}).join('')}</div>`:'<p class="liho-imgrep-empty">در این بازه تراکنشی ثبت نشده است.</p>';
+  const netPrefix=(D.net||0)>=0?'+':'−';
+  frame.innerHTML=`
+    <div class="liho-imgrep-hero">
+      <div class="liho-imgrep-hero-brand">
+        <div class="liho-imgrep-brand-row"><span class="liho-imgrep-logo-pill">Liho</span><h2>گزارش مالی هوشمند</h2></div>
+        <small>تحلیل تصویری بر پایهٔ نمودارهای برنامه</small>
+      </div>
+      <div class="liho-imgrep-period-badge"><span>بازهٔ گزارش</span><b>${escapeHtml(D.periodShortLabel||'دورهٔ انتخاب‌شده')}</b></div>
+    </div>
+    <div class="liho-imgrep-slide${lihoActiveImgSlide==='overview'?' active':''}" id="liho-slide-overview">
+      <div class="liho-imgrep-kpi-grid">
+        <div class="liho-imgrep-kpi"><span class="liho-imgrep-kpi-label">موجودی کل حساب‌ها</span><b class="liho-imgrep-kpi-val">${escapeHtml(D.totalBalance)}</b><span class="liho-imgrep-kpi-sub">${fmtCount(D.activeAccountsCount||0)} حساب فعال</span></div>
+        <div class="liho-imgrep-kpi"><span class="liho-imgrep-kpi-label">نرخ پس‌انداز دوره</span><b class="liho-imgrep-kpi-val">${fmtCount(D.savings||0)}٪</b><span class="liho-imgrep-kpi-sub">مانده: ${netPrefix}${fmt(Math.abs(D.net||0))}</span></div>
+        <div class="liho-imgrep-kpi is-income"><span class="liho-imgrep-kpi-label">درآمد دوره</span><b class="liho-imgrep-kpi-val">+${escapeHtml(D.incomeText)}</b><span class="liho-imgrep-kpi-sub">${fmtCount(D.incomeCount||0)} تراکنش واریزی</span></div>
+        <div class="liho-imgrep-kpi is-expense"><span class="liho-imgrep-kpi-label">هزینهٔ دوره</span><b class="liho-imgrep-kpi-val">−${escapeHtml(D.expenseText)}</b><span class="liho-imgrep-kpi-sub">${fmtCount(D.expenseCount||0)} تراکنش هزینه</span></div>
+      </div>
+      <div class="liho-imgrep-card">
+        <div class="liho-imgrep-card-head"><div class="liho-imgrep-card-title"><div class="liho-imgrep-card-ico"><svg viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg></div><h3>${escapeHtml(cmp.curMonthName||'این ماه')} در برابر ${escapeHtml(cmp.prevMonthName||'ماه قبل')}</h3></div><span class="liho-imgrep-card-pill">مقایسهٔ ماهانه</span></div>
+        <div class="liho-imgrep-cmp-list">
+          <div class="liho-imgrep-cmp-row"><div class="liho-imgrep-cmp-meta"><b>درآمد</b><small>${escapeHtml(reportCompactMoney(cmp.curIn||0))} ${escapeHtml(cmp.curMonthName||'')}</small></div><div class="liho-imgrep-cmp-bars"><div class="liho-imgrep-cmp-line"><span>${escapeHtml(cmp.curMonthName||'')}</span><div class="liho-imgrep-cmp-track"><div class="liho-imgrep-cmp-fill" style="width:${barW(cmp.curIn,maxIn)}%;background:#10b981"></div></div></div><div class="liho-imgrep-cmp-line"><span>${escapeHtml(cmp.prevMonthName||'')}</span><div class="liho-imgrep-cmp-track"><div class="liho-imgrep-cmp-fill" style="width:${barW(cmp.prevIn,maxIn)}%;background:#4c9bbc"></div></div></div></div><span class="liho-imgrep-cmp-delta in">${deltaText(cmp.inDelta||0)}</span></div>
+          <div class="liho-imgrep-cmp-row"><div class="liho-imgrep-cmp-meta"><b>هزینه</b><small>${escapeHtml(reportCompactMoney(cmp.curOut||0))} ${escapeHtml(cmp.curMonthName||'')}</small></div><div class="liho-imgrep-cmp-bars"><div class="liho-imgrep-cmp-line"><span>${escapeHtml(cmp.curMonthName||'')}</span><div class="liho-imgrep-cmp-track"><div class="liho-imgrep-cmp-fill" style="width:${barW(cmp.curOut,maxOut)}%;background:#ef4444"></div></div></div><div class="liho-imgrep-cmp-line"><span>${escapeHtml(cmp.prevMonthName||'')}</span><div class="liho-imgrep-cmp-track"><div class="liho-imgrep-cmp-fill" style="width:${barW(cmp.prevOut,maxOut)}%;background:#f59e0b"></div></div></div></div><span class="liho-imgrep-cmp-delta out">${deltaText(cmp.outDelta||0)}</span></div>
+          <div class="liho-imgrep-cmp-row"><div class="liho-imgrep-cmp-meta"><b>ماندهٔ ماه</b><small>${(cmp.curNet||0)>=0?'+':'−'}${escapeHtml(reportCompactMoney(Math.abs(cmp.curNet||0)))} خالص</small></div><div class="liho-imgrep-cmp-bars"><div class="liho-imgrep-cmp-line"><span>${escapeHtml(cmp.curMonthName||'')}</span><div class="liho-imgrep-cmp-track"><div class="liho-imgrep-cmp-fill" style="width:${barW(Math.max(0,cmp.curNet||0),maxNet)}%;background:var(--theme-accent,#6d4aff)"></div></div></div><div class="liho-imgrep-cmp-line"><span>${escapeHtml(cmp.prevMonthName||'')}</span><div class="liho-imgrep-cmp-track"><div class="liho-imgrep-cmp-fill" style="width:${barW(Math.max(0,cmp.prevNet||0),maxNet)}%;background:var(--theme-secondary,#8b5cf6)"></div></div></div></div><span class="liho-imgrep-cmp-delta net">${fmtCount(cmp.savingsRate||0)}٪ ذخیره</span></div>
+        </div>
+      </div>
+      <div class="liho-imgrep-card">
+        <div class="liho-imgrep-card-head"><div class="liho-imgrep-card-title"><div class="liho-imgrep-card-ico"><svg viewBox="0 0 24 24"><path d="M4 6h7l3 6-3 6H4"/><path d="M14 12h6"/></svg></div><h3>رود هزینه‌های دوره</h3></div><span class="liho-imgrep-card-pill">جریان دسته‌ها</span></div>
+        ${sankeyHtml}
+      </div>
+    </div>
+    <div class="liho-imgrep-slide${lihoActiveImgSlide==='rhythm'?' active':''}" id="liho-slide-rhythm">
+      <div class="liho-imgrep-card">
+        <div class="liho-imgrep-card-head"><div class="liho-imgrep-card-title"><div class="liho-imgrep-card-ico"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/></svg></div><h3>ریتم نورانی هزینه</h3></div><span class="liho-imgrep-card-pill">۷ روز اخیر</span></div>
+        <div class="liho-imgrep-prism-grid">${prismHtml}</div>
+      </div>
+      <div class="liho-imgrep-card">
+        <div class="liho-imgrep-card-head"><div class="liho-imgrep-card-title"><div class="liho-imgrep-card-ico"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div><h3>هزینه به تفکیک حساب</h3></div><span class="liho-imgrep-card-pill">سهم از خرج</span></div>
+        ${accShareHtml}
+      </div>
+    </div>
+    <div class="liho-imgrep-slide${lihoActiveImgSlide==='txs'?' active':''}" id="liho-slide-txs">
+      <div class="liho-imgrep-card">
+        <div class="liho-imgrep-card-head"><div class="liho-imgrep-card-title"><div class="liho-imgrep-card-ico"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></div><h3>تراکنش‌های دوره</h3></div><span class="liho-imgrep-card-pill">${fmtCount((D.transactions||[]).length)} تراکنش</span></div>
+        ${txHtml}
+      </div>
+    </div>
+    <footer class="liho-imgrep-footer"><span>ساخته‌شده روی دستگاه شما</span><b>Liho • ${escapeHtml(D.footerDate||'')}</b></footer>
+  `;
+}
+function initReportImagePages(){
+  const tools=document.getElementById('pdfImageShareTools');if(!reportImageData||!tools)return;
+  lihoActiveImgSlide='overview';
+  document.querySelectorAll('#pdfImageShareTools .liho-imgrep-tab').forEach(b=>b.classList.toggle('active',b.dataset.slide==='overview'));
+  renderLihoImageReportFrame();
+  tools.hidden=false;
+  const preview=document.getElementById('reportImagePreview');if(preview)preview.hidden=true;
+  reportImageStatusText('در آیفون: روی تصویر نگه‌دار و «Save to Photos» را بزن');
+}
+const LIHO_IMG_TX_PER_PAGE=25;
+async function renderLihoImageReportPNG(slideKey=lihoActiveImgSlide,txPageIndex=0){
+  const D=reportImageData;if(!D)throw Error('report data missing');
+  if(document.fonts?.ready)await document.fonts.ready;
+  const cs=getComputedStyle(document.body),isDark=document.body.classList.contains('dark');
+  const accent=cs.getPropertyValue('--theme-accent').trim()||'#6d4aff',accentDark=cs.getPropertyValue('--theme-accent-dark').trim()||'#5232d4',secondary=cs.getPropertyValue('--theme-secondary').trim()||'#8b5cf6';
+  const T={bg:isDark?'#0f101a':'#f4f1fe',surface:isDark?'#1b192d':'#ffffff',soft:isDark?'rgba(255,255,255,0.05)':'#f8f6ff',border:isDark?'rgba(255,255,255,0.12)':'#dfd8fb',text:isDark?'#f5f3ff':'#221d38',muted:isDark?'#a69ec4':'#6c6486',accent,accentDark,secondary,ok:isDark?'#34d399':'#059669',danger:isDark?'#f87171':'#dc2626'};
+  const scale=3,W=390,M=14,CW=W-2*M;
+  const allTxs=D.keyTransactions||[],totalTxPages=Math.max(1,Math.ceil(allTxs.length/LIHO_IMG_TX_PER_PAGE));
+  const safeTxPage=Math.max(0,Math.min(totalTxPages-1,txPageIndex||0));
+  const txItems=slideKey==='txs'?allTxs.slice(safeTxPage*LIHO_IMG_TX_PER_PAGE,(safeTxPage+1)*LIHO_IMG_TX_PER_PAGE):[];
+  const accItems=slideKey==='rhythm'?(D.accountShare||[]).slice(0,5):[];
+  const sankeyItems=slideKey==='overview'?(D.sankey?.branches||[]).slice(0,5):[];
+  let H=14+82+12+38+14;
+  if(slideKey==='overview')H+=142+12+176+12+(58+Math.max(1,sankeyItems.length)*34);
+  else if(slideKey==='rhythm')H+=198+12+(76+Math.max(1,accItems.length)*62);
+  else H+=64+Math.max(1,txItems.length)*58;
+  const canvas=document.createElement('canvas');canvas.width=W*scale;canvas.height=H*scale;
+  const ctx=canvas.getContext('2d');if(!ctx)throw Error('canvas unavailable');
+  ctx.scale(scale,scale);ctx.direction='rtl';ctx.textBaseline='alphabetic';
+  ctx.fillStyle=T.bg;ctx.fillRect(0,0,W,H);
+  const round=(x,y,w,h,r,fill,stroke)=>{ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke();}};
+  const txt=(v,x,y,mw,font,color=T.text,align='right')=>{ctx.font=font;ctx.fillStyle=color;ctx.textAlign=align;ctx.direction='rtl';ctx.fillText(String(v??''),x,y,mw);};
+  // Outer card
+  round(6,6,W-12,H-12,24,T.surface,T.border);
+  let y=16;
+  // Hero
+  const hg=ctx.createLinearGradient(M,y,M+CW,y+82);hg.addColorStop(0,T.accentDark);hg.addColorStop(0.56,T.accent);hg.addColorStop(1,T.secondary);
+  round(M,y,CW,82,18,hg,null);
+  round(M+CW-48,y+15,34,18,9,'rgba(255,255,255,0.22)','rgba(255,255,255,0.34)');
+  txt('Liho',M+CW-31,y+28,30,'900 10px Vazirmatn,sans-serif','#fff','center');
+  txt('گزارش مالی هوشمند',M+CW-54,y+29,150,'900 14px Vazirmatn,sans-serif','#fff');
+  txt('تحلیل تصویری بر پایهٔ نمودارهای برنامه',M+CW-14,y+50,200,'600 9.5px Vazirmatn,sans-serif','rgba(255,255,255,0.86)');
+  round(M+12,y+18,112,46,12,'rgba(255,255,255,0.18)','rgba(255,255,255,0.28)');
+  txt('بازهٔ گزارش',M+68,y+34,100,'600 8.5px Vazirmatn,sans-serif','rgba(255,255,255,0.82)','center');
+  txt(D.periodShortLabel||'دورهٔ انتخاب‌شده',M+68,y+52,102,'900 10px Vazirmatn,sans-serif','#fff','center');
+  y+=94;
+  if(slideKey==='overview'){
+    const kw=(CW-8)/2,kh=66,kpis=[
+      {l:'موجودی کل حساب‌ها',v:D.totalBalance,s:`${fmtCount(D.activeAccountsCount||0)} حساب فعال`,bg:T.soft,bd:T.border,vc:T.text},
+      {l:'نرخ پس‌انداز دوره',v:`${fmtCount(D.savings||0)}٪`,s:`مانده: ${(D.net||0)>=0?'+':'−'}${fmt(Math.abs(D.net||0))}`,bg:T.soft,bd:T.border,vc:T.text},
+      {l:'درآمد دوره',v:`+${D.incomeText}`,s:`${fmtCount(D.incomeCount||0)} تراکنش واریزی`,bg:isDark?'rgba(16,185,129,0.15)':'rgba(16,185,129,0.1)',bd:'rgba(16,185,129,0.24)',vc:T.ok},
+      {l:'هزینهٔ دوره',v:`−${D.expenseText}`,s:`${fmtCount(D.expenseCount||0)} تراکنش هزینه`,bg:isDark?'rgba(239,68,68,0.14)':'rgba(239,68,68,0.09)',bd:'rgba(239,68,68,0.22)',vc:T.danger}
+    ];
+    kpis.forEach((k,idx)=>{const col=idx%2,row=Math.floor(idx/2),kx=col===0?M+kw+8:M,ky=y+row*(kh+8);round(kx,ky,kw,kh,15,k.bg,k.bd);txt(k.l,kx+kw-11,ky+19,kw-22,'700 9.5px Vazirmatn,sans-serif',T.muted);txt(k.v,kx+kw-11,ky+40,kw-22,'900 12px Vazirmatn,sans-serif',k.vc);txt(k.s,kx+kw-11,ky+56,kw-22,'700 9px Vazirmatn,sans-serif',T.muted);});
+    y+=150;
+    // Comparison card
+    round(M,y,CW,176,18,T.soft,T.border);
+    const cmp=D.comparison||{};
+    txt(`${cmp.curMonthName||'این ماه'} در برابر ${cmp.prevMonthName||'ماه قبل'}`,M+CW-14,y+24,CW-100,'900 12px Vazirmatn,sans-serif',T.text);
+    txt('مقایسهٔ ماهانه',M+14,y+24,80,'800 9px Vazirmatn,sans-serif',T.accent,'left');
+    const cRows=[
+      {t:'درآمد',s:`${reportCompactMoney(cmp.curIn||0)} ${cmp.curMonthName||''}`,a:cmp.curIn||0,b:cmp.prevIn||0,ca:'#10b981',cb:'#4c9bbc',d:`${(cmp.inDelta||0)>=0?'↗ +':'↘ −'}${fmtCount(Math.abs(cmp.inDelta||0))}٪`,dc:T.ok},
+      {t:'هزینه',s:`${reportCompactMoney(cmp.curOut||0)} ${cmp.curMonthName||''}`,a:cmp.curOut||0,b:cmp.prevOut||0,ca:'#ef4444',cb:'#f59e0b',d:`${(cmp.outDelta||0)>=0?'↗ +':'↘ −'}${fmtCount(Math.abs(cmp.outDelta||0))}٪`,dc:T.danger},
+      {t:'ماندهٔ ماه',s:`${(cmp.curNet||0)>=0?'+':'−'}${reportCompactMoney(Math.abs(cmp.curNet||0))} خالص`,a:Math.max(0,cmp.curNet||0),b:Math.max(0,cmp.prevNet||0),ca:T.accent,cb:T.secondary,d:`${fmtCount(cmp.savingsRate||0)}٪ ذخیره`,dc:T.accent}
+    ];
+    cRows.forEach((r,idx)=>{
+      const ry=y+46+idx*42,mx=Math.max(1,r.a,r.b),bw=CW-164;
+      txt(r.t,M+CW-14,ry+12,68,'900 10.5px Vazirmatn,sans-serif',T.text);
+      txt(r.s,M+CW-14,ry+26,68,'700 8.5px Vazirmatn,sans-serif',T.muted);
+      round(M+76,ry+4,bw,7,3.5,isDark?'rgba(255,255,255,0.08)':'rgba(0,0,0,0.07)',null);
+      if(r.a>0)round(M+76+bw-Math.max(8,bw*Math.min(1,r.a/mx)),ry+4,Math.max(8,bw*Math.min(1,r.a/mx)),7,3.5,r.ca,null);
+      round(M+76,ry+16,bw,7,3.5,isDark?'rgba(255,255,255,0.08)':'rgba(0,0,0,0.07)',null);
+      if(r.b>0)round(M+76+bw-Math.max(8,bw*Math.min(1,r.b/mx)),ry+16,Math.max(8,bw*Math.min(1,r.b/mx)),7,3.5,r.cb,null);
+      txt(r.d,M+14,ry+18,56,'900 9.5px Vazirmatn,sans-serif',r.dc,'left');
+    });
+    y+=188;
+    // Sankey card
+    const sh=58+Math.max(1,sankeyItems.length)*34;
+    round(M,y,CW,sh,18,T.soft,T.border);
+    txt('رود هزینه‌های دوره',M+CW-14,y+24,CW-100,'900 12px Vazirmatn,sans-serif',T.text);
+    txt('جریان دسته‌ها',M+14,y+24,80,'800 9px Vazirmatn,sans-serif',T.accent,'left');
+    ctx.beginPath();ctx.arc(M+CW-44,y+sh/2+10,30,0,Math.PI*2);ctx.fillStyle=T.accent;ctx.fill();
+    txt('کل خرج',M+CW-44,y+sh/2+5,50,'700 8px Vazirmatn,sans-serif','rgba(255,255,255,0.88)','center');
+    txt(D.sankey?.totalCompact||'۰',M+CW-44,y+sh/2+20,52,'900 10.5px Vazirmatn,sans-serif','#fff','center');
+    sankeyItems.forEach((b,idx)=>{
+      const by=y+42+idx*34,rw=CW-190;
+      round(M+104,by,rw,20,10,isDark?'rgba(255,255,255,0.08)':'rgba(0,0,0,0.06)',null);
+      const fw=Math.max(24,rw*(b.fillWidth/100));
+      round(M+104+rw-fw,by,fw,20,10,b.color,null);
+      txt(`${fmtCount(b.pct)}٪`,M+104+rw-14,by+14,40,'900 8.5px Vazirmatn,sans-serif','#fff','right');
+      txt(b.name,M+96,by+10,82,'800 10px Vazirmatn,sans-serif',T.text,'right');
+      txt(b.amountFormatted,M+96,by+22,82,'700 8.5px Vazirmatn,sans-serif',T.muted,'right');
+    });
+    y+=sh+12;
+  }else if(slideKey==='rhythm'){
+    round(M,y,CW,198,18,T.soft,T.border);
+    txt('ریتم نورانی هزینه',M+CW-14,y+24,CW-100,'900 12px Vazirmatn,sans-serif',T.text);
+    txt('۷ روز اخیر',M+14,y+24,80,'800 9px Vazirmatn,sans-serif',T.accent,'left');
+    const days=D.prismDays||[],colW=(CW-28-36)/7;
+    days.forEach((p,idx)=>{
+      const cx=M+CW-14-(idx+1)*colW-idx*6;
+      if(!p.isEmpty)txt(p.compactVal,cx+colW/2,y+48,colW+4,'800 8px Vazirmatn,sans-serif',T.text,'center');
+      round(cx,y+56,colW,110,9,isDark?'rgba(255,255,255,0.05)':'rgba(255,255,255,0.65)',T.border);
+      if(!p.isEmpty){const fh=Math.max(20,104*(p.heightPct/100));round(cx+3,y+56+107-fh,colW-6,fh,6,p.color,null);txt(`${fmtCount(p.pct)}٪`,cx+colW/2,y+56+100,colW-6,'900 7.5px Vazirmatn,sans-serif','#fff','center');}
+      else txt('۰٪',cx+colW/2,y+156,colW,'700 7.5px Vazirmatn,sans-serif',T.muted,'center');
+      txt(p.dayLabel,cx+colW/2,y+184,colW+4,'800 8.5px Vazirmatn,sans-serif',T.muted,'center');
+    });
+    y+=210;
+    const ah=76+Math.max(1,accItems.length)*62;
+    round(M,y,CW,ah,18,T.soft,T.border);
+    txt('هزینه به تفکیک حساب',M+CW-14,y+24,CW-100,'900 12px Vazirmatn,sans-serif',T.text);
+    txt('سهم از خرج',M+14,y+24,80,'800 9px Vazirmatn,sans-serif',T.accent,'left');
+    let sx=M+14;const sw=CW-28;
+    accItems.forEach(a=>{const segW=Math.max(8,sw*(a.pct/100));round(sx,y+38,segW-2,9,4.5,a.color,null);sx+=segW;});
+    accItems.forEach((a,idx)=>{
+      const ay=y+58+idx*60;
+      round(M+12,ay,CW-24,52,13,T.surface,T.border);
+      ctx.beginPath();ctx.arc(M+CW-26,ay+19,4.5,0,Math.PI*2);ctx.fillStyle=a.color;ctx.fill();
+      txt(a.name,M+CW-36,ay+22,160,'800 11px Vazirmatn,sans-serif',T.text);
+      txt(a.amountText,M+22,ay+22,120,'900 11px Vazirmatn,sans-serif',T.text,'left');
+      txt(a.topCats.map(c=>`${c.name} ${fmtCount(c.pct)}٪`).join('  •  '),M+CW-24,ay+41,CW-48,'700 8.5px Vazirmatn,sans-serif',T.muted);
+    });
+    y+=ah+12;
+  }else{
+    const th=64+Math.max(1,txItems.length)*58;
+    round(M,y,CW,th,18,T.soft,T.border);
+    txt(totalTxPages>1?`تراکنش‌های دوره (${fmtCount(safeTxPage+1)} از ${fmtCount(totalTxPages)})`:'تراکنش‌های دوره',M+CW-14,y+24,CW-100,'900 12px Vazirmatn,sans-serif',T.text);
+    txt(`${fmtCount(allTxs.length)} تراکنش`,M+14,y+24,80,'800 9px Vazirmatn,sans-serif',T.accent,'left');
+    if(!txItems.length){
+      txt('در این بازه تراکنشی ثبت نشده است.',M+CW/2,y+64,CW-28,'700 10.5px Vazirmatn,sans-serif',T.muted,'center');
+    }
+    txItems.forEach((t,idx)=>{
+      const ty=y+42+idx*58,cls=t.flow==='in'?'in':t.flow==='out'?'out':'tr',dotC=cls==='in'?'#10b981':cls==='out'?'#ef4444':T.accent,amtC=cls==='in'?T.ok:cls==='out'?T.danger:T.accent,sign=cls==='in'?'+':cls==='out'?'−':'';
+      round(M+12,ty,CW-24,50,13,T.surface,T.border);
+      ctx.beginPath();ctx.arc(M+CW-26,ty+25,4.5,0,Math.PI*2);ctx.fillStyle=dotC;ctx.fill();
+      txt(t.title,M+CW-38,ty+21,175,'800 11px Vazirmatn,sans-serif',T.text);
+      txt([t.date,t.account].filter(Boolean).join(' • '),M+CW-38,ty+38,175,'600 8.5px Vazirmatn,sans-serif',T.muted);
+      txt(`${sign}${t.amount}`,M+22,ty+22,125,'900 11px Vazirmatn,sans-serif',amtC,'left');
+      txt(cls==='in'?'دریافت':cls==='out'?'پرداخت':'انتقال',M+22,ty+39,80,'800 8.5px Vazirmatn,sans-serif',T.muted,'left');
+    });
+    y+=th+12;
+  }
+  // Footer
+  round(M,y,CW,32,12,isDark?'rgba(255,255,255,0.05)':T.soft,null);
+  txt('ساخته‌شده روی دستگاه شما',M+CW-14,y+20,180,'700 9px Vazirmatn,sans-serif',T.muted);
+  txt(`Liho • ${D.footerDate||''}`,M+14,y+20,140,'900 9px Vazirmatn,sans-serif',T.accent,'left');
+  const blob=await canvasPNG(canvas);canvas.width=canvas.height=0;
+  return blob;
+}
+async function buildLihoImageFilesForSlide(slideKey){
+  const D=reportImageData,stamp=todayStr();
+  if(slideKey!=='txs'){
+    const blob=await renderLihoImageReportPNG(slideKey,0);
+    const name=`liho-report-${slideKey}-${stamp}.png`;
+    return [new File([blob],name,{type:'image/png'})];
+  }
+  const totalPages=Math.max(1,Math.ceil(((D?.keyTransactions)||[]).length/LIHO_IMG_TX_PER_PAGE));
+  const files=[];
+  for(let p=0;p<totalPages;p++){
+    const blob=await renderLihoImageReportPNG('txs',p);
+    const name=`liho-report-txs${totalPages>1?`-p${p+1}`:''}-${stamp}.png`;
+    files.push(new File([blob],name,{type:'image/png'}));
+  }
+  return files;
+}
+async function buildAllLihoImageReportFiles(){
+  const D=reportImageData,stamp=todayStr();
+  const files=[];
+  files.push(new File([await renderLihoImageReportPNG('overview',0)],`liho-report-1-overview-${stamp}.png`,{type:'image/png'}));
+  files.push(new File([await renderLihoImageReportPNG('rhythm',0)],`liho-report-2-rhythm-${stamp}.png`,{type:'image/png'}));
+  const totalTxPages=Math.max(1,Math.ceil(((D?.keyTransactions)||[]).length/LIHO_IMG_TX_PER_PAGE));
+  for(let p=0;p<totalTxPages;p++){
+    const name=`liho-report-3-txs${totalTxPages>1?`-p${p+1}`:''}-${stamp}.png`;
+    files.push(new File([await renderLihoImageReportPNG('txs',p)],name,{type:'image/png'}));
+  }
+  return files;
+}
+async function saveFilesBatchOrShare(files){
+  if(files.length===1){
+    showReportImagePreview(files[0]);
+    const res=await saveBackupFile(files[0],files[0].name);
+    return {mode:res,count:1};
+  }
+  showReportImageGallery(files);
+  if(navigator.share&&navigator.canShare&&navigator.canShare({files})){
+    try{
+      await navigator.share({files,title:'گزارش مالی Liho'});
+      return {mode:'shared',count:files.length};
+    }catch(e){
+      if(e?.name==='AbortError')return {mode:'aborted',count:files.length};
+    }
+  }
+  for(let i=0;i<files.length;i++){
+    await saveBackupFile(files[i],files[i].name);
+    if(i<files.length-1)await new Promise(r=>setTimeout(r,220));
+  }
+  return {mode:'downloaded',count:files.length};
+}
+async function saveLihoImageReportToGallery(){
+  const btn=document.getElementById('lihoImgRepSaveBtn');
+  if(btn){btn.disabled=true;}
+  try{
+    const files=await buildLihoImageFilesForSlide(lihoActiveImgSlide);
+    const out=await saveFilesBatchOrShare(files);
+    if(out.mode==='shared')toast(out.count>1?`در منوی بازشده «Save ${fmtCount(out.count)} Images» را بزن ✓`:'در منوی بازشده «Save Image» یا «ذخیره در گالری» را بزن ✓');
+    else if(out.mode==='downloaded'||out.mode==='saved')toast(out.count>1?`${fmtCount(out.count)} تصویر ذخیره شد ✓`:'تصویر صفحه ذخیره شد ✓');
+    reportImageStatusText('برای ذخیرهٔ سریع در آیفون، روی تصویر نگه‌دار و «Save to Photos» را بزن.');
+  }catch(e){toast('ساخت تصویر با خطا روبه‌رو شد');}
+  finally{if(btn)btn.disabled=false;}
+}
+async function saveAllLihoImageReports(){
+  const btn=document.getElementById('lihoImgRepSaveAllBtn');
+  if(btn){btn.disabled=true;}
+  reportImageStatusText('در حال آماده‌سازی همهٔ صفحه‌های گزارش…');
+  try{
+    const files=await buildAllLihoImageReportFiles();
+    const out=await saveFilesBatchOrShare(files);
+    if(out.mode==='shared')toast(`همهٔ ${fmtCount(out.count)} صفحه آمادهٔ ذخیره در گالری شد ✓`);
+    else if(out.mode==='downloaded'||out.mode==='saved')toast(`همهٔ ${fmtCount(out.count)} صفحه ذخیره شد ✓`);
+    reportImageStatusText(`همهٔ ${fmtCount(out.count)} صفحه آماده است؛ در آیفون می‌توانید روی هر تصویر نگه‌دارید و «Save to Photos» را بزنید.`);
+  }catch(e){toast('ساخت همهٔ صفحه‌ها با خطا روبه‌رو شد');}
+  finally{if(btn)btn.disabled=false;}
+}
+async function shareLihoImageReport(){
+  const btn=document.getElementById('lihoImgRepShareBtn');
+  if(btn){btn.disabled=true;}
+  try{
+    const files=await buildLihoImageFilesForSlide(lihoActiveImgSlide);
+    if(navigator.share&&(!navigator.canShare||navigator.canShare({files}))){
+      await navigator.share({files,title:'گزارش مالی Liho'});
+      toast('گزارش تصویری اشتراک‌گذاری شد ✓');
+    }else{
+      for(let i=0;i<files.length;i++){
+        await saveBackupFile(files[i],files[i].name);
+        if(i<files.length-1)await new Promise(r=>setTimeout(r,220));
+      }
+      toast('تصویر گزارش آماده و دانلود شد ✓');
+    }
+  }catch(e){if(e?.name!=='AbortError')toast('اشتراک‌گذاری در این مرورگر پشتیبانی نشد');}
+  finally{if(btn)btn.disabled=false;}
+}
 function reportImageStatusText(message){const status=document.getElementById('reportImageStatus');if(status)status.textContent=message;}
-function setReportImageControlsReady(ready){const select=document.getElementById('reportImagePageSelect');if(select)select.disabled=!ready;}
-function initReportImagePages(){const data=reportImageData,tools=document.getElementById('pdfImageShareTools'),select=document.getElementById('reportImagePageSelect');if(!data||!tools||!select)return;const token=++reportImageBuildToken;reportImageFiles=[];reportImageCapture=buildPhoneCanvasLayout();select.innerHTML=Array.from({length:reportImageCapture.breaks.length},(_,i)=>`<option value="${i}">صفحهٔ ${fmtCount(i+1)} از ${fmtCount(reportImageCapture.breaks.length)}</option>`).join('');if(select.parentElement)select.parentElement.hidden=reportImageCapture.breaks.length<2;tools.hidden=false;reportImagesPreparing=true;setReportImageControlsReady(false);reportImageStatusText('در حال آماده‌سازی برش‌های خوانای گزارش برای اندازهٔ صفحهٔ گوشی…');reportImageCapturePromise=Promise.resolve(reportImageCapture);reportImagesReadyPromise=prepareAllReportImages(token);}
-
-async function prepareAllReportImages(token){const capture=reportImageCapture;let count=capture?.breaks.length||0;try{if(!count)throw Error('report capture missing');for(let i=0;i<count;i++){if(token!==reportImageBuildToken)return;reportImageStatusText(`در حال آماده‌سازی تصویر ${fmtCount(i+1)} از ${fmtCount(count)}…`);await createReportImageFile(i,token);const adjusted=reportImageLayout().pages;if(adjusted!==count){count=adjusted;const select=document.getElementById('reportImagePageSelect');if(select){select.innerHTML=Array.from({length:count},(_,j)=>`<option value="${j}">صفحهٔ ${fmtCount(j+1)} از ${fmtCount(count)}</option>`).join('');if(select.parentElement)select.parentElement.hidden=count<2;}}}if(token!==reportImageBuildToken)return;reportImagesPreparing=false;setReportImageControlsReady(true);const select=document.getElementById('reportImagePageSelect');if(select)select.value='0';if(reportImageFiles[0])showReportImagePreview(reportImageFiles[0]);reportImageStatusText(count===1?'انگشت را چند لحظه روی عکس نگه‌دار و از منوی مرورگر «ذخیرهٔ تصویر / Save Image» را انتخاب کن.':'برای هر صفحه، آن را از فهرست انتخاب کن؛ سپس انگشت را چند لحظه روی عکس نگه‌دار و «ذخیرهٔ تصویر / Save Image» را بزن.');}catch(error){if(token!==reportImageBuildToken)return;reportImagesPreparing=false;setReportImageControlsReady(false);reportImageStatusText('ساخت تصویرها ناموفق شد؛ گزارش را ببند و دوباره بساز.');}finally{if(token===reportImageBuildToken&&reportImageCapture?.stage){reportImageCapture.stage.remove();reportImageCapture.stage=null;}}}
-function resetPreparedReportImage(){const select=document.getElementById('reportImagePageSelect'),index=Number(select?.value)||0,file=reportImageFiles[index];if(file){showReportImagePreview(file);reportImageStatusText(`صفحهٔ ${fmtCount(index+1)} از ${fmtCount(reportImageLayout().pages)} انتخاب شده؛ انگشت را روی عکس نگه‌دار و «ذخیرهٔ تصویر / Save Image» را بزن.`);}}
-function showReportImagePreview(file){const box=document.getElementById('reportImagePreview'),img=document.getElementById('reportImagePreviewImg');if(!box||!img)return;if(reportImagePreviewUrl)reportImagePreviewUrls.push(reportImagePreviewUrl);reportImagePreviewUrl=URL.createObjectURL(file);reportImagePreviewUrls.push(reportImagePreviewUrl);img.src=reportImagePreviewUrl;box.hidden=false;}
+function resetPreparedReportImage(){}
+function showReportImagePreview(file){
+  const box=document.getElementById('reportImagePreview'),img=document.getElementById('reportImagePreviewImg'),gal=document.getElementById('reportImageGallery');
+  if(!box||!img)return;
+  if(gal){gal.hidden=true;gal.innerHTML='';}
+  if(reportImagePreviewUrl)reportImagePreviewUrls.push(reportImagePreviewUrl);
+  reportImagePreviewUrl=URL.createObjectURL(file);
+  reportImagePreviewUrls.push(reportImagePreviewUrl);
+  img.src=reportImagePreviewUrl;img.hidden=false;box.hidden=false;
+}
+function showReportImageGallery(files){
+  const box=document.getElementById('reportImagePreview'),img=document.getElementById('reportImagePreviewImg'),gal=document.getElementById('reportImageGallery');
+  if(!box||!gal)return;
+  if(img)img.hidden=true;
+  gal.innerHTML='';
+  files.forEach((file,idx)=>{
+    const url=URL.createObjectURL(file);
+    reportImagePreviewUrls.push(url);
+    const wrap=document.createElement('div');
+    wrap.style.cssText='display:flex;flex-direction:column;gap:6px;align-items:center;';
+    const cap=document.createElement('span');
+    cap.textContent=`صفحهٔ ${fmtCount(idx+1)} از ${fmtCount(files.length)}`;
+    cap.style.cssText='font:800 11px Vazirmatn,sans-serif;color:var(--theme-accent,#6d4aff);';
+    const el=document.createElement('img');
+    el.src=url;el.alt=`تصویر صفحهٔ ${idx+1}`;
+    wrap.appendChild(cap);wrap.appendChild(el);gal.appendChild(wrap);
+  });
+  gal.hidden=false;box.hidden=false;
+}
 function roundedCanvasRect(ctx,x,y,w,h,r,fill,stroke){ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke();}}
 function reportCompactMoney(value){const n=Math.abs(Number(value)||0);if(n>=1e9)return`${fmtCount(Math.round(n/1e9))} میلیارد`;if(n>=1e6)return`${fmtCount(Math.round(n/1e6))}م`;if(n>=1e3)return`${fmtCount(Math.round(n/1e3))}ه`;return fmtCount(Math.round(n));}
 function drawReportImagePage(pageIndex){
