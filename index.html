@@ -10348,7 +10348,7 @@ html body #view-stats .t1-stage .polar-hub .sa-hub-icon { display: none !importa
 </style>
 <!-- LIHO:V18:CSS:END -->
 <!-- LIHO:STEP6:CSS:START -->
-<style id="lihoStep6Styles" data-stitch-css-vh="93668c23ab1491f9===
+<style id="lihoStep6Styles" data-stitch-css-vh="b46bdee176965d8f===
 /* ---- prism_materials.css (scoped) ---- */
 #view-stats .t1-stage{
   --prism-v1:#6E4CFF;
@@ -16499,12 +16499,21 @@ html body.dark .bottom-nav.ara-nav .liho-dock-fill {
 #view-stats .t1-stage .sec {
   contain: layout style;
 }
-#view-dashboard .liho-hero,
 #view-dashboard .liho-glass-card,
 #view-stats .t1-stage .lg-shell,
 #view-stats .t1-stage .tile,
 #view-stats .t1-stage .prism-hero {
-  contain: layout style paint;
+  contain: layout style;
+}
+#view-dashboard .balance-card-flip.liho-hero-flip .balance-card-inner {
+  transition: transform .42s cubic-bezier(.2, .8, .2, 1);
+}
+body.dark .phone .account-cash-banknote:before {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+body.dark .phone .cash-note-art {
+  filter: brightness(.58) saturate(.78) !important;
 }
 #view-dashboard #recentTx .tx,
 #view-stats .t1-stage #donutLegend2 .cat-row {
@@ -22670,12 +22679,21 @@ html body.dark .bottom-nav.ara-nav .liho-dock-fill {
 #view-stats .t1-stage .sec {
   contain: layout style;
 }
-#view-dashboard .liho-hero,
 #view-dashboard .liho-glass-card,
 #view-stats .t1-stage .lg-shell,
 #view-stats .t1-stage .tile,
 #view-stats .t1-stage .prism-hero {
-  contain: layout style paint;
+  contain: layout style;
+}
+#view-dashboard .balance-card-flip.liho-hero-flip .balance-card-inner {
+  transition: transform .42s cubic-bezier(.2, .8, .2, 1);
+}
+body.dark .phone .account-cash-banknote:before {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+body.dark .phone .cash-note-art {
+  filter: brightness(.58) saturate(.78) !important;
 }
 #view-dashboard #recentTx .tx,
 #view-stats .t1-stage #donutLegend2 .cat-row {
