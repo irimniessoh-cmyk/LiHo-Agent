@@ -5998,19 +5998,21 @@ html body.dark .liho-kpi.neutral{background:rgba(255,255,255,.07);color:#B9B2CB}
 html body.dark .liho-river-meta{border-top-color:rgba(255,255,255,.07)}
 html body.dark .liho-river-meta b{color:#DCD5F0}
 
-.liho-river-stage{position:relative;width:100%;margin-top:7px;direction:ltr}
+.liho-river-stage{position:relative;width:calc(100% + 20px);margin:7px -10px 0;direction:ltr}
 .liho-river-stage[hidden]{display:none}
 .liho-river-svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
 .liho-river-branch-hit{cursor:pointer;pointer-events:stroke}
 .liho-river-visual{transition:opacity .18s ease;pointer-events:none}
 .liho-river-stage.has-selection .liho-river-visual.is-dim{opacity:.42}
 .liho-river-node{
-  position:absolute;left:0;height:40px;box-sizing:border-box;margin:0;padding:4px 6px;border-radius:12px;
-  display:flex;align-items:center;gap:7px;direction:rtl;text-align:right;min-width:0;cursor:pointer;
+  position:absolute;height:56px;box-sizing:border-box;margin:0;padding:2px 0;border-radius:12px;
+  display:flex;flex-direction:column;justify-content:flex-start;gap:3px;direction:rtl;min-width:0;cursor:pointer;
   border:1px solid transparent;background:transparent;color:var(--liho-ink);
   font-family:Vazirmatn,Tahoma,sans-serif;-webkit-tap-highlight-color:transparent;
   transition:background .16s ease,border-color .16s ease,opacity .18s ease,transform .14s ease;
 }
+.liho-river-node[data-side="right"]{align-items:flex-start;text-align:right}
+.liho-river-node[data-side="left"]{align-items:flex-end;text-align:left}
 .liho-river-node:hover{background:rgba(103,78,180,.05)}
 .liho-river-node:active{transform:scale(.98)}
 .liho-river-node:focus-visible{outline:2px solid var(--liho-accent);outline-offset:1px}
@@ -6028,14 +6030,16 @@ html body.dark .liho-river-node.is-selected{
 }
 html body.dark .liho-river-node.has-filter-member{border-color:#8F7CC9}
 .liho-river-stage.has-selection .liho-river-node.is-dim{opacity:.58}
+.liho-rn-top{display:flex;align-items:center;gap:4px;height:24px;flex:none}
+.liho-river-node[data-side="left"] .liho-rn-top{flex-direction:row-reverse}
 .liho-rn-ic{
-  width:27px;height:27px;flex:0 0 27px;border-radius:9px;display:grid;place-items:center;
+  width:24px;height:24px;flex:0 0 24px;border-radius:8px;display:grid;place-items:center;
   background:var(--rc-soft,#EEEAFE);color:var(--rc,#6B4EF2);
 }
-.liho-rn-ic svg{width:15px;height:15px;display:block}
-.liho-rn-txt{min-width:0;flex:1;display:flex;flex-direction:column;gap:1px}
-.liho-rn-txt b{font-size:10.8px;line-height:1.35;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--liho-ink)}
-.liho-rn-txt small{font-size:9.2px;line-height:1.4;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--liho-muted);font-variant-numeric:tabular-nums;letter-spacing:0}
+.liho-rn-ic svg{width:14px;height:14px;display:block}
+.liho-rn-txt{width:100%;min-width:0;display:flex;flex-direction:column;gap:0}
+.liho-rn-txt b{font-size:10.2px;line-height:1.3;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--rc-dark,var(--liho-ink))}
+.liho-rn-txt small{font-size:8.8px;line-height:1.35;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--rc-dark,var(--liho-muted));opacity:.84;font-variant-numeric:tabular-nums;letter-spacing:0}
 .liho-rn-count{
   flex:none;min-width:17px;height:17px;padding:0 4px;border-radius:99px;display:grid;place-items:center;
   background:#EAE3FA;color:#5638D8;
@@ -6123,10 +6127,11 @@ html body.dark .liho-stats-scope-note{background:rgba(124,92,255,.12)}
   .liho-sec-sub{font-size:9.3px}
   .liho-rs-big{font-size:17px}
   .liho-kpi{font-size:8.3px;padding:3px 6px}
-  .liho-rn-txt b{font-size:10px}
-  .liho-rn-txt small{font-size:8.5px}
-  .liho-rn-ic{width:24px;height:24px;flex-basis:24px}
-  .liho-river-node{gap:5px;padding-inline:5px}
+  .liho-rn-txt b{font-size:9.6px}
+  .liho-rn-txt small{font-size:8.2px}
+  .liho-rn-ic{width:22px;height:22px;flex-basis:22px}
+  .liho-river-stage{width:calc(100% + 12px);margin-inline:-6px}
+  .liho-river-node{gap:2px;padding-inline:0}
   .liho-filter-chip{max-width:132px;font-size:8.6px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -27207,33 +27212,43 @@ function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg
 
 function seedDemo(force){
   const now=Date.now(); const d=(daysAgo)=>localIso(new Date(now-daysAgo*864e5));
+  const mStart=jalaliMonthStart(new Date());
+  const md=(dayIdx)=>{const maxOff=Math.max(0,jalaliParts(new Date()).day-1);const off=Math.min(dayIdx,maxOff);return localIso(new Date(mStart.getTime()+(maxOff-off)*864e5));};
+  if(force || !state.name){ state.firstName=state.firstName||'سارا'; state.lastName=state.lastName||'رضایی'; state.name=state.name||'سارا رضایی'; }
+  if(force || !state.accounts.length){
+    state.accounts=[
+      {id:1,name:'کیف پول نقدی',type:'cash',initial:2500000,holderName:state.name||'سارا رضایی',currency:'local'},
+      {id:2,name:'کارت اصلی ملت',type:'bank',bankId:'mellat',bankName:'بانک ملت',last4:'4821',initial:38000000,holderName:state.name||'سارا رضایی',currency:'local'},
+      {id:3,name:'پس‌انداز سامان',type:'savings',bankId:'saman',bankName:'بانک سامان',last4:'9104',initial:65000000,holderName:state.name||'سارا رضایی',currency:'local'}
+    ];
+  }
   if(force || !state.txs.length){
     const demo=[
-      {id:uid()+1,type:'in',amount:45000000,title:'حقوق ماهانه',cat:'salary',date:d(2),accountId:2},
-      {id:uid()+2,type:'in',amount:8000000,title:'پروژه فریلنسری',cat:'freelance',date:d(5),accountId:2},
-      {id:uid()+3,type:'out',amount:1250000,title:'خرید سوپرمارکت',cat:'food',date:d(0),accountId:1},
-      {id:uid()+4,type:'out',amount:450000,title:'بنزین',cat:'transport',date:d(1),accountId:2},
-      {id:uid()+5,type:'out',amount:890000,title:'رستوران با دوستان',cat:'food',date:d(1),accountId:2},
-      {id:uid()+6,type:'out',amount:2100000,title:'قبض برق و اینترنت',cat:'bills',date:d(3),accountId:2},
-      {id:uid()+7,type:'out',amount:3400000,title:'خرید لباس',cat:'shopping',date:d(4),accountId:2},
-      {id:uid()+8,type:'out',amount:600000,title:'سینما و کافه',cat:'fun',date:d(6),accountId:1},
-      {id:uid()+9,type:'out',amount:1500000,title:'باشگاه ورزشی',cat:'sport',date:d(7),accountId:2},
-      {id:uid()+10,type:'out',amount:980000,title:'داروخانه',cat:'health',date:d(8),accountId:1},
-      {id:uid()+11,type:'out',amount:720000,title:'تاکسی',cat:'transport',date:d(9),accountId:1},
-      {id:uid()+12,type:'out',amount:2600000,title:'خرید کتاب و دوره',cat:'edu',date:d(10),accountId:2},
-      {id:uid()+13,type:'out',amount:1100000,title:'خرید سوپرمارکت',cat:'food',date:d(11),accountId:1},
-      {id:uid()+14,type:'out',amount:5200000,title:'بلیط سفر',cat:'travel',date:d(14),accountId:2},
-      {id:uid()+15,type:'in',amount:3000000,title:'فروش وسایل قدیمی',cat:'sell',date:d(12),accountId:1},
+      {id:uid()+1,type:'in',amount:45000000,title:'حقوق ماهانه',cat:'salary',date:md(2),accountId:2},
+      {id:uid()+2,type:'in',amount:8000000,title:'پروژه فریلنسری',cat:'freelance',date:md(4),accountId:2},
+      {id:uid()+3,type:'out',amount:2850000,title:'خرید سوپرمارکت',cat:'food',date:md(0),accountId:1},
+      {id:uid()+4,type:'out',amount:1450000,title:'بنزین و سرویس',cat:'transport',date:md(1),accountId:2},
+      {id:uid()+5,type:'out',amount:1890000,title:'رستوران با دوستان',cat:'food',date:md(1),accountId:2},
+      {id:uid()+6,type:'out',amount:3100000,title:'قبض برق و اینترنت',cat:'bills',date:md(2),accountId:2},
+      {id:uid()+7,type:'out',amount:4200000,title:'خرید پوشاک',cat:'shopping',date:md(3),accountId:2},
+      {id:uid()+8,type:'out',amount:1150000,title:'سینما و تفریح',cat:'fun',date:md(3),accountId:1},
+      {id:uid()+9,type:'out',amount:1750000,title:'باشگاه ورزشی',cat:'sport',date:md(4),accountId:2},
+      {id:uid()+10,type:'out',amount:2300000,title:'داروخانه و آزمایش',cat:'health',date:md(4),accountId:1},
+      {id:uid()+11,type:'out',amount:2600000,title:'خرید کتاب و دوره',cat:'edu',date:md(5),accountId:2},
+      {id:uid()+12,type:'out',amount:5200000,title:'بلیط سفر',cat:'travel',date:md(5),accountId:2},
+      {id:uid()+13,type:'out',amount:840000,title:'کافه و میان‌وعده',cat:'cafe',date:md(0),accountId:1},
+      {id:uid()+14,type:'in',amount:3000000,title:'فروش وسایل',cat:'sell',date:md(3),accountId:1},
     ];
     state.txs=[...demo,...state.txs];
   }
-  if(force || !Object.keys(state.budgets).length) state.budgets={food:5000000,transport:2000000,shopping:4000000,fun:1500000,bills:3000000};
+  if(force || !Object.keys(state.budgets).length) state.budgets={food:6000000,transport:2500000,shopping:5000000,fun:2000000,bills:3500000};
   if(force || !state.goals.length) state.goals=[{id:uid()+20,title:'خرید آیفون جدید 📱',target:60000000,current:18000000},{id:uid()+21,title:'سفر تابستانی ✈️',target:40000000,current:9500000}];
-  if(force || !state.people.length){ state.people=[{id:uid()+30,name:'علی رضایی',phone:'0912...'},{id:uid()+31,name:'سارا محمدی',phone:''}];
+  if(force || !state.people.length){ state.people=[{id:uid()+30,name:'علی رضایی',phone:'09123456789'},{id:uid()+31,name:'سارا محمدی',phone:''}];
     state.debts=[{id:uid()+32,personId:state.people[0].id,type:'lend',amount:5000000,date:d(15),paid:false,note:'قرض برای خرید گوشی'},{id:uid()+33,personId:state.people[1].id,type:'borrow',amount:2000000,date:d(20),paid:false,note:''}]; }
   if(force || !state.cheques.length) state.cheques=[{id:uid()+40,number:'123456',amount:10000000,date:d(-5),type:'in',person:'شرکت آریا',status:'pending'},{id:uid()+41,number:'789012',amount:3500000,date:d(-12),type:'out',person:'بانک ملی',status:'pending'}];
   if(force || !state.installments.length) state.installments=[{id:uid()+50,title:'قسط وام خودرو',amount:8000000,totalCount:12,paidCount:3,startDate:d(30)}];
   if(force || !state.reminders.length) state.reminders=[{id:uid()+60,title:'پرداخت اجاره خانه',date:d(-3),amount:15000000,done:false},{id:uid()+61,title:'تمدید بیمه خودرو',date:d(-10),amount:0,done:false}];
+  if(force || !state.tasks.length) state.tasks=[{id:uid()+70,title:'بررسی قبض اینترنت ماهانه',done:false,priority:'high',date:todayStr()},{id:uid()+71,title:'انتقال پس‌انداز به حساب سامان',done:true,priority:'medium',date:todayStr()}];
   save(); if(force) toast('✅ داده نمونه کامل اضافه شد');
 }
 
@@ -33669,6 +33684,7 @@ const INSTALLMENT_ICONS=[
   {id:'digipay',label:'دیجی‌پی',bg:'#164AF8',color:'#fff',keys:['دیجی','دیجی پی','digipay'],svg:'<svg viewBox="0 0 24 24" fill="none"><path d="M6.2 5.2h7.6c2.8 0 4.8 1.8 4.8 4.3 0 2.5-2 4.3-4.8 4.3H9.8v3.6a2.2 2.2 0 0 1-2.2 2.2H6.2V5.2Zm3.6 3.1v2.5h3.8c.9 0 1.5-.5 1.5-1.25s-.6-1.25-1.5-1.25H9.8Z" fill="#fff"/></svg>'},
   {id:'azkivam',label:'ازکی‌وام',bg:'linear-gradient(135deg,#00BFA5,#00897B)',color:'#fff',keys:['ازکی','ازکی وام','azki'],svg:'<svg viewBox="0 0 24 24" fill="none"><path d="M5.5 15.5 10 6.5l4.2 8.5M7.2 12.5h5.2" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="m14.8 14.5 2 2 3-4.5" stroke="#CCFBF1" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>'},
   {id:'lendo',label:'لندو',bg:'linear-gradient(135deg,#4F46E5,#6366F1)',color:'#fff',keys:['لندو','lendo'],svg:'<svg viewBox="0 0 24 24" fill="none"><path d="M7.5 6v9.5a2 2 0 0 0 2 2h7" stroke="#fff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16.5" cy="8" r="2" fill="#A5B4FC"/></svg>'},
+  {id:'torobpay',label:'ترب‌پی',bg:'linear-gradient(135deg,#E5323B,#C81E27)',color:'#fff',keys:['ترب','ترب پی','ترپ پی','torob'],svg:'<svg viewBox="0 0 24 24" fill="none"><path d="M12 4.3a7.7 7.7 0 1 1-5.4 13.2l-1.9 1.2.9-2.4A7.7 7.7 0 0 1 12 4.3Zm0 2.7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Z" fill="#fff" fill-rule="evenodd" clip-rule="evenodd"/><path d="M14.3 4.2c1.1-.9 2.4-1.2 3.1-.7.5.4.4 1.8-.6 2.9-.9 1-2.2 1.2-2.9.6-.7-.6-.5-1.9.4-2.8Z" fill="#63A81B" stroke="#C81E27" stroke-width=".4"/><path d="M15.4 5.5c1.3-.6 2.8-.4 3.3.3.4.6-.2 2-1.5 2.7-1.2.6-2.5.4-3-.3-.5-.7 0-2 1.2-2.7Z" fill="#84C225" stroke="#C81E27" stroke-width=".4"/></svg>'},
   {id:'blu',label:'بلوبانک',bankId:'blubank',bg:'#EBF8FF',color:'#0284C7',keys:['بلو','بلوبانک','blu']},
   {id:'wepod',label:'ویپاد',bankId:'wepod',bg:'#ECFEFF',color:'#0E7490',keys:['ویپاد','پاسارگاد دیجیتال','wepod']},
   {id:'bankino',label:'بانکینو',bankId:'bankino',bg:'#EEF2FF',color:'#4F46E5',keys:['بانکینو','bankino']},
@@ -36453,14 +36469,12 @@ function installItemOptions(){if(lihoItemOptionsObserver)return;const scan=root=
     try{sessionStorage.setItem('malyar_current_account','preview-profile');}catch(_sess){}
   }catch(_bootStorage){lihoRestoredLocal=false;state=defaultState();}
   window.lihoResetLocalDemo=function(){try{localStorage.removeItem(DATA_PREFIX+'preview-profile');}catch(_e){}location.reload();};
-  if(!lihoRestoredLocal){
-    state=defaultState();
-    save();
-  }
+  if(!lihoRestoredLocal){state=defaultState();}
   calCursor=jalaliMonthStart(new Date());calSelected=todayStr();
   const allAccounts=getAccounts();
   const regAccounts=allAccounts.filter(a=>!a.localOnly&&a.passHash);
   const localGuestAcc=allAccounts.find(a=>a.localOnly&&a.id!=='preview-profile'&&a.onboardingDone);
+  const previewReady=!!(state&&(state.txs?.length||state.accounts?.length||state.name));
   const authVerified=sessionStorage.getItem('malyar_auth_verified')==='1';
   const activeId=sessionStorage.getItem('malyar_current_account');
   const remembered=localStorage.getItem('liho_remember_me')==='1';
@@ -36493,7 +36507,7 @@ function installItemOptions(){if(lihoItemOptionsObserver)return;const scan=root=
       if(loginUser)loginUser.value=regAccounts[0].username||regAccounts[0].email||'';
     }
     if(authEl)authEl.style.display='flex';
-  }else if(regAccounts.length===0&&!localGuestAcc){
+  }else if(regAccounts.length===0&&!localGuestAcc&&!previewReady){
     showOnboardingWizard(1);
     if(authEl)authEl.style.display='flex';
   }else{
@@ -38558,10 +38572,10 @@ function installItemOptions(){if(lihoItemOptionsObserver)return;const scan=root=
 
     const totalCats=entries.length;
     let nodes;
-    if(totalCats<=5)nodes=entries.map(e=>({...e,restCount:0,memberIds:[e.id]}));
+    if(totalCats<=10)nodes=entries.map(e=>({...e,restCount:0,memberIds:[e.id]}));
     else{
-      const top=entries.slice(0,4).map(e=>({...e,restCount:0,memberIds:[e.id]}));
-      const rest=entries.slice(4),restSum=rest.reduce((s,e)=>s+e.amount,0);
+      const top=entries.slice(0,9).map(e=>({...e,restCount:0,memberIds:[e.id]}));
+      const rest=entries.slice(9),restSum=rest.reduce((s,e)=>s+e.amount,0);
       top.push({id:OTHER_ID,title:'سایر دسته‌ها',amount:restSum,color:'#7C6AAE',soft:'#F0EDF9',cat:null,isOther:true,restCount:rest.length,memberIds:rest.map(e=>e.id)});
       nodes=top;
     }
@@ -38605,44 +38619,55 @@ function installItemOptions(){if(lihoItemOptionsObserver)return;const scan=root=
     const pad=vw<=359?22:30;
     return Math.max(220,Math.min(vw,480)-margin*2-pad-2);
   }
-  function stageHeight(n){return n<=1?64:(n-1)*47+42;}
+  function stageHeight(n){
+    const rows=Math.max(1,Math.ceil(n/2));
+    return rows<=1?76:(rows-1)*62+64;
+  }
 
-  /* Pure geometry helper (W=362 reference: nodeW=148, xStart=152, hubX=336, x0=334, xMid=233.9). */
+  /* Centered hub geometry: up to 5 branches on the right and 5 on the left, labels underneath each river line. */
   function riverGeometry(W,n){
-    const N=Math.max(1,n),H=stageHeight(n);
-    const ys=Array.from({length:n},(_,i)=>21+i*47);
-    const nodeW=Math.min(148,W*.41),xStart=nodeW+4;
-    const hubR=23,hubX=W-hubR-3,hubY=n?((ys[0]+ys[ys.length-1])/2):H/2,x0=hubX-2;
-    const xMid=xStart+(x0-xStart)*.45,s=clamp(.82,W/362,1);
-    const pillX=xStart+(xMid-xStart)*.76;
-    return {W,N,H,ys,nodeW,nodeH:40,rowStep:47,xStart,hubR,hubX,hubY,x0,xMid,s,pillX};
+    const N=Math.max(1,n),rightCount=Math.ceil(N/2),leftCount=N-rightCount;
+    const rows=Math.max(1,rightCount,leftCount),rowStep=62,topPad=18,H=stageHeight(N);
+    const hubR=23,hubX=W/2,hubY=rows<=1?topPad:topPad+((rows-1)*rowStep)/2;
+    const icSize=W<310?22:24,nodeW=Math.max(96,Math.floor(W/2-26));
+    const branches=[];
+    for(let i=0;i<N;i++){
+      const isRight=i<rightCount,sideIdx=isRight?i:(i-rightCount),sideCount=isRight?rightCount:leftCount;
+      const offsetY=((rows-sideCount)*rowStep)/2,y=topPad+offsetY+sideIdx*rowStep;
+      const dir=isRight?1:-1,x0=hubX+dir*2,xEnd=isRight?(W-icSize-13):(icSize+13);
+      const span=Math.abs(xEnd-x0),xMid=x0+dir*(span*.55),pillX=xMid+dir*(span*.22);
+      const nodeLeft=isRight?(W-nodeW):0;
+      branches.push({side:isRight?'right':'left',dir,y,x0,xEnd,span,xMid,pillX,nodeLeft});
+    }
+    return {W,N,H,rows,rowStep,nodeW,nodeH:56,hubR,hubX,hubY,branches};
   }
-  function branchPath(g,y){
-    return 'M'+n2(g.x0)+' '+n2(g.hubY)+
-      ' C'+n2(g.x0-42*g.s)+' '+n2(g.hubY)+' '+n2(g.xMid+42*g.s)+' '+n2(y)+' '+n2(g.xMid)+' '+n2(y)+
-      ' C'+n2(g.xMid-32*g.s)+' '+n2(y)+' '+n2(g.xStart+28*g.s)+' '+n2(y)+' '+n2(g.xStart)+' '+n2(y);
+  function branchPath(g,b){
+    const c1=Math.min(34,b.span*.30),c2=Math.min(24,b.span*.22);
+    return 'M'+n2(b.x0)+' '+n2(g.hubY)+
+      ' C'+n2(b.x0+b.dir*c1)+' '+n2(g.hubY)+' '+n2(b.xMid-b.dir*c1)+' '+n2(b.y)+' '+n2(b.xMid)+' '+n2(b.y)+
+      ' C'+n2(b.xMid+b.dir*c2)+' '+n2(b.y)+' '+n2(b.xEnd-b.dir*c2)+' '+n2(b.y)+' '+n2(b.xEnd)+' '+n2(b.y);
   }
-  function highlightPath(g,y){
-    /* دقیقاً همان منحنیِ مرکزیِ مسیر (بدون جابه‌جایی)، فقط سر سمت برچسب کمی کوتاه‌تر؛ سر سمت هاب زیر دایره می‌رود */
-    const xs=g.xStart+2;
-    return 'M'+n2(g.x0)+' '+n2(g.hubY)+
-      ' C'+n2(g.x0-42*g.s)+' '+n2(g.hubY)+' '+n2(g.xMid+42*g.s)+' '+n2(y)+' '+n2(g.xMid)+' '+n2(y)+
-      ' C'+n2(g.xMid-32*g.s)+' '+n2(y)+' '+n2(xs+28*g.s)+' '+n2(y)+' '+n2(xs)+' '+n2(y);
+  function highlightPath(g,b){
+    const xs=b.xEnd-b.dir*2,c1=Math.min(34,b.span*.30),c2=Math.min(24,b.span*.22);
+    return 'M'+n2(b.x0)+' '+n2(g.hubY)+
+      ' C'+n2(b.x0+b.dir*c1)+' '+n2(g.hubY)+' '+n2(b.xMid-b.dir*c1)+' '+n2(b.y)+' '+n2(b.xMid)+' '+n2(b.y)+
+      ' C'+n2(b.xMid+b.dir*c2)+' '+n2(b.y)+' '+n2(xs-b.dir*c2)+' '+n2(b.y)+' '+n2(xs)+' '+n2(b.y);
   }
-  /* نقطه‌ی روی منحنی مرکزی در x مشخص (برای نقطه‌ی خاکستریِ کوچک که باید روی مرکز مسیر بنشیند) */
-  function centerPointAtX(g,y,x){
-    const p0=[g.x0,g.hubY],p1=[g.x0-42*g.s,g.hubY],p2=[g.xMid+42*g.s,y],p3=[g.xMid,y];
+  function centerPointAtX(g,b,x){
+    const c1=Math.min(34,b.span*.30);
+    const p0=[b.x0,g.hubY],p1=[b.x0+b.dir*c1,g.hubY],p2=[b.xMid-b.dir*c1,b.y],p3=[b.xMid,b.y];
     let lo=0,hi=1;
     for(let k=0;k<24;k++){
       const t=(lo+hi)/2,u=1-t,bx=u*u*u*p0[0]+3*u*u*t*p1[0]+3*u*t*t*p2[0]+t*t*t*p3[0];
-      if(bx>x)lo=t;else hi=t;
+      if((b.dir>0&&bx<x)||(b.dir<0&&bx>x))lo=t;else hi=t;
     }
     const t=(lo+hi)/2,u=1-t;
     return [x,u*u*u*p0[1]+3*u*u*t*p1[1]+3*u*t*t*p2[1]+t*t*t*p3[1]];
   }
-  function pearlPoint(g,y,t){
+  function pearlPoint(g,b,t){
     t=t||.33;
-    const p0=[g.x0,g.hubY],p1=[g.x0-42*g.s,g.hubY],p2=[g.xMid+42*g.s,y],p3=[g.xMid,y],u=1-t;
+    const c1=Math.min(34,b.span*.30);
+    const p0=[b.x0,g.hubY],p1=[b.x0+b.dir*c1,g.hubY],p2=[b.xMid-b.dir*c1,b.y],p3=[b.xMid,b.y],u=1-t;
     return [
       u*u*u*p0[0]+3*u*u*t*p1[0]+3*u*t*t*p2[0]+t*t*t*p3[0],
       u*u*u*p0[1]+3*u*u*t*p1[1]+3*u*t*t*p2[1]+t*t*t*p3[1]
@@ -38680,7 +38705,7 @@ function installItemOptions(){if(lihoItemOptionsObserver)return;const scan=root=
     dailyKpi.textContent='میانگین روزانهٔ کل: '+money(Math.round(m.dailyAverage))+' '+u;
     dailyKpi.title='کل هزینه‌های '+m.monthName+' ÷ '+riverScope;
     dailyKpi.setAttribute('aria-label','میانگین روزانهٔ کل هزینه‌ها در '+riverScope+': '+money(Math.round(m.dailyAverage))+' '+u);
-    $('lihoRiverActiveCount').textContent=m.totalCats>0?(count(m.totalCats)+' دستهٔ فعال'+(m.totalCats>5?'   ۵ گره':'')):'بدون دستهٔ فعال';
+    $('lihoRiverActiveCount').textContent=m.totalCats>0?(count(m.totalCats)+' دستهٔ فعال'+(m.totalCats>10?'   ۱۰ گره':'')):'بدون دستهٔ فعال';
 
     const zero=m.totalExpense<=0||!m.nodes.length;
     $('lihoRiverEmpty').hidden=!zero;
@@ -38719,25 +38744,27 @@ function installItemOptions(){if(lihoItemOptionsObserver)return;const scan=root=
       const uid='rv'+Math.abs(hashStr(svgKey));
       let defs='<defs><linearGradient id="'+uid+'Hub" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7556FA"/><stop offset="1" stop-color="#4322BE"/></linearGradient>';
       m.nodes.forEach((n,i)=>{
-        defs+='<linearGradient id="'+uid+'g'+i+'" gradientUnits="userSpaceOnUse" x1="'+n2(g.x0)+'" y1="0" x2="'+n2(g.xStart)+'" y2="0">'+
+        const b=g.branches[i];
+        defs+='<linearGradient id="'+uid+'g'+i+'" gradientUnits="userSpaceOnUse" x1="'+n2(b.x0)+'" y1="0" x2="'+n2(b.xEnd)+'" y2="0">'+
           '<stop offset="0" stop-color="'+n.color+'" stop-opacity=".56"/><stop offset="1" stop-color="'+n.color+'"/></linearGradient>';
       });
       defs+='</defs>';
-      let glows='',mains='',pearls='',pills='',hits='';
+      let glows='',pearls='',pills='',hits='';
       m.nodes.forEach((n,i)=>{
-        const y=g.ys[i],d=branchPath(g,y),ink=darkInk(n.color);
-        const pw=n.pctLabel.length>3?32:(n.pct>=10?32:30),ph=n.pct>=10?17:16;
-        const pearl=pearlPoint(g,y,.33),pr=clamp(1.5,n.stroke*.15,2.2);
+        const b=g.branches[i],y=b.y,d=branchPath(g,b),ink=darkInk(n.color);
+        const pw=n.pctLabel.length>3?30:(n.pct>=10?30:28),ph=n.pct>=10?16:15;
+        const pearl=pearlPoint(g,b,.33),pr=clamp(1.5,n.stroke*.15,2.2);
+        const dotX=b.xMid-b.dir*Math.min(14,b.span*.12);
         glows+='<g class="liho-river-visual" data-rv-visual="'+esc(n.id)+'">'+
           '<path d="'+d+'" fill="none" stroke="'+n.color+'" stroke-opacity=".12" stroke-width="'+n2(n.stroke+7.5)+'" stroke-linecap="round"/>'+
           '<path d="'+d+'" fill="none" stroke="url(#'+uid+'g'+i+')" stroke-width="'+n2(n.stroke)+'" stroke-linecap="round"/>'+
-          (n.stroke>=7?'<path d="'+highlightPath(g,y)+'" fill="none" stroke="#fff" stroke-opacity=".40" stroke-width="1.1" stroke-linecap="round"/>':'')+
+          (n.stroke>=7?'<path d="'+highlightPath(g,b)+'" fill="none" stroke="#fff" stroke-opacity=".40" stroke-width="1.1" stroke-linecap="round"/>':'')+
           '</g>';
         pearls+='<circle class="liho-river-visual" data-rv-visual="'+esc(n.id)+'" cx="'+n2(pearl[0])+'" cy="'+n2(pearl[1])+'" r="'+n2(pr)+'" fill="#fff" opacity=".8"/>'+
-          '<circle class="liho-river-visual" data-rv-visual="'+esc(n.id)+'" cx="'+n2(g.xMid+18*g.s)+'" cy="'+n2(centerPointAtX(g,y,g.xMid+18*g.s)[1])+'" r="1.4" fill="'+(dark?'#5E567A':'#DCD6EA')+'" opacity=".5"/>';
-        pills+='<g class="liho-river-visual" data-rv-visual="'+esc(n.id)+'" transform="translate('+n2(g.pillX)+' '+n2(y)+')">'+
+          '<circle class="liho-river-visual" data-rv-visual="'+esc(n.id)+'" cx="'+n2(dotX)+'" cy="'+n2(centerPointAtX(g,b,dotX)[1])+'" r="1.4" fill="'+(dark?'#5E567A':'#DCD6EA')+'" opacity=".5"/>';
+        pills+='<g class="liho-river-visual" data-rv-visual="'+esc(n.id)+'" transform="translate('+n2(b.pillX)+' '+n2(y)+')">'+
           '<rect x="'+(-pw/2)+'" y="'+(-ph/2)+'" width="'+pw+'" height="'+ph+'" rx="'+(ph/2)+'" fill="'+(dark?'#221F36':'#fff')+'" stroke="'+(dark?n.color:'none')+'" stroke-opacity="'+(dark?'.32':'0')+'"/>'+
-          '<text x="0" y="3" text-anchor="middle" fill="'+ink+'" font-family="Vazirmatn,Tahoma,sans-serif" font-size="8.6" font-weight="800">'+esc(n.pctLabel)+'</text></g>';
+          '<text x="0" y="3" text-anchor="middle" fill="'+ink+'" font-family="Vazirmatn,Tahoma,sans-serif" font-size="8.2" font-weight="800">'+esc(n.pctLabel)+'</text></g>';
         const tip=n.isOther
           ?('سایر دسته‌ها   '+count(n.restCount)+' دسته   '+money(n.amount)+' '+u+'   '+n.pctLabel)
           :(n.title+'   '+money(n.amount)+' '+u+'   '+n.pctLabel);
@@ -38755,19 +38782,19 @@ function installItemOptions(){if(lihoItemOptionsObserver)return;const scan=root=
       svg.innerHTML=defs+glows+pearls+pills+hub+hits;
 
       $('lihoRiverNodes').innerHTML=m.nodes.map((n,i)=>{
-        const topPx=g.ys[i]-20;
+        const b=g.branches[i],topPx=Math.round(b.y-14);
         const soft=dark?mixHex(n.color,'#1B1A2C',.78):(n.isOther?'#F0EDF9':mixHex(n.color,'#FFFFFF',.88));
         const ink=darkInk(n.color);
         const action=n.isOther?('؛ '+count(n.restCount)+' دستهٔ دیگر، مشاهدهٔ تحلیل کامل'):'؛ لمس برای فیلتر یا لغو فیلتر تراکنش‌های اخیر';
-        return '<button type="button" class="liho-river-node" data-rv-node="'+esc(n.id)+'" '+
-          'style="top:'+topPx+'px;width:'+n2(g.nodeW)+'px;--rc:'+n.color+';--rc-soft:'+soft+';--rc-dark:'+ink+'" '+
+        return '<button type="button" class="liho-river-node" data-rv-node="'+esc(n.id)+'" data-side="'+b.side+'" '+
+          'style="top:'+topPx+'px;left:'+n2(b.nodeLeft)+'px;width:'+n2(g.nodeW)+'px;--rc:'+n.color+';--rc-soft:'+soft+';--rc-dark:'+ink+'" '+
           (n.isOther?'':'aria-pressed="false" ')+
           'data-liho-title="'+esc(n.title+'   '+(masked?'••••••':fmt(n.amount)+' '+u)+'   '+n.exactPct.toLocaleString('fa-IR-u-nu-arabext',{maximumFractionDigits:1})+'٪')+'" '+
           'title="'+esc(n.title+'   '+(masked?'••••••':fmt(n.amount)+' '+u)+'   '+n.exactPct.toLocaleString('fa-IR-u-nu-arabext',{maximumFractionDigits:1})+'٪')+'" '+
           'aria-label="'+esc(n.title+'، '+money(n.amount)+' '+u+'، '+n.pctLabel+action)+'">'+
-          '<span class="liho-rn-ic" aria-hidden="true">'+categoryIconSvg(n.cat)+'</span>'+
+          '<span class="liho-rn-top"><span class="liho-rn-ic" aria-hidden="true">'+categoryIconSvg(n.cat)+'</span>'+
+          (n.isOther?'<span class="liho-rn-count num" aria-hidden="true">+'+count(n.restCount)+'</span>':'')+'</span>'+
           '<span class="liho-rn-txt"><b>'+esc(n.title)+'</b><small class="num">'+esc(money(n.amount))+' '+esc(u)+'</small></span>'+
-          (n.isOther?'<span class="liho-rn-count num" aria-hidden="true">+'+count(n.restCount)+'</span>':'')+
           '</button>';
       }).join('');
     }
