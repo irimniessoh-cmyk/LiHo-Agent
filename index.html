@@ -29443,7 +29443,7 @@ function txHTML(t){
     return `<div class="tx"><div class="tx-main-row"><div class="tx-icon" style="background:#eff6ff"><svg class="liho-ui-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></div><div class="tx-info"><div class="tx-title">${escapeHtml(t.title||'انتقال')}: ${escapeHtml(from?from.name:'؟')} ← ${escapeHtml(to?to.name:'؟')}</div><div class="tx-date">${noteText?escapeHtml(noteText):'انتقال بین حساب‌ها'}</div></div><div class="tx-amount tr">${formatAccountAmountWithUnit(t.amount,accById(t.fromId))}</div><div class="tx-actions"><button class="tx-edit" aria-label="ویرایش انتقال" onclick="editTransaction(${t.id})"><svg class="liho-ui-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button><button class="tx-del" aria-label="حذف انتقال" onclick="deleteTx(${t.id})"><svg class="liho-ui-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg></button></div></div>${footerHtml}</div>`;
   }
   const c=catById(t.cat); const acc=accById(t.accountId); const isIn=t.type==='in',displayTitle=(!t.title||t.title==='تراکنش پیامکی')&&t.source==='sms'?c.t:(t.title||c.t),detail=`${c.t}${acc?' · '+escapeHtml(acc.name):''}`;
-  return `<div class="tx"><div class="tx-main-row"><div class="tx-icon" style="background:${c.bg}">${categoryIconMarkup(c.i,'',c.c)}</div><div class="tx-info"><div class="tx-title">${escapeHtml(displayTitle)}</div><div class="tx-date">${detail}</div></div><div class="tx-amount ${isIn?'in':'out'}">${isIn?'+':'−'} ${formatAccountAmountWithUnit(t.amount,acc)}</div><div class="tx-actions"><button class="tx-edit" aria-label="ویرایش تراکنش" onclick="editTransaction(${t.id})"><svg class="liho-ui-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button><button class="tx-del" aria-label="حذف تراکنش" onclick="deleteTx(${t.id})"><svg class="liho-ui-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg></button></div></div>${footerHtml}</div>`;
+  return `<div class="tx"><div class="tx-main-row"><div class="tx-icon" style="--tx-cat-color:${c.c};background:${c.bg};color:${c.c}">${categoryIconMarkup(c.i,'',c.c)}</div><div class="tx-info"><div class="tx-title">${escapeHtml(displayTitle)}</div><div class="tx-date">${detail}</div></div><div class="tx-amount ${isIn?'in':'out'}">${isIn?'+':'−'} ${formatAccountAmountWithUnit(t.amount,acc)}</div><div class="tx-actions"><button class="tx-edit" aria-label="ویرایش تراکنش" onclick="editTransaction(${t.id})"><svg class="liho-ui-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button><button class="tx-del" aria-label="حذف تراکنش" onclick="deleteTx(${t.id})"><svg class="liho-ui-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg></button></div></div>${footerHtml}</div>`;
 }
 
 function renderDashboard(){
@@ -29564,7 +29564,7 @@ function openTxDetailModal(txId){
   const delBtn=document.getElementById('txDetailDeleteBtn');
   if(badge){
     if(isTransfer){badge.style.background='color-mix(in srgb,var(--tx-accent) 18%,transparent)';badge.innerHTML=t.tradePair?'⇄':lihoUiSvg('<svg class="liho-ui-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>');}
-    else{badge.style.background=c.bg||'color-mix(in srgb,var(--tx-accent) 16%,transparent)';badge.innerHTML=categoryIconMarkup(c.i);}
+    else{badge.style.background=c.bg||'color-mix(in srgb,var(--tx-accent) 16%,transparent)';badge.innerHTML=categoryIconMarkup(c.i,'',c.c);}
   }
   const title=isTransfer?(t.tradePair?`${t.tradeSide==='sell'?'فروش':'خرید'} ${t.tradeAsset}/USDT`:(t.title||'انتقال بین حساب‌ها')):((!t.title||t.title==='تراکنش پیامکی')&&t.source==='sms'?c.t:(t.title||c.t));
   if(titleEl)titleEl.textContent=title;
@@ -29688,7 +29688,7 @@ function drawDonut(canvasId,legendId,txs){
   do{ctx.font=`800 ${amountSize}px Vazirmatn, sans-serif`;if(ctx.measureText(centerText).width<=maxTextWidth)break;amountSize--;}while(amountSize>11);
   ctx.fillStyle=document.body.classList.contains('dark')?'#f4f1ff':'#3e345e';ctx.fillText(centerText,cx,cy-7);
   ctx.fillStyle=document.body.classList.contains('dark')?'#c1bbd2':'#77718e';ctx.font='600 12px Vazirmatn, sans-serif';ctx.fillText(currencyUnit(),cx,cy+12);
-  document.getElementById(legendId).innerHTML=entries.map(([catId,val])=>{const c=catById(catId);return `<div class="legend-item"><span class="dot" style="background:${c.c}"></span>${categoryIconMarkup(c.i)}<span class="legend-category-name">${escapeHtml(c.t)}</span><span class="legend-category-value">${fmt(val)} ${currencyUnit()}</span><b>${Math.round(val/total*100)}٪</b></div>`;}).join('');
+  document.getElementById(legendId).innerHTML=entries.map(([catId,val])=>{const c=catById(catId);return `<div class="legend-item"><span class="dot" style="background:${c.c}"></span>${categoryIconMarkup(c.i,'',c.c)}<span class="legend-category-name">${escapeHtml(c.t)}</span><span class="legend-category-value">${fmt(val)} ${currencyUnit()}</span><b>${Math.round(val/total*100)}٪</b></div>`;}).join('');
 }
 function renderStats(){
   const txs=periodTxs(statPeriod);
@@ -29708,7 +29708,7 @@ function renderStats(){
   document.getElementById('insightsCard').innerHTML=`<h3 style="font-size:13px;margin-bottom:10px"><svg class="liho-ui-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.7.5 1 1.3 1 2.1h5c0-.8.3-1.6 1-2.1A6 6 0 0 0 12 3Z"/></svg> بینش‌های مالی</h3>
     <div style="font-size:12px;line-height:2.1">
     <div><svg class="liho-ui-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18M8 14h3M13 14h3"/></svg> میانگین هزینه روزانه: <b>${fmt(avgDaily)} تومان</b></div>
-    ${topCat?`<div><svg class="liho-ui-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1.5 3.5-2 5.5-2 8.5 0 2 1.5 3.5 3.5 3.5a3.5 3.5 0 0 0 2-6.3C18 11 19 13.5 19 16a7 7 0 0 1-14 0c0-4 3-7.5 7-13Z"/></svg> بیشترین هزینه: <b>${categoryIconMarkup(catById(topCat[0]).i)} ${escapeHtml(catById(topCat[0]).t)} — ${fmt(topCat[1])} تومان</b></div>`:''}
+    ${topCat?`<div><svg class="liho-ui-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1.5 3.5-2 5.5-2 8.5 0 2 1.5 3.5 3.5 3.5a3.5 3.5 0 0 0 2-6.3C18 11 19 13.5 19 16a7 7 0 0 1-14 0c0-4 3-7.5 7-13Z"/></svg> بیشترین هزینه: <b>${categoryIconMarkup(catById(topCat[0]).i,'',catById(topCat[0]).c)} ${escapeHtml(catById(topCat[0]).t)} — ${fmt(topCat[1])} تومان</b></div>`:''}
     ${biggest?`<div><svg class="liho-ui-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 10h.01M18 14h.01"/></svg> بزرگ‌ترین خرج: <b>${escapeHtml(biggest.title)} — ${fmt(biggest.amount)} تومان</b></div>`:''}
     <div><svg class="liho-ui-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="11" r="7"/><path d="M8 20h8M9.5 8.5a3 3 0 0 1 3-1.5"/></svg> پیش‌بینی هزینه پایان این ماه: <b>${fmt(forecast)} تومان</b></div>
     </div>`;
@@ -29732,7 +29732,7 @@ function renderBudget(){
     const spent=state.txs.filter(t=>t.type==='out'&&!isForeignCurrencyTransaction(t)&&t.cat===catId&&(()=>{const dt=jalaliParts(t.date);const n=jalaliParts(new Date());return dt.month===n.month&&dt.year===n.year;})()).reduce((s,t)=>s+(Number(t.amount)||0),0);
     const pct=Math.min(100,Math.round(spent/limit*100)); const color=pct>=100?'#ef4444':pct>=75?'#f59e0b':'#10b981';
     const status=pct>=100?'<svg class="liho-ui-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M7 12h10"/></svg> از بودجه گذشته!':pct>=75?'<svg class="liho-ui-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 20h19Z"/><path d="M12 10v4M12 17.5h.01"/></svg> نزدیک به سقف':'<svg class="liho-ui-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg> در محدوده';
-    return `<div class="budget-item" data-lp-delete="deleteBudget('${catId}')"><div class="budget-head"><b>${categoryIconMarkup(c.i)} ${escapeHtml(c.t)}</b><span style="color:var(--muted)">${fmt(spent)} از ${fmt(limit)}</span></div><div class="progress"><div class="progress-fill" style="width:${pct}%;background:${color}"></div></div><div style="display:flex;justify-content:space-between;margin-top:5px;font-size:11px"><span style="color:${color};font-weight:700">${status} — ${pct}٪</span><button class="budget-edit" onclick="editBudget('${catId}')">ویرایش</button></div></div>`;
+    return `<div class="budget-item" data-lp-delete="deleteBudget('${catId}')"><div class="budget-head"><b>${categoryIconMarkup(c.i,'',c.c)} ${escapeHtml(c.t)}</b><span style="color:var(--muted)">${fmt(spent)} از ${fmt(limit)}</span></div><div class="progress"><div class="progress-fill" style="width:${pct}%;background:${color}"></div></div><div style="display:flex;justify-content:space-between;margin-top:5px;font-size:11px"><span style="color:${color};font-weight:700">${status} — ${pct}٪</span><button class="budget-edit" onclick="editBudget('${catId}')">ویرایش</button></div></div>`;
   }).join('');
 }
 
@@ -34327,7 +34327,7 @@ function renderProfile(){
         const amt=typeof fmt==='function'?fmt(Number(t.amount)||0):String(t.amount||0);
         const sign=t.type==='in'?'+':(t.type==='out'?'−':'');
         const color=t.type==='in'?'#059669':(t.type==='out'?'#e11d48':'var(--text)');
-        const ico=typeof categoryIconMarkup==='function'?categoryIconMarkup(cat.i):(cat.i||lihoUiSvg('<svg class="liho-ui-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>'));
+        const ico=typeof categoryIconMarkup==='function'?categoryIconMarkup(cat.i,'',cat.c||''):(cat.i||lihoUiSvg('<svg class="liho-ui-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>'));
         return `<button type="button" class="profile-activity-pill" onclick="switchView('tx')"><span class="profile-activity-ico" style="background:${cat.bg||'rgba(99,102,241,.14)'}">${ico}</span><div class="profile-activity-copy"><b>${escapeHtml(title)}</b><small>${escapeHtml(dt)}</small></div><span class="profile-activity-amt num" style="color:${color}">${sign}${amt}</span></button>`;
       }).join('');
     }
@@ -34899,7 +34899,7 @@ function setSharedCatValue(scope,catId,opts){
   const c=catId?catById(catId):null;
   if(valEl)valEl.value=catId||'';
   if(searchEl&&(!opts||!opts.keepSearch))searchEl.value=c?(c.t||''):'';
-  if(icoEl)icoEl.innerHTML=c?categoryIconMarkup(c.i):'<svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>';
+  if(icoEl)icoEl.innerHTML=c?categoryIconMarkup(c.i,'',c.c):'<svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>';
   if(scope==='sms'&&typeof syncSmsTitleHint==='function')syncSmsTitleHint();
 }
 function openSharedCatSuggest(scope){_sharedCatSuggestState[scope].open=true;renderSharedCatGrid(scope);}
@@ -34941,7 +34941,7 @@ function renderSharedCatGrid(scope){
   const matchedCats=cats.filter(c=>{const shown=catById(c.id);const tNorm=typeof normalizeBankName==='function'?normalizeBankName(shown.t):shown.t.toLocaleLowerCase();return tNorm.includes(norm);});
   const vecs=(typeof vectorIconMatches==='function'?vectorIconMatches(q):[]).slice(0,8);
   const usedIcons=new Set(matchedCats.map(c=>lihoNormalizeIconValue(catById(c.id).i)));
-  const catHtml=matchedCats.map(c=>{const shown=catById(c.id);return `<div class="cat-choice"><button type="button" class="cat-btn ${String(c.id)===String(selectedId)?'selected':''}" onclick="pickSharedCat('${scope}','${escapeHtml(c.id)}')"><span class="ci">${categoryIconMarkup(shown.i)}</span>${escapeHtml(shown.t)}</button></div>`;}).join('');
+  const catHtml=matchedCats.map(c=>{const shown=catById(c.id);return `<div class="cat-choice"><button type="button" class="cat-btn ${String(c.id)===String(selectedId)?'selected':''}" onclick="pickSharedCat('${scope}','${escapeHtml(c.id)}')"><span class="ci">${categoryIconMarkup(shown.i,'',shown.c)}</span>${escapeHtml(shown.t)}</button></div>`;}).join('');
   const vecHtml=vecs.filter(v=>!usedIcons.has('liho-icon:'+v.id)).map(v=>`<div class="cat-choice"><button type="button" class="cat-btn" onclick="pickSharedSuggestedIcon('${scope}','${escapeHtml(v.id)}')"><span class="ci">${categoryIconMarkup('liho-icon:'+v.id)}</span>${escapeHtml(v.label)}</button></div>`).join('');
   const html=catHtml+vecHtml;
   if(!html){grid.innerHTML='';grid.style.display='none';return;}
@@ -40845,7 +40845,7 @@ function installItemOptions(){if(lihoItemOptionsObserver)return;const scan=root=
             if (typeof categoryIconMarkup !== 'function') return null;
             var v = c && c.i ? String(c.i) : '';
             if (!v) return null;
-            var mk = categoryIconMarkup(v);
+            var mk = categoryIconMarkup(v, '', color);
             return mk && mk.indexOf('<svg') !== -1 ? mk : null;
           } catch (e7) { return null; }
         })()
@@ -41037,9 +41037,10 @@ function installItemOptions(){if(lihoItemOptionsObserver)return;const scan=root=
   }
   function categoryIconSvg(cat){
     if(!cat||cat.id===OTHER_ID)return '<svg class="liho-svg" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-grid"/></svg>';
+    const col=cat.c?hexOf(cat.c,''):'';
     const title=String(cat.t||'')+' '+String(cat.i||'');
     if(!String(cat.i||'').startsWith('liho-icon:')){
-      const pick=id=>{const m=categoryIconMarkup('liho-icon:'+id);return m.includes('<svg')?m:null;};
+      const pick=id=>{const m=categoryIconMarkup('liho-icon:'+id,'',col);return m.includes('<svg')?m:null;};
       if(/سیگار/.test(title)&&/چای/.test(title)){const m=pick('tea_cig');if(m)return m;return '<svg class="liho-svg" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tea"/></svg>';}
       if(/سیگار/.test(title)){const m=pick('cigarette');if(m)return m;return '<svg class="liho-svg" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cig"/></svg>';}
       if(/توالت|دستشویی|سرویس\s*بهداشتی/.test(title)){const m=pick('toilet');if(m)return m;}
@@ -41047,7 +41048,7 @@ function installItemOptions(){if(lihoItemOptionsObserver)return;const scan=root=
     }
     const id=vectorArtFor(cat);
     if(!id)return '<svg class="liho-svg" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-grid"/></svg>';
-    const markup=categoryIconMarkup('liho-icon:'+id);
+    const markup=categoryIconMarkup('liho-icon:'+id,'',col);
     return markup.includes('<svg')?markup:'<svg class="liho-svg" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-grid"/></svg>';
   }
 
@@ -42076,7 +42077,7 @@ function installItemOptions(){if(lihoItemOptionsObserver)return;const scan=root=
     rows=rows||[];
     if(!rows.length){renderRecentEmptyInto(host);return;}
     const u=currencyUnit(),mk=masked(),dk=darkMode(),todayIso=todayStr(),curYear=jalaliParts(todayIso).year;
-    const sig=JSON.stringify([u,mk,dk,todayIso,window.lihoStep3?.getFilter?.()||null,rows.map(t=>[t.id,t.type,t.amount,t.title,t.cat,t.date,t.time,t.accountId,t.fromId,t.toId,t.source,t.tradeQuantity,t.tradeTotalUsdt,t.tradeSide])]);
+    const sig=JSON.stringify([u,mk,dk,todayIso,window.lihoStep3?.getFilter?.()||null,rows.map(t=>{const c=t.type==='transfer'?null:catById(t.cat);return [t.id,t.type,t.amount,t.title,t.cat,c?.t,c?.c,c?.i,c?.bg,t.date,t.time,t.accountId,t.fromId,t.toId,t.source,t.tradeQuantity,t.tradeTotalUsdt,t.tradeSide];})]);
     if(sig===lastRecentSig&&host.querySelector('.liho-rx-day'))return;
     lastRecentSig=sig;
     const groups=[];
@@ -48694,16 +48695,19 @@ window.LIHO_ANALYTICS_DATA = {"meta": {"year": 1405, "month": 9, "day": 1, "days
   function iconSvgFor(s) {
     const st = appState();
     let raw = '';
+    let sColor = '';
     let hinted = '';
     if (s && s.id !== OTHER_ID) {
       raw = st?.categoryOverrides?.[s.id]?.i || st?.customCats?.find(c => String(c?.id) === String(s.id))?.i
         || M.D?.catMeta?.[s.id]?.cat?.i || M.D?.catMeta?.[s.id]?.icon || ''; /* cat.i carries the normalised liho-icon: id */
+      sColor = st?.categoryOverrides?.[s.id]?.c || st?.customCats?.find(c => String(c?.id) === String(s.id))?.c
+        || M.D?.catMeta?.[s.id]?.cat?.c || s?.color || '';
     }
     /* Reuse the app's live vector-icon registry (same resolution the pickers/legend use). */
     try {
       if (typeof categoryIconMarkup === 'function') {
         const val = s?.id === OTHER_ID ? 'liho-icon:tag' : (raw || String(s?.id || ''));
-        const html = categoryIconMarkup(val, 'sa-cat-vi');
+        const html = categoryIconMarkup(val, 'sa-cat-vi', sColor);
         /* Only accept when it resolved to a REAL icon (categoryIconMarkup silently falls back to tag). */
         const m = /data-icon-id="([^"]+)"/.exec(html || '');
         if (html && m && m[1] !== 'tag') return html;
@@ -48713,7 +48717,7 @@ window.LIHO_ANALYTICS_DATA = {"meta": {"year": 1405, "month": 9, "day": 1, "days
     if (hinted) return hinted;
     try {
       if (typeof categoryIconMarkup === 'function') {
-        const html = categoryIconMarkup('liho-icon:tag', 'sa-cat-vi');
+        const html = categoryIconMarkup('liho-icon:tag', 'sa-cat-vi', sColor);
         if (html) return html;
       }
     } catch (_) {}
