@@ -11146,7 +11146,7 @@ html body #view-stats .t1-stage .polar-hub .sa-hub-icon { display: none !importa
 </style>
 <!-- LIHO:V18:CSS:END -->
 <!-- LIHO:STEP6:CSS:START -->
-<style id="lihoStep6Styles" data-stitch-css-vh="bbf39d5678707ccd===
+<style id="lihoStep6Styles" data-stitch-css-vh="965dd816d64cb20c===
 /* ---- prism_materials.css (scoped) ---- */
 #view-stats .t1-stage{
   --prism-v1:#6E4CFF;
@@ -14985,6 +14985,72 @@ body.dark .task-picker-btn.is-selected { color: #e9d5ff; }
   border-color: var(--tx-accent, #7C3AED);
   background: linear-gradient(135deg, var(--tx-accent, #7C3AED), var(--tx-accent2, #A855F7));
   color: #fff;
+}
+.task-repeat-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 11px; font-size: 11px; font-weight: 800;
+}
+.task-repeat-btn svg {
+  width: 13px; height: 13px; fill: none; stroke: currentColor;
+  stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round;
+}
+#view-tasks .task-repeat-pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 8px; border-radius: 99px;
+  font-size: 10px; font-weight: 800;
+  background: color-mix(in srgb, var(--theme-accent, #7c3aed) 14%, transparent);
+  color: var(--theme-accent, #6D28D9);
+}
+#view-tasks .task-repeat-pill svg {
+  width: 11px; height: 11px; flex: none; fill: none; stroke: currentColor;
+  stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round;
+}
+body.dark #view-tasks .task-repeat-pill {
+  background: color-mix(in srgb, var(--theme-accent, #7c3aed) 28%, transparent);
+  color: #e9d5ff;
+}
+#taskModal &gt; .modal.tx-sheet-modal {
+  gap: 16px!important;
+}
+#taskModal .tx-card-field {
+  padding: 14px 16px!important;
+  gap: 12px!important;
+}
+#taskModal .tx-card-field.is-column {
+  gap: 12px!important;
+}
+#taskModal .tx-field-body {
+  gap: 6px!important;
+}
+#taskModal .tx-field-body label,
+#taskModal .tx-field-label {
+  font-size: 13px!important;
+  font-weight: 850!important;
+  line-height: 1.45!important;
+  color: var(--text)!important;
+}
+#taskModal .tx-datetime-card {
+  grid-template-columns: minmax(0, 1fr)!important;
+  gap: 14px!important;
+  padding: 15px 16px!important;
+}
+#taskModal .tx-dt-divider {
+  width: 100%!important;
+  height: 1px!important;
+}
+#taskModal .tx-dt-col {
+  width: 100%!important;
+  gap: 12px!important;
+  align-items: flex-start!important;
+}
+#taskModal .tx-dt-col .tx-field-body {
+  width: 100%!important;
+}
+#taskModal .task-time-display {
+  text-align: right!important;
+}
+#taskModal .task-pill-row {
+  gap: 8px!important;
 }
 #view-tasks .cl-toolbar-row {
   display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
@@ -21504,6 +21570,72 @@ body.dark .task-picker-btn.is-selected { color: #e9d5ff; }
   border-color: var(--tx-accent, #7C3AED);
   background: linear-gradient(135deg, var(--tx-accent, #7C3AED), var(--tx-accent2, #A855F7));
   color: #fff;
+}
+.task-repeat-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 11px; font-size: 11px; font-weight: 800;
+}
+.task-repeat-btn svg {
+  width: 13px; height: 13px; fill: none; stroke: currentColor;
+  stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round;
+}
+#view-tasks .task-repeat-pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 8px; border-radius: 99px;
+  font-size: 10px; font-weight: 800;
+  background: color-mix(in srgb, var(--theme-accent, #7c3aed) 14%, transparent);
+  color: var(--theme-accent, #6D28D9);
+}
+#view-tasks .task-repeat-pill svg {
+  width: 11px; height: 11px; flex: none; fill: none; stroke: currentColor;
+  stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round;
+}
+body.dark #view-tasks .task-repeat-pill {
+  background: color-mix(in srgb, var(--theme-accent, #7c3aed) 28%, transparent);
+  color: #e9d5ff;
+}
+#taskModal > .modal.tx-sheet-modal {
+  gap: 16px!important;
+}
+#taskModal .tx-card-field {
+  padding: 14px 16px!important;
+  gap: 12px!important;
+}
+#taskModal .tx-card-field.is-column {
+  gap: 12px!important;
+}
+#taskModal .tx-field-body {
+  gap: 6px!important;
+}
+#taskModal .tx-field-body label,
+#taskModal .tx-field-label {
+  font-size: 13px!important;
+  font-weight: 850!important;
+  line-height: 1.45!important;
+  color: var(--text)!important;
+}
+#taskModal .tx-datetime-card {
+  grid-template-columns: minmax(0, 1fr)!important;
+  gap: 14px!important;
+  padding: 15px 16px!important;
+}
+#taskModal .tx-dt-divider {
+  width: 100%!important;
+  height: 1px!important;
+}
+#taskModal .tx-dt-col {
+  width: 100%!important;
+  gap: 12px!important;
+  align-items: flex-start!important;
+}
+#taskModal .tx-dt-col .tx-field-body {
+  width: 100%!important;
+}
+#taskModal .task-time-display {
+  text-align: right!important;
+}
+#taskModal .task-pill-row {
+  gap: 8px!important;
 }
 #view-tasks .cl-toolbar-row {
   display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
@@ -28667,25 +28799,53 @@ body.liho-perf.dark .phone .settings-card{
     <input type="text" id="taskAssigneeCustom" placeholder="یا نام فرد دلخواه را بنویسید (مثلاً سارا، علی...)" style="display:none;margin-top:4px">
   </div>
   <div class="tx-card-field is-column">
-    <span class="tx-field-label" style="font-size:11px;font-weight:800;color:var(--muted)">روز هفته (اختیاری — برای برنامه هفتگی)</span>
+    <div style="display:flex;align-items:center;justify-content:space-between;width:100%;gap:8px">
+      <span class="tx-field-label" style="font-size:11px;font-weight:800;color:var(--muted)">روزهای هفته (اختیاری — انتخاب چند روز)</span>
+      <div style="display:flex;align-items:center;gap:7px;flex-shrink:0">
+        <span style="display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:850;color:var(--text)">
+          <svg class="liho-ui-svg" style="width:14px;height:14px" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l4 4-4 4"></path><path d="M3 11v-1a4 4 0 0 1 4-4h14"></path><path d="M7 22l-4-4 4-4"></path><path d="M21 13v1a4 4 0 0 1-4 4H3"></path></svg>
+          تکرار
+        </span>
+        <label class="switch" aria-label="تکرار کار">
+          <input type="checkbox" id="taskRepeatToggle" onchange="setTaskRepeat(this.checked)">
+          <span class="track"></span>
+        </label>
+      </div>
+    </div>
     <input type="hidden" id="taskWeekday" value>
+    <input type="hidden" id="taskRepeat" value="0">
     <div class="task-pill-row" id="taskWeekdayPicker"></div>
   </div>
   <div class="tx-card-field tx-datetime-card">
     <div class="tx-dt-col">
       <div class="tx-field-ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"></rect><path d="M7 3v4m10-4v4M3 10h18"></path></svg></div>
       <div class="tx-field-body">
-        <label>تاریخ (اختیاری)</label>
-        <input type="hidden" id="taskDate"><button type="button" class="jalali-date" id="taskDateFa" onclick="openJalaliPicker(&#39;taskDate&#39;)"><span>بدون تاریخ</span><b>‹</b></button>
-        <button type="button" class="task-clear-date" onclick="clearTaskDate()">پاک‌کردن تاریخ</button>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%">
+          <label style="margin:0">تاریخ</label>
+          <label class="switch" aria-label="فعال‌سازی تاریخ">
+            <input type="checkbox" id="taskDateToggle" onchange="toggleTaskDateEnabled(this.checked)">
+            <span class="track"></span>
+          </label>
+        </div>
+        <div id="taskDateFieldWrap" style="display:none;flex-direction:column;gap:4px;margin-top:6px">
+          <input type="hidden" id="taskDate"><button type="button" class="jalali-date" id="taskDateFa" onclick="openJalaliPicker(&#39;taskDate&#39;)"><span>بدون تاریخ</span><b>‹</b></button>
+        </div>
       </div>
     </div>
     <span class="tx-dt-divider" aria-hidden="true"></span>
     <div class="tx-dt-col">
       <div class="tx-field-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></div>
       <div class="tx-field-body">
-        <label for="taskTime">ساعت (اختیاری)</label>
-        <div class="task-time-control"><span id="taskTimeDisplay" class="task-time-display">انتخاب ساعت</span><input type="time" id="taskTime" dir="ltr" aria-label="ساعت (اختیاری)" oninput="syncTaskTimeDisplay(this.value)" onchange="syncTaskTimeDisplay(this.value)"></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%">
+          <label for="taskTime" style="margin:0">ساعت</label>
+          <label class="switch" aria-label="فعال‌سازی ساعت">
+            <input type="checkbox" id="taskTimeToggle" onchange="toggleTaskTimeEnabled(this.checked)">
+            <span class="track"></span>
+          </label>
+        </div>
+        <div id="taskTimeFieldWrap" style="display:none;margin-top:6px">
+          <div class="task-time-control"><span id="taskTimeDisplay" class="task-time-display">انتخاب ساعت</span><input type="time" id="taskTime" dir="ltr" aria-label="ساعت" oninput="syncTaskTimeDisplay(this.value)" onchange="syncTaskTimeDisplay(this.value)"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -36684,6 +36844,33 @@ function setTaskCustomColor(color){
   renderColorSwatches('taskCustomColorSwatches','taskCustomColor',color,'setTaskCustomColor');
 }
 
+function parseTaskWeekdayList(val){
+  const valid=TASK_WEEKDAYS.filter(Boolean);
+  const raw=Array.isArray(val)?val:String(val||'').split(/[،,]+/).map(s=>s.trim()).filter(Boolean);
+  const set=new Set(raw.filter(d=>valid.includes(d)));
+  return valid.filter(d=>set.has(d));
+}
+function getTaskWeekdays(task){
+  if(!task)return[];
+  if(Array.isArray(task.weekdays))return parseTaskWeekdayList(task.weekdays);
+  return parseTaskWeekdayList(task.weekday||'');
+}
+function syncTaskRepeatButton(){
+  const repEl=document.getElementById('taskRepeat');
+  const chk=document.getElementById('taskRepeatToggle');
+  const on=repEl?.value==='1';
+  if(chk)chk.checked=on;
+}
+function setTaskRepeat(on){
+  const repEl=document.getElementById('taskRepeat');
+  if(repEl)repEl.value=on?'1':'0';
+  syncTaskRepeatButton();
+}
+function toggleTaskRepeat(){
+  const repEl=document.getElementById('taskRepeat');
+  if(!repEl)return;
+  setTaskRepeat(repEl.value!=='1');
+}
 function renderTaskModalPickers(){
   const cats=ensureTaskCategories();
   const catGrid=document.getElementById('taskCatPicker');
@@ -36709,13 +36896,15 @@ function renderTaskModalPickers(){
     if(isCustom&&customInput.value!==curAss)customInput.value=curAss;
   }
   const wdWrap=document.getElementById('taskWeekdayPicker');
-  const curWd=document.getElementById('taskWeekday')?.value||'';
+  const selectedDays=parseTaskWeekdayList(document.getElementById('taskWeekday')?.value||'');
   if(wdWrap){
     wdWrap.innerHTML=TASK_WEEKDAYS.map(d=>{
       const label=d||'بدون روز';
-      return `<button type="button" class="task-pill-opt${curWd===d?' is-selected':''}" onclick="selectTaskWeekday('${d}')">${label}</button>`;
+      const isSel=d?selectedDays.includes(d):selectedDays.length===0;
+      return `<button type="button" class="task-pill-opt${isSel?' is-selected':''}" onclick="selectTaskWeekday('${d}')">${label}</button>`;
     }).join('');
   }
+  syncTaskRepeatButton();
   renderTaskCustomIconBank(document.getElementById('taskCustomIconSearch')?.value||'');
   renderColorSwatches('taskCustomColorSwatches','taskCustomColor',document.getElementById('taskCustomColor')?.value||'','setTaskCustomColor');
 }
@@ -36736,7 +36925,17 @@ function selectTaskAssignee(val){
   renderTaskModalPickers();
 }
 function selectTaskWeekday(day){
-  const el=document.getElementById('taskWeekday');if(el)el.value=day||'';
+  const el=document.getElementById('taskWeekday');
+  if(!el)return;
+  if(!day){
+    el.value='';
+  }else{
+    const cur=parseTaskWeekdayList(el.value);
+    const idx=cur.indexOf(day);
+    if(idx>=0)cur.splice(idx,1);
+    else cur.push(day);
+    el.value=parseTaskWeekdayList(cur).join('، ');
+  }
   renderTaskModalPickers();
 }
 function openTaskModal(id){
@@ -36762,27 +36961,76 @@ function openTaskModal(id){
   const customEl=document.getElementById('taskAssigneeCustom');
   if(customEl)customEl.value='';
   const wdEl=document.getElementById('taskWeekday');
-  if(wdEl)wdEl.value=task?.weekday||'';
-  if(task?.date)setDateValue('taskDate',task.date);else clearTaskDate();
-  document.getElementById('taskTime').value=task?.time||'';syncTaskTimeDisplay(document.getElementById('taskTime').value);
+  if(wdEl)wdEl.value=getTaskWeekdays(task).join('، ');
+  const repEl=document.getElementById('taskRepeat');
+  if(repEl)repEl.value=task?.repeat?'1':'0';
+  const hasDate=!!task?.date;
+  const dateToggle=document.getElementById('taskDateToggle');
+  if(dateToggle)dateToggle.checked=hasDate;
+  if(hasDate){
+    setDateValue('taskDate',task.date);
+    toggleTaskDateEnabled(true);
+  }else{
+    clearTaskDate();
+    toggleTaskDateEnabled(false);
+  }
+  const hasTime=!!task?.time;
+  const timeToggle=document.getElementById('taskTimeToggle');
+  if(timeToggle)timeToggle.checked=hasTime;
+  document.getElementById('taskTime').value=task?.time||'';
+  syncTaskTimeDisplay(document.getElementById('taskTime').value);
+  toggleTaskTimeEnabled(hasTime);
   renderTaskModalPickers();
   document.getElementById('taskModal').classList.add('open');
+}
+function toggleTaskDateEnabled(on){
+  const wrap=document.getElementById('taskDateFieldWrap');
+  const toggle=document.getElementById('taskDateToggle');
+  if(toggle&&toggle.checked!==!!on)toggle.checked=!!on;
+  if(wrap)wrap.style.display=on?'flex':'none';
+  if(on){
+    const cur=document.getElementById('taskDate')?.value||'';
+    if(!cur)setDateValue('taskDate',todayStr());
+  }else{
+    clearTaskDate();
+  }
+}
+function toggleTaskTimeEnabled(on){
+  const wrap=document.getElementById('taskTimeFieldWrap');
+  const toggle=document.getElementById('taskTimeToggle');
+  const inp=document.getElementById('taskTime');
+  if(toggle&&toggle.checked!==!!on)toggle.checked=!!on;
+  if(wrap)wrap.style.display=on?'block':'none';
+  if(on){
+    if(inp&&!inp.value){
+      const d=new Date();
+      inp.value=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+    }
+    syncTaskTimeDisplay(inp?.value||'');
+  }else{
+    if(inp)inp.value='';
+    syncTaskTimeDisplay('');
+  }
 }
 function saveTask(){
   const title=document.getElementById('taskTitle').value.trim();
   const note=document.getElementById('taskNote').value.trim();
-  const date=document.getElementById('taskDate').value||'',time=document.getElementById('taskTime').value||'';
+  const dateOn=document.getElementById('taskDateToggle')?.checked!==false;
+  const timeOn=document.getElementById('taskTimeToggle')?.checked!==false;
+  const date=dateOn?(document.getElementById('taskDate').value||''):'',time=timeOn?(document.getElementById('taskTime').value||''):'';
   const category=document.getElementById('taskCategory')?.value||inferTaskCategory(title);
   const icon=document.getElementById('taskCustomIcon')?.value||'';
   const color=document.getElementById('taskCustomColor')?.value||'';
   const customVal=document.getElementById('taskAssigneeCustom')?.style.display!=='none'?document.getElementById('taskAssigneeCustom')?.value.trim():'';
   const assignee=customVal||document.getElementById('taskAssignee')?.value||'خودم';
-  const weekday=document.getElementById('taskWeekday')?.value||'';
+  const weekdays=parseTaskWeekdayList(document.getElementById('taskWeekday')?.value||'');
+  const weekday=weekdays.join('، ');
+  const repeat=document.getElementById('taskRepeat')?.value==='1';
   if(!title){toast('⚠️ عنوان کار را وارد کن');return;}
   if(editingTaskId){
     const task=state.tasks.find(t=>t.id===editingTaskId);
-    if(task) Object.assign(task,{title,note,date,time,category,icon,color,assignee,weekday});
-  }else state.tasks.push({id:uid(),title,note,date,time,category,icon,color,assignee,weekday,done:false,createdAt:Date.now()});
+    if(task) Object.assign(task,{title,note,date,time,category,icon,color,assignee,weekday,weekdays,repeat});
+  }else state.tasks.push({id:uid(),title,note,date,time,category,icon,color,assignee,weekday,weekdays,repeat,done:false,createdAt:Date.now()});
   save();closeModal('taskModal');renderTasks();toast('✅ کار ذخیره شد');
 }
 
@@ -36923,10 +37171,27 @@ function setTaskCategoryFilter(val){
   taskViewState.category=(taskViewState.category===val)?'all':(val||'all');
   renderTasks();
 }
+function syncRepeatingTasks(allTasks){
+  const today=todayStr();
+  let todayWd='';
+  try{todayWd=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{weekday:'long'}).format(dateObj(today)).replace(/\u200c/g,'');}catch(_e){}
+  let changed=false;
+  allTasks.forEach(t=>{
+    if(!t||!t.repeat||!t.done)return;
+    if(!t.lastDoneDate||t.lastDoneDate===today)return;
+    const days=getTaskWeekdays(t).map(d=>d.replace(/\u200c/g,''));
+    if(days.length===0||!todayWd||days.includes(todayWd)){
+      t.done=false;
+      changed=true;
+    }
+  });
+  if(changed)save();
+}
 function renderTasks(){
   const el=document.getElementById('taskList');if(!el)return;
   const cats=ensureTaskCategories();
   const allTasks=Array.isArray(state.tasks)?state.tasks:[];
+  syncRepeatingTasks(allTasks);
   document.querySelectorAll('#view-tasks .cl-mode-btn').forEach(btn=>{
     btn.classList.toggle('is-active',btn.dataset.mode===taskViewState.mode);
   });
@@ -36935,6 +37200,7 @@ function renderTasks(){
   const svgAll='<svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>';
   const svgCal='<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg>';
   const svgClock='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+  const svgRepeat='<svg viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>';
   const svgTrash='<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-13"/></svg>';
   const svgNote='<svg viewBox="0 0 24 24"><path d="M4 4h16v12l-4 4H4zM16 20v-4h4M8 9h8M8 13h5"/></svg>';
   const svgTarget='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>';
@@ -36961,8 +37227,8 @@ function renderTasks(){
   renderTaskPresetsDrawer();
   let filtered=allTasks.slice();
   if(taskViewState.mode==='week'){
-    const hasWeekItems=filtered.some(t=>!!t.weekday||!!t.date);
-    if(hasWeekItems)filtered=filtered.filter(t=>!!t.weekday||!!t.date);
+    const hasWeekItems=filtered.some(t=>getTaskWeekdays(t).length>0||!!t.date||!!t.repeat);
+    if(hasWeekItems)filtered=filtered.filter(t=>getTaskWeekdays(t).length>0||!!t.date||!!t.repeat);
   }
   if(taskViewState.assignee!=='all'){
     filtered=filtered.filter(t=>(t.assignee||'خودم')===taskViewState.assignee);
@@ -36981,7 +37247,8 @@ function renderTasks(){
     const icoSvg=t.icon?getTaskIconSvg(t.icon):cat.svg;
     const accentCol=t.color||cat.color||'';
     const ass=t.assignee||'خودم';
-    const dayTag=t.weekday||(t.date?faDateShort(t.date):'');
+    const days=getTaskWeekdays(t);
+    const dayTag=days.length===1?days[0]:(days.length===7?'هر روز':(days.length>1?`${fmtCount(days.length)} روز`:(t.date?faDateShort(t.date):'')));
     return `<article class="task-item card ${t.done?'is-done':''}">
       ${dayTag?`<span class="task-day-pill">${svgCal}<span>${escapeHtml(dayTag)}</span></span>`:''}
       <span class="task-ico-badge" aria-hidden="true"${accentCol?` style="color:${escapeHtml(accentCol)};background:${softBgFromHex(accentCol)}"`:''}>${icoSvg}</span>
@@ -36991,6 +37258,8 @@ function renderTasks(){
         <div class="task-badges-row">
           <span class="task-assignee-pill">${ass==='خودم'?svgUser:svgUsers}<span>${escapeHtml(ass)}</span></span>
           <span class="task-cat-pill"${cat.color?` style="color:${escapeHtml(cat.color)};background:${softBgFromHex(cat.color)}"`:''}>${cat.svg}<span>${escapeHtml(cat.label)}</span></span>
+          ${days.length>1?`<span class="task-cat-pill">${svgCal}<span>${escapeHtml(days.join('، '))}</span></span>`:''}
+          ${t.repeat?`<span class="task-repeat-pill">${svgRepeat}<span>تکرار</span></span>`:''}
           ${t.time?`<span class="task-cat-pill">${svgClock}<span>${escapeHtml(faTime(t.time))}</span></span>`:''}
         </div>
       </div>
@@ -37039,7 +37308,7 @@ function renderTasks(){
       </div>`;
   }
 }
-function toggleTask(id){const t=state.tasks.find(x=>x.id===id);if(!t)return;t.done=!t.done;save();renderTasks();}
+function toggleTask(id){const t=state.tasks.find(x=>x.id===id);if(!t)return;t.done=!t.done;if(t.repeat)t.lastDoneDate=t.done?todayStr():'';save();renderTasks();}
 async function deleteTask(id){if(!await window.lihoConfirm('این کار یا یادداشت حذف شود؟'))return;state.tasks=state.tasks.filter(t=>t.id!==id);save();renderTasks();}
 
 // ---------- Categories ----------
