@@ -24621,12 +24621,10 @@ body.dark #lihoToolsDrawer{
 }
 .view.liho-soft-enter{
   animation:lihoSoftViewEnter .34s cubic-bezier(.22,1,.36,1) both !important;
-  will-change:transform,opacity;
 }
 .view.liho-soft-exit{
   animation:lihoSoftViewExit .19s cubic-bezier(.4,0,.2,1) both !important;
   pointer-events:none;
-  will-change:transform,opacity;
 }
 @keyframes lihoSoftViewEnter{
   0%{
@@ -24635,7 +24633,7 @@ body.dark #lihoToolsDrawer{
   }
   100%{
     opacity:1;
-    transform:translate3d(0,0,0) scale(1);
+    transform:none;
   }
 }
 @keyframes lihoSoftViewExit{
@@ -34563,8 +34561,8 @@ function switchView(name,fromHistory=false){
   closeQuickActionMenu();if(typeof closeToolsDrawer==='function')closeToolsDrawer();document.getElementById('mainFab').classList.toggle('is-visible',name==='dashboard');
   if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('.bottom-nav')){try{document.activeElement.blur();}catch(_){}}
   const targetView=document.getElementById('view-'+name);
-  if(targetView)targetView.classList.add('active');
-  document.querySelectorAll('.view').forEach(v=>{if(v!==targetView)v.classList.remove('active');});
+  if(targetView){targetView.classList.remove('liho-soft-enter','liho-soft-exit');targetView.classList.add('active');}
+  document.querySelectorAll('.view').forEach(v=>{if(v!==targetView)v.classList.remove('active','liho-soft-enter','liho-soft-exit');});
   updateViewBackButton(name);
   document.querySelectorAll('.nav-btn').forEach(b=>{ const v=b.dataset.view; b.classList.toggle('active', v===name || (name==='obligations'&&v==='people') || (MORE_VIEWS.includes(name)&&v==='more')); });
   requestAnimationFrame(moveNavDrop);
@@ -50699,9 +50697,6 @@ window.LIHO_ANALYTICS_DATA = {"meta": {"year": 1405, "month": 9, "day": 1, "days
     view.classList.remove('liho-soft-exit','liho-soft-enter');
     void view.offsetWidth;
     view.classList.add('liho-soft-enter');
-    var clean=function(){view.classList.remove('liho-soft-enter');};
-    view.addEventListener('animationend',clean,{once:true});
-    setTimeout(clean,380);
   }
   window.closeOpenedToolPage=function(){
     if(softNavBusy)return;
@@ -50724,8 +50719,8 @@ window.LIHO_ANALYTICS_DATA = {"meta": {"year": 1405, "month": 9, "day": 1, "days
     void activeView.offsetWidth;
     activeView.classList.add('liho-soft-exit');
     setTimeout(function(){
-      activeView.classList.remove('liho-soft-exit');
       finishClose();
+      activeView.classList.remove('liho-soft-exit');
     },185);
   };
   function execOpenToolFromDrawer(target){
