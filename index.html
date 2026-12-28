@@ -50918,7 +50918,7 @@ window.LIHO_ANALYTICS_DATA = {"meta": {"year": 1405, "month": 9, "day": 1, "days
   window.addEventListener('resize',alignToolsDrawerBridge,{passive:true});
 })();
 </script>
-<style data-stitch-css-vh="1593942ee1d18b88===
+<style data-stitch-css-vh="b3229be0f727ccc8===
   .modal-overlay#lihoAccountPickerModal {
     z-index: 3300;
     background: rgba(20, 16, 40, 0.44);
@@ -51143,6 +51143,46 @@ window.LIHO_ANALYTICS_DATA = {"meta": {"year": 1405, "month": 9, "day": 1, "days
     background: #fff;
     object-fit: contain;
     box-shadow: 0 1px 4px rgba(20, 15, 45, 0.12);
+  }
+  .liho-acc-select-wrap {
+    position: relative;
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+  #view-tx .tx-ledger-filter-row .liho-acc-select-wrap {
+    width: auto;
+  }
+  #txAccount,
+  #trFrom,
+  #trTo,
+  #smsAccount,
+  #recAccount,
+  #goalAccount,
+  #instAccount,
+  #payInstAccountSelect,
+  #txAccountFilter,
+  #cryptoTradeAssetAccount,
+  #cryptoTradeUsdtAccount {
+    pointer-events: none !important;
+    -webkit-user-select: none !important;
+    user-select: none !important;
+  }
+  .liho-acc-tap-cover {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    width: 100%;
+    height: 100%;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    appearance: none;
+    -webkit-appearance: none;
   }
 ">
   .modal-overlay#lihoAccountPickerModal {
@@ -51370,6 +51410,46 @@ window.LIHO_ANALYTICS_DATA = {"meta": {"year": 1405, "month": 9, "day": 1, "days
     object-fit: contain;
     box-shadow: 0 1px 4px rgba(20, 15, 45, 0.12);
   }
+  .liho-acc-select-wrap {
+    position: relative;
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+  #view-tx .tx-ledger-filter-row .liho-acc-select-wrap {
+    width: auto;
+  }
+  #txAccount,
+  #trFrom,
+  #trTo,
+  #smsAccount,
+  #recAccount,
+  #goalAccount,
+  #instAccount,
+  #payInstAccountSelect,
+  #txAccountFilter,
+  #cryptoTradeAssetAccount,
+  #cryptoTradeUsdtAccount {
+    pointer-events: none !important;
+    -webkit-user-select: none !important;
+    user-select: none !important;
+  }
+  .liho-acc-tap-cover {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    width: 100%;
+    height: 100%;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    appearance: none;
+    -webkit-appearance: none;
+  }
 </style>
 <div class="modal-overlay" id="lihoAccountPickerModal" onclick="if(event.target===this)window.closeLihoAccountPicker()">
   <div class="modal liho-acc-picker-sheet" onclick="event.stopPropagation()" role="dialog" aria-modal="true" aria-labelledby="lihoAccPickerTitle">
@@ -51401,8 +51481,6 @@ window.LIHO_ANALYTICS_DATA = {"meta": {"year": 1405, "month": 9, "day": 1, "days
 
   let activeTargetSelect = null;
   let lastOpenStamp = 0;
-  let touchStartY = 0;
-  let touchMoved = false;
 
   const DEFAULT_FIELD_ICO_SVG = '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="M3 10h18M7 15h4"></path></svg>';
 
@@ -51424,6 +51502,33 @@ window.LIHO_ANALYTICS_DATA = {"meta": {"year": 1405, "month": 9, "day": 1, "days
     return 'انتخاب حساب';
   }
 
+  function installAccountTapCovers() {
+    ACCOUNT_SELECT_IDS.forEach(function(id) {
+      const sel = document.getElementById(id);
+      if (!sel || sel.dataset.lihoCoverInstalled === '1') return;
+      sel.dataset.lihoCoverInstalled = '1';
+      sel.setAttribute('tabindex', '-1');
+      sel.setAttribute('aria-hidden', 'true');
+
+      const parent = sel.parentNode;
+      if (!parent) return;
+
+      const wrap = document.createElement('div');
+      wrap.className = 'liho-acc-select-wrap';
+      wrap.dataset.targetSelect = id;
+      parent.insertBefore(wrap, sel);
+      wrap.appendChild(sel);
+
+      const cover = document.createElement('button');
+      cover.type = 'button';
+      cover.className = 'liho-acc-tap-cover';
+      cover.dataset.targetSelect = id;
+      cover.setAttribute('aria-haspopup', 'dialog');
+      cover.setAttribute('aria-label', resolvePickerTitle(sel));
+      wrap.appendChild(cover);
+    });
+  }
+
   function syncFieldIconForSelect(selectEl) {
     if (!isAccountSelect(selectEl)) return;
     const card = selectEl.closest('.tx-card-field');
@@ -51440,6 +51545,7 @@ window.LIHO_ANALYTICS_DATA = {"meta": {"year": 1405, "month": 9, "day": 1, "days
   }
 
   function syncAllAccountFieldIcons() {
+    installAccountTapCovers();
     ACCOUNT_SELECT_IDS.forEach(function(id) {
       const el = document.getElementById(id);
       if (el) syncFieldIconForSelect(el);
@@ -51552,44 +51658,32 @@ window.LIHO_ANALYTICS_DATA = {"meta": {"year": 1405, "month": 9, "day": 1, "days
       return;
     }
 
-    const sel = e.target && e.target.closest ? e.target.closest('select') : null;
-    if (isAccountSelect(sel)) {
+    const cover = e.target && e.target.closest ? e.target.closest('.liho-acc-tap-cover') : null;
+    if (cover) {
       e.preventDefault();
       e.stopPropagation();
-      try { sel.blur(); } catch(_) {}
-      window.openLihoAccountPicker(sel);
+      const sel = document.getElementById(cover.dataset.targetSelect || '');
+      if (sel) window.openLihoAccountPicker(sel);
+      return;
     }
-  }, true);
 
-  document.addEventListener('mousedown', function(e) {
-    const sel = e.target && e.target.closest ? e.target.closest('select') : null;
-    if (isAccountSelect(sel)) {
+    const lbl = e.target && e.target.closest ? e.target.closest('label[for]') : null;
+    if (lbl && ACCOUNT_SELECT_IDS.has(lbl.getAttribute('for'))) {
       e.preventDefault();
-      try { sel.blur(); } catch(_) {}
-      window.openLihoAccountPicker(sel);
+      e.stopPropagation();
+      const sel = document.getElementById(lbl.getAttribute('for'));
+      if (sel) window.openLihoAccountPicker(sel);
+      return;
     }
-  }, true);
 
-  document.addEventListener('touchstart', function(e) {
-    const sel = e.target && e.target.closest ? e.target.closest('select') : null;
-    if (isAccountSelect(sel) && e.touches && e.touches.length) {
-      touchStartY = e.touches[0].clientY;
-      touchMoved = false;
-    }
-  }, { capture: true, passive: true });
-
-  document.addEventListener('touchmove', function(e) {
-    if (e.touches && e.touches.length && Math.abs(e.touches[0].clientY - touchStartY) > 10) {
-      touchMoved = true;
-    }
-  }, { capture: true, passive: true });
-
-  document.addEventListener('touchend', function(e) {
-    const sel = e.target && e.target.closest ? e.target.closest('select') : null;
-    if (isAccountSelect(sel) && !touchMoved) {
-      e.preventDefault();
-      try { sel.blur(); } catch(_) {}
-      window.openLihoAccountPicker(sel);
+    const card = e.target && e.target.closest ? e.target.closest('.tx-card-field') : null;
+    if (card) {
+      const sel = card.querySelector('.liho-acc-select-wrap select');
+      if (isAccountSelect(sel)) {
+        e.preventDefault();
+        e.stopPropagation();
+        window.openLihoAccountPicker(sel);
+      }
     }
   }, true);
 
@@ -51600,13 +51694,7 @@ window.LIHO_ANALYTICS_DATA = {"meta": {"year": 1405, "month": 9, "day": 1, "days
         e.preventDefault();
         e.stopPropagation();
         window.closeLihoAccountPicker();
-        return;
       }
-    }
-    const sel = e.target && e.target.closest ? e.target.closest('select') : null;
-    if (isAccountSelect(sel) && (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
-      e.preventDefault();
-      window.openLihoAccountPicker(sel);
     }
   }, true);
 
