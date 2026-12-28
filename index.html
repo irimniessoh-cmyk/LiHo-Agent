@@ -50918,4 +50918,710 @@ window.LIHO_ANALYTICS_DATA = {"meta": {"year": 1405, "month": 9, "day": 1, "days
   window.addEventListener('resize',alignToolsDrawerBridge,{passive:true});
 })();
 </script>
+<style data-stitch-css-vh="1593942ee1d18b88===
+  .modal-overlay#lihoAccountPickerModal {
+    z-index: 3300;
+    background: rgba(20, 16, 40, 0.44);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    align-items: flex-end !important;
+    justify-content: center !important;
+    padding: 12px !important;
+  }
+  body.dark .modal-overlay#lihoAccountPickerModal {
+    background: rgba(4, 5, 14, 0.72) !important;
+  }
+  #lihoAccountPickerModal .liho-acc-picker-sheet {
+    width: min(100%, 420px);
+    max-height: min(80vh, 620px);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px 14px calc(16px + env(safe-area-inset-bottom)) !important;
+    border-radius: 26px !important;
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    background: linear-gradient(165deg, rgba(255, 255, 255, 0.97), rgba(246, 243, 255, 0.96));
+    box-shadow: 0 24px 60px rgba(24, 16, 56, 0.28);
+    animation: lihoAccPickerIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+    margin: auto 0 0 0 !important;
+    overflow: hidden;
+  }
+  body.dark #lihoAccountPickerModal .liho-acc-picker-sheet {
+    border-color: rgba(255, 255, 255, 0.12);
+    background: linear-gradient(165deg, rgba(31, 27, 49, 0.98), rgba(20, 18, 34, 0.98));
+    box-shadow: 0 26px 64px rgba(0, 0, 0, 0.58);
+  }
+  @keyframes lihoAccPickerIn {
+    from { opacity: 0; transform: translateY(18px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .liho-acc-picker-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 2px 2px 4px;
+  }
+  .liho-acc-picker-head h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 850;
+    color: var(--text);
+  }
+  .liho-acc-picker-close {
+    width: 34px;
+    height: 34px;
+    border-radius: 12px;
+    border: 1px solid rgba(120, 100, 180, 0.16);
+    background: rgba(120, 100, 180, 0.08);
+    color: var(--text);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    flex: 0 0 34px;
+  }
+  body.dark .liho-acc-picker-close {
+    border-color: rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.07);
+  }
+  .liho-acc-picker-close svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.1;
+    stroke-linecap: round;
+  }
+  .liho-acc-picker-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow-y: auto;
+    padding: 2px 1px 4px;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  .liho-acc-pick-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 10px 12px;
+    border-radius: 18px;
+    border: 1px solid rgba(120, 100, 180, 0.14);
+    background: rgba(255, 255, 255, 0.84);
+    box-shadow: 0 4px 12px rgba(40, 28, 86, 0.04);
+    color: var(--text);
+    font-family: inherit;
+    text-align: right;
+    cursor: pointer;
+    transition: transform 0.14s ease, border-color 0.16s ease, background 0.16s ease;
+  }
+  .liho-acc-pick-item:active {
+    transform: scale(0.985);
+  }
+  body.dark .liho-acc-pick-item {
+    border-color: rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.05);
+    box-shadow: none;
+  }
+  .liho-acc-pick-item.is-selected {
+    border-color: var(--theme-accent, #7252df);
+    background: color-mix(in srgb, var(--theme-accent, #7252df) 10%, rgba(255, 255, 255, 0.92));
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--theme-accent, #7252df) 16%, transparent);
+  }
+  body.dark .liho-acc-pick-item.is-selected {
+    background: color-mix(in srgb, var(--theme-accent, #7252df) 22%, rgba(34, 29, 55, 0.92));
+  }
+  .liho-acc-pick-ico {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    background: rgba(120, 100, 180, 0.08);
+    color: var(--theme-accent, #7252df);
+    overflow: hidden;
+  }
+  body.dark .liho-acc-pick-ico {
+    background: rgba(255, 255, 255, 0.08);
+  }
+  .liho-acc-pick-ico .account-bank-logo {
+    width: 34px;
+    height: 34px;
+    padding: 3px;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 2px 6px rgba(20, 15, 45, 0.12);
+    object-fit: contain;
+  }
+  .liho-acc-pick-ico .digital-account-logo {
+    width: 32px;
+    height: 32px;
+  }
+  .liho-acc-pick-ico svg {
+    width: 21px;
+    height: 21px;
+  }
+  .liho-acc-pick-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .liho-acc-pick-name {
+    font-size: 13.5px;
+    font-weight: 850;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .liho-acc-pick-sub {
+    font-size: 11px;
+    font-weight: 650;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .liho-acc-pick-end {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 3px;
+    flex: 0 0 auto;
+  }
+  .liho-acc-pick-bal {
+    font-size: 12.5px;
+    font-weight: 850;
+    color: var(--text);
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+  .liho-acc-pick-unit {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .liho-acc-pick-check {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--theme-accent, #7252df);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    flex: 0 0 20px;
+  }
+  .liho-acc-pick-check svg {
+    width: 12px;
+    height: 12px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .liho-acc-picker-empty {
+    padding: 20px 12px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12.5px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+  }
+  .tx-field-ico .account-bank-logo {
+    width: 24px;
+    height: 24px;
+    padding: 2px;
+    border-radius: 7px;
+    background: #fff;
+    object-fit: contain;
+    box-shadow: 0 1px 4px rgba(20, 15, 45, 0.12);
+  }
+">
+  .modal-overlay#lihoAccountPickerModal {
+    z-index: 3300;
+    background: rgba(20, 16, 40, 0.44);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    align-items: flex-end !important;
+    justify-content: center !important;
+    padding: 12px !important;
+  }
+  body.dark .modal-overlay#lihoAccountPickerModal {
+    background: rgba(4, 5, 14, 0.72) !important;
+  }
+  #lihoAccountPickerModal .liho-acc-picker-sheet {
+    width: min(100%, 420px);
+    max-height: min(707px, 620px);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px 14px calc(16px + env(safe-area-inset-bottom)) !important;
+    border-radius: 26px !important;
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    background: linear-gradient(165deg, rgba(255, 255, 255, 0.97), rgba(246, 243, 255, 0.96));
+    box-shadow: 0 24px 60px rgba(24, 16, 56, 0.28);
+    animation: lihoAccPickerIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+    margin: auto 0 0 0 !important;
+    overflow: hidden;
+  }
+  body.dark #lihoAccountPickerModal .liho-acc-picker-sheet {
+    border-color: rgba(255, 255, 255, 0.12);
+    background: linear-gradient(165deg, rgba(31, 27, 49, 0.98), rgba(20, 18, 34, 0.98));
+    box-shadow: 0 26px 64px rgba(0, 0, 0, 0.58);
+  }
+  @keyframes lihoAccPickerIn {
+    from { opacity: 0; transform: translateY(18px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .liho-acc-picker-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 2px 2px 4px;
+  }
+  .liho-acc-picker-head h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 850;
+    color: var(--text);
+  }
+  .liho-acc-picker-close {
+    width: 34px;
+    height: 34px;
+    border-radius: 12px;
+    border: 1px solid rgba(120, 100, 180, 0.16);
+    background: rgba(120, 100, 180, 0.08);
+    color: var(--text);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    flex: 0 0 34px;
+  }
+  body.dark .liho-acc-picker-close {
+    border-color: rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.07);
+  }
+  .liho-acc-picker-close svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.1;
+    stroke-linecap: round;
+  }
+  .liho-acc-picker-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow-y: auto;
+    padding: 2px 1px 4px;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  .liho-acc-pick-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 10px 12px;
+    border-radius: 18px;
+    border: 1px solid rgba(120, 100, 180, 0.14);
+    background: rgba(255, 255, 255, 0.84);
+    box-shadow: 0 4px 12px rgba(40, 28, 86, 0.04);
+    color: var(--text);
+    font-family: inherit;
+    text-align: right;
+    cursor: pointer;
+    transition: transform 0.14s ease, border-color 0.16s ease, background 0.16s ease;
+  }
+  .liho-acc-pick-item:active {
+    transform: scale(0.985);
+  }
+  body.dark .liho-acc-pick-item {
+    border-color: rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.05);
+    box-shadow: none;
+  }
+  .liho-acc-pick-item.is-selected {
+    border-color: var(--theme-accent, #7252df);
+    background: color-mix(in srgb, var(--theme-accent, #7252df) 10%, rgba(255, 255, 255, 0.92));
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--theme-accent, #7252df) 16%, transparent);
+  }
+  body.dark .liho-acc-pick-item.is-selected {
+    background: color-mix(in srgb, var(--theme-accent, #7252df) 22%, rgba(34, 29, 55, 0.92));
+  }
+  .liho-acc-pick-ico {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    background: rgba(120, 100, 180, 0.08);
+    color: var(--theme-accent, #7252df);
+    overflow: hidden;
+  }
+  body.dark .liho-acc-pick-ico {
+    background: rgba(255, 255, 255, 0.08);
+  }
+  .liho-acc-pick-ico .account-bank-logo {
+    width: 34px;
+    height: 34px;
+    padding: 3px;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 2px 6px rgba(20, 15, 45, 0.12);
+    object-fit: contain;
+  }
+  .liho-acc-pick-ico .digital-account-logo {
+    width: 32px;
+    height: 32px;
+  }
+  .liho-acc-pick-ico svg {
+    width: 21px;
+    height: 21px;
+  }
+  .liho-acc-pick-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .liho-acc-pick-name {
+    font-size: 13.5px;
+    font-weight: 850;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .liho-acc-pick-sub {
+    font-size: 11px;
+    font-weight: 650;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .liho-acc-pick-end {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 3px;
+    flex: 0 0 auto;
+  }
+  .liho-acc-pick-bal {
+    font-size: 12.5px;
+    font-weight: 850;
+    color: var(--text);
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+  .liho-acc-pick-unit {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .liho-acc-pick-check {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--theme-accent, #7252df);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    flex: 0 0 20px;
+  }
+  .liho-acc-pick-check svg {
+    width: 12px;
+    height: 12px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .liho-acc-picker-empty {
+    padding: 20px 12px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12.5px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+  }
+  .tx-field-ico .account-bank-logo {
+    width: 24px;
+    height: 24px;
+    padding: 2px;
+    border-radius: 7px;
+    background: #fff;
+    object-fit: contain;
+    box-shadow: 0 1px 4px rgba(20, 15, 45, 0.12);
+  }
+</style>
+<div class="modal-overlay" id="lihoAccountPickerModal" onclick="if(event.target===this)window.closeLihoAccountPicker()">
+  <div class="modal liho-acc-picker-sheet" onclick="event.stopPropagation()" role="dialog" aria-modal="true" aria-labelledby="lihoAccPickerTitle">
+    <div class="tx-sheet-handle" aria-hidden="true"></div>
+    <div class="liho-acc-picker-head">
+      <h3 id="lihoAccPickerTitle">انتخاب حساب</h3>
+      <button type="button" class="liho-acc-picker-close" aria-label="بستن" onclick="window.closeLihoAccountPicker()">
+        <svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+      </button>
+    </div>
+    <div class="liho-acc-picker-list" id="lihoAccPickerList"></div>
+  </div>
+</div>
+<script>
+(function(){
+  const ACCOUNT_SELECT_IDS = new Set([
+    'txAccount',
+    'trFrom',
+    'trTo',
+    'smsAccount',
+    'recAccount',
+    'goalAccount',
+    'instAccount',
+    'payInstAccountSelect',
+    'txAccountFilter',
+    'cryptoTradeAssetAccount',
+    'cryptoTradeUsdtAccount'
+  ]);
+
+  let activeTargetSelect = null;
+  let lastOpenStamp = 0;
+  let touchStartY = 0;
+  let touchMoved = false;
+
+  const DEFAULT_FIELD_ICO_SVG = '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="M3 10h18M7 15h4"></path></svg>';
+
+  function isAccountSelect(el) {
+    return !!(el && el.tagName === 'SELECT' && ACCOUNT_SELECT_IDS.has(el.id));
+  }
+
+  function resolvePickerTitle(selectEl) {
+    const id = selectEl.id;
+    if (id === 'trFrom') return 'انتخاب حساب مبدأ';
+    if (id === 'trTo') return 'انتخاب حساب مقصد';
+    if (id === 'txAccountFilter') return 'فیلتر بر اساس حساب';
+    if (id === 'cryptoTradeAssetAccount') return 'انتخاب کیف دارایی';
+    if (id === 'cryptoTradeUsdtAccount') return 'انتخاب کیف USDT';
+    const field = selectEl.closest('.tx-card-field, .field');
+    const lbl = field ? field.querySelector('label') : null;
+    const txt = lbl ? lbl.textContent.trim() : '';
+    if (txt && txt.length <= 28) return 'انتخاب ' + txt;
+    return 'انتخاب حساب';
+  }
+
+  function syncFieldIconForSelect(selectEl) {
+    if (!isAccountSelect(selectEl)) return;
+    const card = selectEl.closest('.tx-card-field');
+    if (!card) return;
+    const ico = card.querySelector('.tx-field-ico');
+    if (!ico) return;
+    const val = selectEl.value;
+    const acc = (val && typeof accById === 'function') ? accById(Number(val)) : null;
+    if (acc && typeof accountIconHTML === 'function') {
+      ico.innerHTML = accountIconHTML(acc);
+    } else {
+      ico.innerHTML = DEFAULT_FIELD_ICO_SVG;
+    }
+  }
+
+  function syncAllAccountFieldIcons() {
+    ACCOUNT_SELECT_IDS.forEach(function(id) {
+      const el = document.getElementById(id);
+      if (el) syncFieldIconForSelect(el);
+    });
+  }
+
+  window.closeLihoAccountPicker = function() {
+    const modal = document.getElementById('lihoAccountPickerModal');
+    if (!modal) return;
+    if (typeof closeModal === 'function') closeModal('lihoAccountPickerModal');
+    else modal.classList.remove('open');
+    activeTargetSelect = null;
+  };
+
+  window.openLihoAccountPicker = function(selectEl) {
+    if (!isAccountSelect(selectEl)) return;
+    const now = Date.now();
+    if (now - lastOpenStamp < 220) return;
+    lastOpenStamp = now;
+
+    activeTargetSelect = selectEl;
+    const modal = document.getElementById('lihoAccountPickerModal');
+    const titleEl = document.getElementById('lihoAccPickerTitle');
+    const listEl = document.getElementById('lihoAccPickerList');
+    if (!modal || !listEl) return;
+
+    if (titleEl) titleEl.textContent = resolvePickerTitle(selectEl);
+
+    const options = Array.from(selectEl.options || []);
+    const currentVal = String(selectEl.value ?? '');
+    const isPrivacy = typeof masked === 'function' ? masked() : false;
+
+    const rowsHtml = [];
+    let accountCount = 0;
+
+    options.forEach(function(opt) {
+      const val = String(opt.value ?? '');
+      const selected = val === currentVal;
+      const numId = Number(val);
+      const acc = (val !== '' && Number.isFinite(numId) && typeof accById === 'function') ? accById(numId) : null;
+
+      if (acc) {
+        accountCount++;
+        const bank = typeof bankForAccount === 'function' ? bankForAccount(acc) : null;
+        const iconHtml = typeof accountIconHTML === 'function' ? accountIconHTML(acc) : DEFAULT_FIELD_ICO_SVG;
+        const typeLbl = typeof accountTypeLabel === 'function' ? accountTypeLabel(acc.type) : '';
+        const last4 = acc.last4 ? String(acc.last4).slice(-4) : (acc.cardNumber ? String(acc.cardNumber).replace(/\D/g, '').slice(-4) : '');
+        const subParts = [];
+        if (bank && bank.fa) subParts.push(bank.fa);
+        if (typeLbl && (!bank || typeLbl !== bank.fa)) subParts.push(typeLbl);
+        if (last4 && (acc.type === 'bank' || acc.type === 'credit')) subParts.push('•••• ' + last4);
+        const subText = subParts.join(' • ') || 'حساب';
+
+        const bal = typeof accountBalance === 'function' ? accountBalance(acc.id) : 0;
+        const balText = isPrivacy ? '••••••' : (typeof formatAccountAmount === 'function' ? formatAccountAmount(bal, acc) : String(bal));
+        const unitText = typeof accountCurrencyLabel === 'function' ? accountCurrencyLabel(acc) : 'تومان';
+        const esc = typeof escapeHtml === 'function' ? escapeHtml : function(s){ return String(s); };
+
+        rowsHtml.push(
+          '<button type="button" class="liho-acc-pick-item' + (selected ? ' is-selected' : '') + '" data-acc-val="' + esc(val) + '">' +
+            '<span class="liho-acc-pick-ico">' + iconHtml + '</span>' +
+            '<span class="liho-acc-pick-info">' +
+              '<span class="liho-acc-pick-name">' + esc(acc.name || 'حساب') + '</span>' +
+              '<span class="liho-acc-pick-sub">' + esc(subText) + '</span>' +
+            '</span>' +
+            '<span class="liho-acc-pick-end">' +
+              '<span class="liho-acc-pick-bal">' + esc(balText) + '</span>' +
+              '<span class="liho-acc-pick-unit">' + esc(unitText) + '</span>' +
+            '</span>' +
+            (selected ? '<span class="liho-acc-pick-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>' : '') +
+          '</button>'
+        );
+      } else {
+        const esc = typeof escapeHtml === 'function' ? escapeHtml : function(s){ return String(s); };
+        const labelText = (opt.textContent || '').trim() || 'انتخاب';
+        rowsHtml.push(
+          '<button type="button" class="liho-acc-pick-item' + (selected ? ' is-selected' : '') + '" data-acc-val="' + esc(val) + '">' +
+            '<span class="liho-acc-pick-ico">' + DEFAULT_FIELD_ICO_SVG + '</span>' +
+            '<span class="liho-acc-pick-info">' +
+              '<span class="liho-acc-pick-name">' + esc(labelText) + '</span>' +
+            '</span>' +
+            (selected ? '<span class="liho-acc-pick-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>' : '') +
+          '</button>'
+        );
+      }
+    });
+
+    if (accountCount === 0 && (!window.state || !state.accounts || !state.accounts.length)) {
+      listEl.innerHTML =
+        '<div class="liho-acc-picker-empty">' +
+          '<span>هنوز هیچ حسابی ثبت نشده است.</span>' +
+          '<button type="button" class="btn-primary" style="width:auto;padding:10px 18px" onclick="window.closeLihoAccountPicker();if(typeof openAccountModal===\'function\')openAccountModal();">افزودن حساب جدید</button>' +
+        '</div>';
+    } else {
+      listEl.innerHTML = rowsHtml.join('');
+    }
+
+    modal.classList.add('open');
+  };
+
+  document.addEventListener('click', function(e) {
+    const item = e.target && e.target.closest ? e.target.closest('#lihoAccPickerList .liho-acc-pick-item') : null;
+    if (item && activeTargetSelect) {
+      const val = item.getAttribute('data-acc-val') ?? '';
+      const target = activeTargetSelect;
+      target.value = val;
+      syncFieldIconForSelect(target);
+      window.closeLihoAccountPicker();
+      target.dispatchEvent(new Event('change', { bubbles: true }));
+      return;
+    }
+
+    const sel = e.target && e.target.closest ? e.target.closest('select') : null;
+    if (isAccountSelect(sel)) {
+      e.preventDefault();
+      e.stopPropagation();
+      try { sel.blur(); } catch(_) {}
+      window.openLihoAccountPicker(sel);
+    }
+  }, true);
+
+  document.addEventListener('mousedown', function(e) {
+    const sel = e.target && e.target.closest ? e.target.closest('select') : null;
+    if (isAccountSelect(sel)) {
+      e.preventDefault();
+      try { sel.blur(); } catch(_) {}
+      window.openLihoAccountPicker(sel);
+    }
+  }, true);
+
+  document.addEventListener('touchstart', function(e) {
+    const sel = e.target && e.target.closest ? e.target.closest('select') : null;
+    if (isAccountSelect(sel) && e.touches && e.touches.length) {
+      touchStartY = e.touches[0].clientY;
+      touchMoved = false;
+    }
+  }, { capture: true, passive: true });
+
+  document.addEventListener('touchmove', function(e) {
+    if (e.touches && e.touches.length && Math.abs(e.touches[0].clientY - touchStartY) > 10) {
+      touchMoved = true;
+    }
+  }, { capture: true, passive: true });
+
+  document.addEventListener('touchend', function(e) {
+    const sel = e.target && e.target.closest ? e.target.closest('select') : null;
+    if (isAccountSelect(sel) && !touchMoved) {
+      e.preventDefault();
+      try { sel.blur(); } catch(_) {}
+      window.openLihoAccountPicker(sel);
+    }
+  }, true);
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      const modal = document.getElementById('lihoAccountPickerModal');
+      if (modal && modal.classList.contains('open')) {
+        e.preventDefault();
+        e.stopPropagation();
+        window.closeLihoAccountPicker();
+        return;
+      }
+    }
+    const sel = e.target && e.target.closest ? e.target.closest('select') : null;
+    if (isAccountSelect(sel) && (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+      e.preventDefault();
+      window.openLihoAccountPicker(sel);
+    }
+  }, true);
+
+  document.addEventListener('change', function(e) {
+    if (isAccountSelect(e.target)) syncFieldIconForSelect(e.target);
+  }, true);
+
+  const modalObserver = new MutationObserver(function() {
+    syncAllAccountFieldIcons();
+  });
+  ['txModal', 'transferModal', 'smsModal', 'recurringModal', 'goalModal', 'installmentModal', 'payInstallmentAccountModal', 'cryptoTradeModal'].forEach(function(id) {
+    const el = document.getElementById(id);
+    if (el) modalObserver.observe(el, { attributes: true, attributeFilter: ['class'] });
+  });
+  syncAllAccountFieldIcons();
+})();
+</script>
 </body></html>
