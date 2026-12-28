@@ -11145,7 +11145,7 @@ html body #view-stats .t1-stage .polar-hub .sa-hub-icon { display: none !importa
 </style>
 <!-- LIHO:V18:CSS:END -->
 <!-- LIHO:STEP6:CSS:START -->
-<style id="lihoStep6Styles" data-stitch-css-vh="3d3a84ae941ea51f===
+<style id="lihoStep6Styles" data-stitch-css-vh="cd3ab182fe19ee25===
 /* ---- prism_materials.css (scoped) ---- */
 #view-stats .t1-stage{
   --prism-v1:#6E4CFF;
@@ -14446,7 +14446,7 @@ body.dark #installmentModal .tx-field-ico { background: color-mix(in srgb, var(-
 #installmentModal .tx-field-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 #installmentModal .tx-field-body label { margin: 0!important; padding: 0!important; font-size: 10.5px!important; font-weight: 750!important; color: var(--muted)!important; display: block; text-align: right; }
 #installmentModal .tx-card-field input[type=&#34;text&#34;],
-#installmentModal .tx-card-field select { width: 100%!important; min-height: 0!important; margin: 0!important; padding: 2px 0!important; border: 0!important; border-radius: 0!important; background: transparent!important; box-shadow: none!important; color: var(--text)!important; font-size: 16px!important; font-weight: 750!important; outline: none!important; }
+#installmentModal .tx-card-field select { width: 100%!important; min-height: 0!important; margin: 0!important; padding: 2px 0!important; border: 0!important; border-radius: 0!important; background: transparent!important; box-shadow: none!important; color: var(--text)!important; font-family: inherit!important; font-size: 16px!important; font-weight: 750!important; outline: none!important; }
 #installmentModal .tx-amount-card { padding: 13px 16px!important; }
 #installmentModal .tx-amount-card .money-field-control { width: 100%; display: flex; align-items: center; gap: 10px; }
 #installmentModal .tx-amount-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
@@ -14691,10 +14691,14 @@ body.dark #view-tasks .cl-add-bar {
 }
 #view-tasks .cl-add-plus {
   width: 34px; height: 34px; border-radius: 50%; flex: 0 0 34px;
-  display: grid; place-items: center;
+  display: flex; align-items: center; justify-content: center;
   background: linear-gradient(135deg, var(--theme-accent, #7C3AED), var(--theme-secondary, #A855F7));
-  color: #fff; font-size: 20px; font-weight: 700; line-height: 1;
+  color: #fff; line-height: 0;
   box-shadow: 0 5px 14px color-mix(in srgb, var(--theme-accent, #7C3AED) 40%, transparent);
+}
+#view-tasks .cl-add-plus svg {
+  width: 17px; height: 17px; display: block;
+  fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round;
 }
 #view-tasks .cl-add-label { flex: 1; font-size: 13.5px; font-weight: 800; color: var(--muted); }
 body.dark #view-tasks .cl-add-label { color: rgba(245, 243, 255, .85); }
@@ -15396,11 +15400,14 @@ body.dark #view-obligations .ob-loan-id .obligation-loan-icon { background: rgba
 /* ===== INSTALLMENT ICON PICKER &amp; BRAND BADGES ===== */
 .inst-icon-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
   max-height: 206px;
   overflow-y: auto;
+  overflow-x: hidden;
   padding: 6px 2px 4px;
+  width: 100%;
+  box-sizing: border-box;
 }
 .inst-icon-opt {
   display: flex;
@@ -15408,6 +15415,8 @@ body.dark #view-obligations .ob-loan-id .obligation-loan-icon { background: rgba
   align-items: center;
   justify-content: center;
   gap: 5px;
+  min-width: 0;
+  width: 100%;
   padding: 8px 4px;
   border-radius: 14px;
   border: 1.5px solid color-mix(in srgb, var(--text) 10%, transparent);
@@ -17226,7 +17235,6 @@ body.liho-perf .lg-tab-glider,
 body.liho-perf .tx-cat-grid button {
   box-shadow: none !important;
 }
-body.liho-perf .ara-nav,
 body.liho-perf #lihoTopbar,
 body.liho-perf .modal-sheet,
 body.liho-perf .liho-quick-pop,
@@ -17234,7 +17242,6 @@ body.liho-perf #quickActionMenu .quick-action-item {
   background: var(--card, #ffffff) !important;
   box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08) !important;
 }
-body.liho-perf.dark .ara-nav,
 body.liho-perf.dark #lihoTopbar,
 body.liho-perf.dark .modal-sheet,
 body.liho-perf.dark .liho-quick-pop,
@@ -17251,14 +17258,24 @@ body.liho-perf .workout-ex-card {
   contain-intrinsic-size: auto 72px;
 }
 /* Neon SVG Icons Mode — Crisp Luminous Line + Shiny Border */
-body.liho-neon-icons svg:not(.liho-hero-orbits):not(.liho-tide-svg):not(.liho-river-svg):not(.liho-arc-svg):not(.t1-orbits):not(.pulse-orbits):not(.orbit-svg):not(.polar-svg):not(.stepped-svg):not(.chart-svg):not(.liho-info-svg):not(.loan-donut):not([width=&#34;0&#34;]):not([width=&#34;120&#34;]):not([style*=&#34;display:none&#34;]):not(.ara-nav svg):not(.bottom-nav svg):not(#lihoTopbar svg):not(.ara-header svg) {
+body.liho-neon-icons svg:not(.liho-hero-orbits):not(.liho-tide-svg):not(.liho-river-svg):not(.liho-arc-svg):not(.t1-orbits):not(.pulse-orbits):not(.orbit-svg):not(.polar-svg):not(.stepped-svg):not(.chart-svg):not(.liho-info-svg):not(.loan-donut):not([width=&#34;0&#34;]):not([width=&#34;120&#34;]):not([style*=&#34;display:none&#34;]):not(.liho-dock-shape):not(.fab-bow):not(#lihoTopbar svg):not(.ara-header svg) {
   filter: saturate(var(--neon-sat, 1.55)) contrast(1.1) brightness(var(--neon-bright, 1.1)) drop-shadow(0 0 var(--neon-glow-sm, 0.9px) currentColor) drop-shadow(0 0 var(--neon-glow, 2.6px) color-mix(in srgb, currentColor var(--neon-glow-alpha, 82%), transparent));
 }
-body.dark.liho-neon-icons svg:not(.liho-hero-orbits):not(.liho-tide-svg):not(.liho-river-svg):not(.liho-arc-svg):not(.t1-orbits):not(.pulse-orbits):not(.orbit-svg):not(.polar-svg):not(.stepped-svg):not(.chart-svg):not(.liho-info-svg):not(.loan-donut):not([width=&#34;0&#34;]):not([width=&#34;120&#34;]):not([style*=&#34;display:none&#34;]):not(.ara-nav svg):not(.bottom-nav svg):not(#lihoTopbar svg):not(.ara-header svg) {
+body.dark.liho-neon-icons svg:not(.liho-hero-orbits):not(.liho-tide-svg):not(.liho-river-svg):not(.liho-arc-svg):not(.t1-orbits):not(.pulse-orbits):not(.orbit-svg):not(.polar-svg):not(.stepped-svg):not(.chart-svg):not(.liho-info-svg):not(.loan-donut):not([width=&#34;0&#34;]):not([width=&#34;120&#34;]):not([style*=&#34;display:none&#34;]):not(.liho-dock-shape):not(.fab-bow):not(#lihoTopbar svg):not(.ara-header svg) {
   filter: saturate(calc(var(--neon-sat, 1.55) + 0.08)) contrast(1.1) brightness(calc(var(--neon-bright, 1.1) + 0.08)) drop-shadow(0 0 var(--neon-glow-sm, 1px) currentColor) drop-shadow(0 0 calc(var(--neon-glow, 2.6px) + 0.6px) color-mix(in srgb, currentColor var(--neon-glow-alpha, 86%), transparent));
 }
-body.liho-neon-icons .ara-nav svg,
-body.liho-neon-icons .bottom-nav svg,
+body.liho-neon-icons .bottom-nav.ara-nav .nav-btn .ni svg,
+body.liho-neon-icons .bottom-nav.ara-nav .liho-fab-icon {
+  stroke-width: var(--neon-stroke, 2.15) !important;
+  filter: saturate(var(--neon-sat, 1.55)) contrast(1.1) brightness(var(--neon-bright, 1.1)) drop-shadow(0 0 var(--neon-glow-sm, 0.9px) currentColor) drop-shadow(0 0 var(--neon-glow, 2.6px) color-mix(in srgb, currentColor var(--neon-glow-alpha, 82%), transparent)) !important;
+}
+body.dark.liho-neon-icons .bottom-nav.ara-nav .nav-btn .ni svg,
+body.dark.liho-neon-icons .bottom-nav.ara-nav .liho-fab-icon {
+  filter: saturate(calc(var(--neon-sat, 1.55) + 0.08)) contrast(1.1) brightness(calc(var(--neon-bright, 1.1) + 0.08)) drop-shadow(0 0 var(--neon-glow-sm, 1px) currentColor) drop-shadow(0 0 calc(var(--neon-glow, 2.6px) + 0.6px) color-mix(in srgb, currentColor var(--neon-glow-alpha, 86%), transparent)) !important;
+}
+body.liho-neon-icons .ara-nav .liho-dock-shape,
+body.liho-neon-icons .bottom-nav .liho-dock-shape,
+body.liho-neon-icons .ara-nav .fab-bow,
 body.liho-neon-icons #lihoTopbar svg,
 body.liho-neon-icons .ara-header svg {
   filter: none !important;
@@ -20940,7 +20957,7 @@ body.dark #installmentModal .tx-field-ico { background: color-mix(in srgb, var(-
 #installmentModal .tx-field-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 #installmentModal .tx-field-body label { margin: 0!important; padding: 0!important; font-size: 10.5px!important; font-weight: 750!important; color: var(--muted)!important; display: block; text-align: right; }
 #installmentModal .tx-card-field input[type="text"],
-#installmentModal .tx-card-field select { width: 100%!important; min-height: 0!important; margin: 0!important; padding: 2px 0!important; border: 0!important; border-radius: 0!important; background: transparent!important; box-shadow: none!important; color: var(--text)!important; font-size: 16px!important; font-weight: 750!important; outline: none!important; }
+#installmentModal .tx-card-field select { width: 100%!important; min-height: 0!important; margin: 0!important; padding: 2px 0!important; border: 0!important; border-radius: 0!important; background: transparent!important; box-shadow: none!important; color: var(--text)!important; font-family: inherit!important; font-size: 16px!important; font-weight: 750!important; outline: none!important; }
 #installmentModal .tx-amount-card { padding: 13px 16px!important; }
 #installmentModal .tx-amount-card .money-field-control { width: 100%; display: flex; align-items: center; gap: 10px; }
 #installmentModal .tx-amount-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
@@ -21185,10 +21202,14 @@ body.dark #view-tasks .cl-add-bar {
 }
 #view-tasks .cl-add-plus {
   width: 34px; height: 34px; border-radius: 50%; flex: 0 0 34px;
-  display: grid; place-items: center;
+  display: flex; align-items: center; justify-content: center;
   background: linear-gradient(135deg, var(--theme-accent, #7C3AED), var(--theme-secondary, #A855F7));
-  color: #fff; font-size: 20px; font-weight: 700; line-height: 1;
+  color: #fff; line-height: 0;
   box-shadow: 0 5px 14px color-mix(in srgb, var(--theme-accent, #7C3AED) 40%, transparent);
+}
+#view-tasks .cl-add-plus svg {
+  width: 17px; height: 17px; display: block;
+  fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round;
 }
 #view-tasks .cl-add-label { flex: 1; font-size: 13.5px; font-weight: 800; color: var(--muted); }
 body.dark #view-tasks .cl-add-label { color: rgba(245, 243, 255, .85); }
@@ -21890,11 +21911,14 @@ body.dark #view-obligations .ob-loan-id .obligation-loan-icon { background: rgba
 /* ===== INSTALLMENT ICON PICKER & BRAND BADGES ===== */
 .inst-icon-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
   max-height: 206px;
   overflow-y: auto;
+  overflow-x: hidden;
   padding: 6px 2px 4px;
+  width: 100%;
+  box-sizing: border-box;
 }
 .inst-icon-opt {
   display: flex;
@@ -21902,6 +21926,8 @@ body.dark #view-obligations .ob-loan-id .obligation-loan-icon { background: rgba
   align-items: center;
   justify-content: center;
   gap: 5px;
+  min-width: 0;
+  width: 100%;
   padding: 8px 4px;
   border-radius: 14px;
   border: 1.5px solid color-mix(in srgb, var(--text) 10%, transparent);
@@ -23720,7 +23746,6 @@ body.liho-perf .lg-tab-glider,
 body.liho-perf .tx-cat-grid button {
   box-shadow: none !important;
 }
-body.liho-perf .ara-nav,
 body.liho-perf #lihoTopbar,
 body.liho-perf .modal-sheet,
 body.liho-perf .liho-quick-pop,
@@ -23728,7 +23753,6 @@ body.liho-perf #quickActionMenu .quick-action-item {
   background: var(--card, #ffffff) !important;
   box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08) !important;
 }
-body.liho-perf.dark .ara-nav,
 body.liho-perf.dark #lihoTopbar,
 body.liho-perf.dark .modal-sheet,
 body.liho-perf.dark .liho-quick-pop,
@@ -23745,14 +23769,24 @@ body.liho-perf .workout-ex-card {
   contain-intrinsic-size: auto 72px;
 }
 /* Neon SVG Icons Mode — Crisp Luminous Line + Shiny Border */
-body.liho-neon-icons svg:not(.liho-hero-orbits):not(.liho-tide-svg):not(.liho-river-svg):not(.liho-arc-svg):not(.t1-orbits):not(.pulse-orbits):not(.orbit-svg):not(.polar-svg):not(.stepped-svg):not(.chart-svg):not(.liho-info-svg):not(.loan-donut):not([width="0"]):not([width="120"]):not([style*="display:none"]):not(.ara-nav svg):not(.bottom-nav svg):not(#lihoTopbar svg):not(.ara-header svg) {
+body.liho-neon-icons svg:not(.liho-hero-orbits):not(.liho-tide-svg):not(.liho-river-svg):not(.liho-arc-svg):not(.t1-orbits):not(.pulse-orbits):not(.orbit-svg):not(.polar-svg):not(.stepped-svg):not(.chart-svg):not(.liho-info-svg):not(.loan-donut):not([width="0"]):not([width="120"]):not([style*="display:none"]):not(.liho-dock-shape):not(.fab-bow):not(#lihoTopbar svg):not(.ara-header svg) {
   filter: saturate(var(--neon-sat, 1.55)) contrast(1.1) brightness(var(--neon-bright, 1.1)) drop-shadow(0 0 var(--neon-glow-sm, 0.9px) currentColor) drop-shadow(0 0 var(--neon-glow, 2.6px) color-mix(in srgb, currentColor var(--neon-glow-alpha, 82%), transparent));
 }
-body.dark.liho-neon-icons svg:not(.liho-hero-orbits):not(.liho-tide-svg):not(.liho-river-svg):not(.liho-arc-svg):not(.t1-orbits):not(.pulse-orbits):not(.orbit-svg):not(.polar-svg):not(.stepped-svg):not(.chart-svg):not(.liho-info-svg):not(.loan-donut):not([width="0"]):not([width="120"]):not([style*="display:none"]):not(.ara-nav svg):not(.bottom-nav svg):not(#lihoTopbar svg):not(.ara-header svg) {
+body.dark.liho-neon-icons svg:not(.liho-hero-orbits):not(.liho-tide-svg):not(.liho-river-svg):not(.liho-arc-svg):not(.t1-orbits):not(.pulse-orbits):not(.orbit-svg):not(.polar-svg):not(.stepped-svg):not(.chart-svg):not(.liho-info-svg):not(.loan-donut):not([width="0"]):not([width="120"]):not([style*="display:none"]):not(.liho-dock-shape):not(.fab-bow):not(#lihoTopbar svg):not(.ara-header svg) {
   filter: saturate(calc(var(--neon-sat, 1.55) + 0.08)) contrast(1.1) brightness(calc(var(--neon-bright, 1.1) + 0.08)) drop-shadow(0 0 var(--neon-glow-sm, 1px) currentColor) drop-shadow(0 0 calc(var(--neon-glow, 2.6px) + 0.6px) color-mix(in srgb, currentColor var(--neon-glow-alpha, 86%), transparent));
 }
-body.liho-neon-icons .ara-nav svg,
-body.liho-neon-icons .bottom-nav svg,
+body.liho-neon-icons .bottom-nav.ara-nav .nav-btn .ni svg,
+body.liho-neon-icons .bottom-nav.ara-nav .liho-fab-icon {
+  stroke-width: var(--neon-stroke, 2.15) !important;
+  filter: saturate(var(--neon-sat, 1.55)) contrast(1.1) brightness(var(--neon-bright, 1.1)) drop-shadow(0 0 var(--neon-glow-sm, 0.9px) currentColor) drop-shadow(0 0 var(--neon-glow, 2.6px) color-mix(in srgb, currentColor var(--neon-glow-alpha, 82%), transparent)) !important;
+}
+body.dark.liho-neon-icons .bottom-nav.ara-nav .nav-btn .ni svg,
+body.dark.liho-neon-icons .bottom-nav.ara-nav .liho-fab-icon {
+  filter: saturate(calc(var(--neon-sat, 1.55) + 0.08)) contrast(1.1) brightness(calc(var(--neon-bright, 1.1) + 0.08)) drop-shadow(0 0 var(--neon-glow-sm, 1px) currentColor) drop-shadow(0 0 calc(var(--neon-glow, 2.6px) + 0.6px) color-mix(in srgb, currentColor var(--neon-glow-alpha, 86%), transparent)) !important;
+}
+body.liho-neon-icons .ara-nav .liho-dock-shape,
+body.liho-neon-icons .bottom-nav .liho-dock-shape,
+body.liho-neon-icons .ara-nav .fab-bow,
 body.liho-neon-icons #lihoTopbar svg,
 body.liho-neon-icons .ara-header svg {
   filter: none !important;
@@ -24191,12 +24225,22 @@ body.dark #lihoToolsDrawer{
   flex-direction:column;
   gap:8px;
   direction:ltr;
-  transform:translate(-8px,14px) scale(.96);
-  transform-origin:bottom left;
-  transition:transform .24s cubic-bezier(.22,1,.36,1);
+  opacity:0;
+  transition:opacity .2s ease;
 }
 #lihoToolsDrawer.is-open .liho-td-shell{
-  transform:translate(0,0) scale(1);
+  opacity:1;
+}
+@media (prefers-reduced-motion:reduce){
+  .liho-td-shell,
+  .liho-td-rail,
+  .liho-td-orb,
+  .liho-td-rail-btn,
+  .liho-td-bridge,
+  .liho-td-panel{
+    transition:none !important;
+    transform:none !important;
+  }
 }
 .liho-td-body{
   display:flex;
@@ -24220,6 +24264,15 @@ body.dark #lihoToolsDrawer{
   box-shadow:0 16px 36px var(--td-shadow);
   position:relative;
   z-index:2;
+  opacity:0;
+  transform:translateY(34px) scaleY(.28) scaleX(.88);
+  transform-origin:bottom center;
+  transition:transform .38s cubic-bezier(.22,1,.36,1),opacity .22s ease;
+  will-change:transform,opacity;
+}
+#lihoToolsDrawer.is-open .liho-td-rail{
+  opacity:1;
+  transform:translateY(0) scaleY(1) scaleX(1);
 }
 .liho-td-orb{
   width:34px;
@@ -24235,6 +24288,13 @@ body.dark #lihoToolsDrawer{
   place-items:center;
   color:#fff;
   flex-shrink:0;
+  opacity:0;
+  transform:translateY(8px) scale(.82);
+  transition:opacity .28s ease .22s,transform .34s cubic-bezier(.22,1,.36,1) .22s;
+}
+#lihoToolsDrawer.is-open .liho-td-orb{
+  opacity:1;
+  transform:translateY(0) scale(1);
 }
 .liho-td-orb.has-photo{
   background:transparent;
@@ -24272,10 +24332,21 @@ body.dark #lihoToolsDrawer{
   display:grid;
   place-items:center;
   cursor:pointer;
-  transition:background .18s,color .18s,transform .15s,box-shadow .18s;
+  opacity:0;
+  transform:translateY(8px) scale(.82);
+  transition:background .18s,color .18s,box-shadow .18s,opacity .26s ease,transform .32s cubic-bezier(.22,1,.36,1);
   position:relative;
   z-index:2;
 }
+#lihoToolsDrawer.is-open .liho-td-rail-btn{
+  opacity:1;
+  transform:translateY(0) scale(1);
+}
+#lihoToolsDrawer.is-open .liho-td-rail > .liho-td-rail-btn{transition-delay:0s,0s,0s,.09s,.09s;}
+#lihoToolsDrawer.is-open .liho-td-rail-items .liho-td-rail-btn:nth-child(4){transition-delay:0s,0s,0s,.12s,.12s;}
+#lihoToolsDrawer.is-open .liho-td-rail-items .liho-td-rail-btn:nth-child(3){transition-delay:0s,0s,0s,.15s,.15s;}
+#lihoToolsDrawer.is-open .liho-td-rail-items .liho-td-rail-btn:nth-child(2){transition-delay:0s,0s,0s,.18s,.18s;}
+#lihoToolsDrawer.is-open .liho-td-rail-items .liho-td-rail-btn:nth-child(1){transition-delay:0s,0s,0s,.20s,.20s;}
 .liho-td-rail-btn svg{
   width:17px;
   height:17px;
@@ -24290,8 +24361,9 @@ body.dark #lihoToolsDrawer{
   color:#fff;
   box-shadow:0 6px 14px var(--td-shadow);
 }
-.liho-td-rail-btn:active{
+#lihoToolsDrawer.is-open .liho-td-rail-btn:active{
   transform:scale(.94);
+  transition-delay:0s;
 }
 .liho-td-bridge{
   position:absolute;
@@ -24301,7 +24373,14 @@ body.dark #lihoToolsDrawer{
   height:52px;
   pointer-events:none;
   z-index:1;
-  transition:top .22s cubic-bezier(.22,1,.36,1),opacity .18s;
+  opacity:0;
+  transform:scaleX(.5);
+  transform-origin:left center;
+  transition:top .22s cubic-bezier(.22,1,.36,1),opacity .24s ease .15s,transform .28s cubic-bezier(.22,1,.36,1) .15s;
+}
+#lihoToolsDrawer.is-open .liho-td-bridge{
+  opacity:1;
+  transform:scaleX(1);
 }
 .liho-td-bridge-fill{
   fill:var(--td-surface);
@@ -24327,6 +24406,15 @@ body.dark #lihoToolsDrawer{
   overscroll-behavior:contain;
   position:relative;
   z-index:2;
+  opacity:0;
+  transform:translateX(-14px) translateY(8px) scale(.97);
+  transform-origin:left center;
+  transition:opacity .3s ease .14s,transform .38s cubic-bezier(.22,1,.36,1) .14s;
+  will-change:transform,opacity;
+}
+#lihoToolsDrawer.is-open .liho-td-panel{
+  opacity:1;
+  transform:translateX(0) translateY(0) scale(1);
 }
 .liho-td-search{
   display:flex;
@@ -24530,6 +24618,82 @@ body.dark #lihoToolsDrawer{
   fill:none;
   stroke:currentColor;
   stroke-width:2.1;
+}
+.view.liho-soft-enter{
+  animation:lihoSoftViewEnter .34s cubic-bezier(.22,1,.36,1) both !important;
+  will-change:transform,opacity;
+}
+.view.liho-soft-exit{
+  animation:lihoSoftViewExit .19s cubic-bezier(.4,0,.2,1) both !important;
+  pointer-events:none;
+  will-change:transform,opacity;
+}
+@keyframes lihoSoftViewEnter{
+  0%{
+    opacity:0;
+    transform:translate3d(0,16px,0) scale(.972);
+  }
+  100%{
+    opacity:1;
+    transform:translate3d(0,0,0) scale(1);
+  }
+}
+@keyframes lihoSoftViewExit{
+  0%{
+    opacity:1;
+    transform:translate3d(0,0,0) scale(1);
+  }
+  100%{
+    opacity:0;
+    transform:translate3d(0,12px,0) scale(.976);
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  .view.liho-soft-enter,
+  .view.liho-soft-exit{
+    animation:none !important;
+    will-change:auto;
+  }
+}
+.liho-back-pair{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+.liho-tool-close-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:32px;
+  height:32px;
+  padding:0;
+  border:1px solid rgba(104,78,174,.13);
+  border-radius:999px;
+  background:rgba(255,255,255,.73);
+  box-shadow:0 4px 12px rgba(60,43,115,.08);
+  color:#5239a0;
+  cursor:pointer;
+  flex:0 0 auto;
+}
+.liho-tool-close-btn[hidden]{
+  display:none !important;
+}
+.liho-tool-close-btn svg{
+  width:15px;
+  height:15px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:2.2;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.liho-tool-close-btn:active{
+  transform:scale(.95);
+}
+body.dark .liho-tool-close-btn{
+  background:rgba(35,31,57,.9);
+  color:#e8defd;
+  border-color:rgba(255,255,255,.13);
 }
 .liho-td-item-ico[style*="--ico-color"],
 .liho-td-rail-btn[style*="--ico-color"]:not(.is-active){
@@ -25247,16 +25411,22 @@ html body.dark #lihoTopbar{
   border-bottom:1px solid rgba(255,255,255,.14)!important;
 }
 html body .bottom-nav.ara-nav{
-  background:color-mix(in srgb,var(--theme-surface,#ffffff) 66%,transparent)!important;
-  backdrop-filter:blur(20px) saturate(1.6)!important;
-  -webkit-backdrop-filter:blur(20px) saturate(1.6)!important;
-  border:1px solid color-mix(in srgb,#ffffff 76%,var(--theme-accent,#7252df) 24%)!important;
-  box-shadow:0 12px 30px -8px rgba(42,28,100,.18),inset 0 1px 0 rgba(255,255,255,.88)!important;
+  background:transparent!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+  border:0!important;
+  box-shadow:none!important;
+  --dock-fill:color-mix(in srgb,var(--theme-surface,#ffffff) 88%,#ffffff);
+  --dock-edge:color-mix(in srgb,#ffffff 76%,var(--theme-accent,#7252df) 24%);
 }
 html body.dark .bottom-nav.ara-nav{
-  background:rgba(18,20,38,.64)!important;
-  border:1px solid rgba(255,255,255,.16)!important;
-  box-shadow:0 14px 32px -8px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.12)!important;
+  background:transparent!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+  border:0!important;
+  box-shadow:none!important;
+  --dock-fill:rgba(24,26,44,.92);
+  --dock-edge:rgba(255,255,255,.14);
 }
 
 /* Sharper & more vivid accents, buttons & amounts */
@@ -25579,7 +25749,7 @@ body.liho-perf.dark .phone .settings-card{
     <div class="global-search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg><input id="globalSearchInput" type="search" autocomplete="off" placeholder="مثلاً قهوه، ۲۵۰۰۰۰، کارت روزمره…" oninput="renderGlobalSearch()"><button type="button" onclick="clearGlobalSearch()" aria-label="پاک‌کردن جست‌وجو">×</button></div>
     <div id="globalSearchResults" class="global-search-results" aria-live="polite"><div class="global-search-empty"><span><svg class="liho-ui-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></span><b>چی رو می‌خوای پیدا کنی؟</b><small>اسم یا بخشی از مبلغ رو بنویس.</small></div></div>
   </div></div>
-  <div class="global-back-row" id="globalBackRow" style="display:none"><button type="button" id="globalBackButton" class="global-back-button" aria-label="بازگشت به صفحهٔ قبل" title="بازگشت" onclick="goBack()"><svg viewBox="0 0 24 24"><path d="M14 5 7 12l7 7M7 12h14"></path></svg><span>بازگشت</span></button><div class="report-export-actions" id="statsReportExportActions" hidden aria-label="خروجی گزارش"><button type="button" onclick="exportExcel()">اکسل</button><button type="button" onclick="exportImage()">تصویر گزارش</button></div></div>
+  <div class="global-back-row" id="globalBackRow" style="display:none"><div class="liho-back-pair"><button type="button" id="globalBackButton" class="global-back-button" aria-label="بازگشت به صفحهٔ قبل" title="بازگشت" onclick="goBack()"><svg viewBox="0 0 24 24"><path d="M14 5 7 12l7 7M7 12h14"></path></svg><span>بازگشت</span></button><button type="button" id="lihoToolCloseBtn" class="liho-tool-close-btn" aria-label="بستن صفحه" title="بستن" hidden onclick="closeOpenedToolPage(event)"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></div><div class="report-export-actions" id="statsReportExportActions" hidden aria-label="خروجی گزارش"><button type="button" onclick="exportExcel()">اکسل</button><button type="button" onclick="exportImage()">تصویر گزارش</button></div></div>
 
   <div class="install-banner"><b><svg class="liho-ui-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"></rect><path d="M11 18h2"></path></svg> نصب روی آیفون:</b> دکمه اشتراک‌گذاری <svg class="liho-ui-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg> در Safari ← «افزودن به صفحه اصلی». مثل یک اپ واقعی کار می‌کند، حتی بدون اینترنت.</div>
 
@@ -27078,7 +27248,7 @@ body.liho-perf.dark .phone .settings-card{
         </div>
 
         <button type="button" class="cl-add-bar" onclick="openTaskModal()">
-          <span class="cl-add-plus" aria-hidden="true">＋</span>
+          <span class="cl-add-plus" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg></span>
           <span class="cl-add-label">افزودن کار جدید …</span>
         </button>
 
@@ -27271,7 +27441,7 @@ body.liho-perf.dark .phone .settings-card{
       </div></section>
       <section class="settings-group" data-settings-section="backup"><div class="settings-group-title"><b>پشتیبان‌گیری و گزارش‌ها</b><small>نسخهٔ پشتیبان بگیر یا گزارش‌ها را ذخیره کن</small></div><div class="card settings-card">
         <div class="settings-row"><div><b><svg class="liho-ui-svg" style="--ico-color:#14b8a6" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-3M9 20v-6M14 20V8M19 20V4"></path></svg> حالت آفلاین (بدون اینترنت)</b><p id="offlineStatus">غیرفعال — برای اجرا و ذخیره بدون اینترنت فعال کنید</p></div><div class="settings-pin-actions" style="align-items:center"><button type="button" class="settings-action" id="offlineSyncNowBtn" onclick="openOfflineSyncModal(true)" hidden>به‌روزرسانی</button><label class="switch"><input type="checkbox" id="offlineModeToggle" onchange="toggleOfflineMode(this.checked)"><span class="track"></span></label></div></div>
-        <div class="settings-row"><div><b><svg class="liho-ui-svg" style="--ico-color:#0284c7" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"></path></svg> پشتیبان خودکار (نسخهٔ داخلی)</b><p id="autoBackupStatus">با هر تغییر، فقط آخرین نسخه در این مرورگر جایگزین می‌شود؛ فایل تازه‌ای در Files ساخته نمی‌شود.</p></div><label class="switch"><input type="checkbox" id="autoBackupToggle" onchange="setAutoBackupEnabled(this.checked)"><span class="track"></span></label></div>
+        <div class="settings-row"><div><b><svg class="liho-ui-svg" style="--ico-color:#0284c7" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"></path></svg> پشتیبان خودکار (پوشهٔ برنامه)</b><p id="autoBackupStatus">با هر تغییر، فایل پشتیبان در پوشهٔ «پشتیبان‌های لیهو» داخل برنامه به‌روز می‌شود.</p></div><div class="settings-pin-actions" style="align-items:center"><button type="button" class="settings-action" onclick="openAutoBackupFolder()">پوشهٔ فایل</button><label class="switch"><input type="checkbox" id="autoBackupToggle" onchange="setAutoBackupEnabled(this.checked)"><span class="track"></span></label></div></div>
         <div class="settings-row"><div><b><svg class="liho-ui-svg" style="--ico-color:#6366f1" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"></path></svg> بازیابی آخرین پشتیبان داخلی</b><p>فقط نسخهٔ همین مرورگر را بازیابی می‌کند؛ برای دستگاه دیگر از فایل JSON استفاده کن.</p></div><button type="button" class="settings-action" onclick="restoreLatestAutoBackup()">بازیابی</button></div>
         <div class="settings-row"><div><b><svg class="liho-ui-svg" style="--ico-color:#8b5cf6" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"></path><path d="M14 2v6h6"></path></svg> پشتیبان JSON دستی</b><p>نام پیشنهادی ثابت: liho-backup.json؛ در صورت پیام، فایل قبلی را جایگزین کن. برای بازیابی در دستگاه دیگر.</p></div><button type="button" class="settings-action" onclick="exportData()">ذخیرهٔ فایل</button></div>
         <div class="settings-row"><div><b><svg class="liho-ui-svg" style="--ico-color:#22c55e" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="12" height="9" rx="2"></rect><path d="M7 11V7a3 3 0 0 1 6 0v4M17 15h4M19 13v4"></path></svg> پشتیبان رمزدار</b><p>فایل پشتیبان با عبارت عبور رمزگذاری می‌شود</p></div><button type="button" class="settings-action" onclick="exportEncryptedData()">ذخیرهٔ امن</button></div>
@@ -29038,10 +29208,10 @@ function load(){
       return true; } }catch(e){}
   state=defaultState(); return false;
 }
-let autoBackupReady=false;const AUTO_BACKUP_PREF_KEY='liho_auto_backup_share_v1';
+let autoBackupReady=false;const AUTO_BACKUP_PREF_KEY='liho_auto_backup_share_v1',AUTO_BACKUP_TARGET_FS_KEY='liho_auto_backup_target_fs_v1';
 function autoBackupEnabled(){return localStorage.getItem(AUTO_BACKUP_PREF_KEY)==='true';}
-function syncAutoBackupControl(){const toggle=document.getElementById('autoBackupToggle');if(toggle)toggle.checked=autoBackupEnabled();}
-function setAutoBackupEnabled(enabled){localStorage.setItem(AUTO_BACKUP_PREF_KEY,enabled?'true':'false');syncAutoBackupControl();if(enabled){toast('پشتیبان خودکار روشن شد؛ هر بار آخرین نسخهٔ داخلی جایگزین می‌شود و فایل تازه نمی‌سازد.');if(autoBackupReady&&currentAccount)autoBackupAfterSave();}else toast('پشتیبان خودکار خاموش شد؛ داده‌های اصلی Liho همچنان ذخیره می‌شوند.');}
+function syncAutoBackupControl(){if(currentAccount)autoBackupReady=true;const toggle=document.getElementById('autoBackupToggle');if(toggle)toggle.checked=autoBackupEnabled();}
+function setAutoBackupEnabled(enabled){localStorage.setItem(AUTO_BACKUP_PREF_KEY,enabled?'true':'false');if(currentAccount)autoBackupReady=true;syncAutoBackupControl();if(enabled){toast('پشتیبان خودکار روشن شد؛ با هر تغییر، آخرین ذخیرهٔ دستی و نسخهٔ داخلی به‌روزرسانی می‌شوند.');if(currentAccount)autoBackupAfterSave();}else toast('پشتیبان خودکار خاموش شد؛ داده‌های اصلی Liho همچنان ذخیره می‌شوند.');}
 function save(){if(currentAccount){const raw=JSON.stringify(state);localStorage.setItem(DATA_PREFIX+currentAccount.id,raw);if(typeof saveOfflineSnapshot==='function')saveOfflineSnapshot(DATA_PREFIX+currentAccount.id,raw);}autoBackupAfterSave();}
 
 let currentCurrencyUnit=localStorage.getItem('liho_currency_unit_v1')==='rial'?'rial':'toman';
@@ -29112,7 +29282,7 @@ function balanceCardPointerMove(){}
 function balanceCardPointerUp(){}
 function balanceCardPointerCancel(){balanceCardGesture=null;}
 
-function formatPlainDigits(el){el.value=latinDigits(el.value).replace(/\D/g,'');}
+function formatPlainDigits(el){const digits=latinDigits(el.value).replace(/\D/g,'');el.value=digits.replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);}
 function formatCardNumber(el){const digits=latinDigits(el.value).replace(/\D/g,'').slice(0,16);el.value=digits.replace(/(\d{4})(?=\d)/g,'$1 ');}
 function setDateValue(id,iso){
   const hidden=document.getElementById(id); if(!hidden)return;
@@ -33761,7 +33931,7 @@ function renderInstallments(){
         </div>
         <div class="ob-loan-ring" aria-label="پیشرفت ${pct} درصد">
           <svg viewBox="0 0 58 58"><circle cx="29" cy="29" r="24" fill="none" stroke="color-mix(in srgb, var(--theme-accent, #7c3aed) 16%, transparent)" stroke-width="5"/><circle cx="29" cy="29" r="24" fill="none" stroke="var(--theme-accent, #7c3aed)" stroke-width="5" stroke-linecap="round" stroke-dasharray="150.8" stroke-dashoffset="${dashOffset}"/></svg>
-          <b>${pct}٪</b>
+          <b>${fmtCount(pct)}٪</b>
         </div>
       </div>
       <div class="ob-loan-stats">
@@ -34367,8 +34537,8 @@ function renderAll(){ renderHeaderTicker(); renderDashboard(); renderTransaction
 const MORE_VIEWS=['budget','goals','reminders','recurring','calendar','categories','settings','profile'];
 let navDropTimeout=null,navDropFrame=null,navDropMotionToken=0,previousNavDropX=null,previousNavDropY=null,navDropAnimation=null;
 let viewHistory=[];
-function goBack(){if(activeInstallmentDetailId!==null){closeInstallmentDetail();return;}const previous=viewHistory.pop()||'dashboard';switchView(previous,true);}
-function updateViewBackButton(name){const row=document.getElementById('globalBackRow'),button=document.getElementById('globalBackButton'),actions=document.getElementById('statsReportExportActions');if(row&&button){const show=name!=='dashboard';row.style.display=show?'flex':'none';row.setAttribute('aria-hidden',String(!show));button.tabIndex=show?0:-1;}if(actions){const showActions=name==='stats';actions.hidden=!showActions;actions.setAttribute('aria-hidden',String(!showActions));actions.querySelectorAll('button').forEach(item=>item.tabIndex=showActions?0:-1);}}
+function goBack(){window.__lihoToolOpenedFromDrawer=false;if(activeInstallmentDetailId!==null){closeInstallmentDetail();return;}const previous=viewHistory.pop()||'dashboard';switchView(previous,true);}
+function updateViewBackButton(name){const row=document.getElementById('globalBackRow'),button=document.getElementById('globalBackButton'),closeBtn=document.getElementById('lihoToolCloseBtn'),actions=document.getElementById('statsReportExportActions');if(name==='dashboard')window.__lihoToolOpenedFromDrawer=false;if(row&&button){const show=name!=='dashboard';row.style.display=show?'flex':'none';row.setAttribute('aria-hidden',String(!show));button.tabIndex=show?0:-1;if(closeBtn){const showClose=show&&Boolean(window.__lihoToolOpenedFromDrawer);closeBtn.hidden=!showClose;closeBtn.tabIndex=showClose?0:-1;}}if(actions){const showActions=name==='stats';actions.hidden=!showActions;actions.setAttribute('aria-hidden',String(!showActions));actions.querySelectorAll('button').forEach(item=>item.tabIndex=showActions?0:-1);}}
 function moveNavDrop(animateMove=true){
   const drop=document.getElementById('navInkDrop'),nav=document.querySelector('.ara-nav'),icon=document.querySelector('.ara-nav .nav-btn.active .ni');
   if(!drop||!nav||!icon){if(drop)drop.classList.remove('is-ready');return;}
@@ -35794,7 +35964,7 @@ function selectInstallmentIcon(id){const inp=document.getElementById('instIcon')
 function autoSuggestInstallmentIcon(text){if(!text||editingInstallmentId!==null)return;const t=text.trim().toLowerCase();const hit=INSTALLMENT_ICONS.find(ic=>ic.keys&&ic.keys.some(k=>t.includes(k)));if(hit)selectInstallmentIcon(hit.id);}
 function renderInstallmentAccountField(selectedId){const sel=document.getElementById('instAccount');if(!sel)return;const opts=state.accounts.length?`<option value="">انتخاب هنگام پرداخت</option>${accountOptions(selectedId||'')}`:'<option value="">ابتدا یک حساب بسازید</option>';sel.innerHTML=opts;if(selectedId!=null&&selectedId!==''&&state.accounts.some(a=>String(a.id)===String(selectedId)))sel.value=String(selectedId);else sel.value='';}
 function openInstallmentModal(){editingInstallmentId=null;document.getElementById('installmentModalTitle').innerHTML='<svg class="liho-ui-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg> ثبت قسط یا وام';document.getElementById('saveInstallmentBtn').innerHTML='ثبت <svg class="liho-ui-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';document.getElementById('instTitle').value='';document.getElementById('instAmount').value='';document.getElementById('instCount').value='';document.getElementById('instPaidCount').value='';document.getElementById('instType').value='bank';if(document.getElementById('instIcon'))document.getElementById('instIcon').value='bank';renderInstallmentIconPicker('bank');renderInstallmentAccountField(state.accounts[0]?.id||'');draftInstallmentOverrides=[];document.getElementById('instOverridesWrap').style.display='none';document.getElementById('instOverrideToggle').textContent='＋ تعیین مبلغ متفاوت برای بعضی قسط‌ها';document.getElementById('instOverrideRows').innerHTML='';clearDateValue('instDate');updateInstallmentPreview();document.getElementById('installmentModal').classList.add('open');}
-function openEditInstallmentModal(id){const inst=state.installments.find(x=>String(x.id)===String(id));if(!inst)return;editingInstallmentId=inst.id;const menu=document.getElementById('loanDetailMenu-'+id);if(menu)menu.style.display='none';document.getElementById('installmentModalTitle').innerHTML='<svg class="liho-ui-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> ویرایش قسط یا وام';document.getElementById('saveInstallmentBtn').innerHTML='ذخیره تغییرات <svg class="liho-ui-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';document.getElementById('instTitle').value=inst.title||'';document.getElementById('instAmount').value=fmt(inst.amount||0);document.getElementById('instCount').value=String(inst.totalCount||'');document.getElementById('instPaidCount').value=String(inst.paidCount||0);document.getElementById('instType').value=inst.type||'bank';const curIcon=inst.icon||(inst.type==='purchase'?'purchase':inst.type==='personal'?'personal':'bank');if(document.getElementById('instIcon'))document.getElementById('instIcon').value=curIcon;renderInstallmentIconPicker(curIcon);renderInstallmentAccountField(inst.accountId??'');draftInstallmentOverrides=Array.isArray(inst.customAmounts)?inst.customAmounts.map(x=>({number:Number(x.number),amount:Number(x.amount)})):[];const wrap=document.getElementById('instOverridesWrap'),toggle=document.getElementById('instOverrideToggle');wrap.style.display=draftInstallmentOverrides.length?'block':'none';toggle.textContent=draftInstallmentOverrides.length?'− بستن مبلغ‌های متفاوت':'＋ تعیین مبلغ متفاوت برای بعضی قسط‌ها';renderInstallmentOverrideRows();setDateValue('instDate',nextInstallmentDate(inst));document.getElementById('installmentModal').classList.add('open');}
+function openEditInstallmentModal(id){const inst=state.installments.find(x=>String(x.id)===String(id));if(!inst)return;editingInstallmentId=inst.id;const menu=document.getElementById('loanDetailMenu-'+id);if(menu)menu.style.display='none';document.getElementById('installmentModalTitle').innerHTML='<svg class="liho-ui-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> ویرایش قسط یا وام';document.getElementById('saveInstallmentBtn').innerHTML='ذخیره تغییرات <svg class="liho-ui-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';document.getElementById('instTitle').value=inst.title||'';document.getElementById('instAmount').value=fmt(inst.amount||0);document.getElementById('instCount').value=inst.totalCount?fmtCount(inst.totalCount):'';document.getElementById('instPaidCount').value=fmtCount(inst.paidCount||0);document.getElementById('instType').value=inst.type||'bank';const curIcon=inst.icon||(inst.type==='purchase'?'purchase':inst.type==='personal'?'personal':'bank');if(document.getElementById('instIcon'))document.getElementById('instIcon').value=curIcon;renderInstallmentIconPicker(curIcon);renderInstallmentAccountField(inst.accountId??'');draftInstallmentOverrides=Array.isArray(inst.customAmounts)?inst.customAmounts.map(x=>({number:Number(x.number),amount:Number(x.amount)})):[];const wrap=document.getElementById('instOverridesWrap'),toggle=document.getElementById('instOverrideToggle');wrap.style.display=draftInstallmentOverrides.length?'block':'none';toggle.textContent=draftInstallmentOverrides.length?'− بستن مبلغ‌های متفاوت':'＋ تعیین مبلغ متفاوت برای بعضی قسط‌ها';renderInstallmentOverrideRows();setDateValue('instDate',nextInstallmentDate(inst));document.getElementById('installmentModal').classList.add('open');}
 function saveInstallment(){const title=document.getElementById('instTitle').value.trim(),amount=readMoney('instAmount'),totalCount=readNum('instCount'),paidCount=readNum('instPaidCount')||0,type=document.getElementById('instType').value,icon=document.getElementById('instIcon')?.value||(type==='purchase'?'purchase':type==='personal'?'personal':'bank'),startDate=document.getElementById('instDate').value,rawAcc=document.getElementById('instAccount')?.value,accountId=rawAcc?Number(rawAcc):null;if(!title||!amount||!totalCount||totalCount<1){toast('⚠️ عنوان، مبلغ هر قسط و تعداد اقساط را کامل کن');return;}if(!startDate){toast('⚠️ موعد قسط بعدی را انتخاب کن');return;}if(paidCount>totalCount){toast('⚠️ تعداد پرداخت‌شده از کل اقساط بیشتر است');return;}const customAmounts=draftInstallmentOverrides.map(x=>({number:Number(x.number),amount:Number(x.amount)||0}));if(customAmounts.some(x=>!Number.isInteger(x.number)||x.number<1||x.number>totalCount||x.amount<=0)||new Set(customAmounts.map(x=>x.number)).size!==customAmounts.length){toast('⚠️ شماره و مبلغ هر قسط متفاوت را بررسی کن');return;}const totalAmount=calculateInstallmentTotal(amount,totalCount,customAmounts),nextDueDate=paidCount<totalCount?startDate:'';if(editingInstallmentId!==null){const inst=state.installments.find(x=>String(x.id)===String(editingInstallmentId));if(!inst){toast('⚠️ این قسط دیگر پیدا نشد');return;}const paymentNumbers=(inst.payments||[]).map(p=>Number(p.number)||0);if(paymentNumbers.some(n=>n>totalCount)){toast('⚠️ تعداد کل نمی‌تواند از شمارهٔ پرداخت ثبت‌شده کمتر باشد');return;}const oldTitle=inst.title;Object.assign(inst,{title,type,icon,totalAmount,amount,totalCount,paidCount,startDate,nextDueDate,nextDueDateMode:'manual',dueDay:jalaliParts(startDate).day,scheduleStartDate:startDate,scheduleStartNumber:paidCount+1,customAmounts,accountId});state.txs.filter(t=>String(t.installmentId)===String(inst.id)).forEach(t=>{t.title='قسط '+title;});save();closeModal('installmentModal');renderInstallments();renderDashboard();renderMonthlyReport();renderHeaderTicker();if(activeInstallmentDetailId!==null)renderInstallmentDetail(activeInstallmentDetailId);editingInstallmentId=null;toast('✅ تغییرات قسط ذخیره شد');return;}state.installments.push({id:uid(),title,type,icon,totalAmount,amount,totalCount,paidCount,startDate,nextDueDate,nextDueDateMode:'entered',dueDay:jalaliParts(startDate).day,scheduleStartDate:startDate,scheduleStartNumber:paidCount+1,customAmounts,accountId});save();closeModal('installmentModal');renderInstallments();renderDashboard();renderMonthlyReport();renderHeaderTicker();toast('💳 تعهد اقساطی ثبت شد');}
 function showInstallmentCelebration(title,number,amount,totalCount=0){const total=Math.max(0,Number(totalCount)||0),paid=Math.min(number,total||number),percent=total?Math.round(paid/total*100):0,isFinal=!!total&&paid>=total,remaining=Math.max(0,total-paid),hues=[337,273,194,47,152,20,220,310],ribbons=Array.from({length:64},(_,i)=>{const left=((i*37+11)%97)+1,hue=hues[(i*5+Math.floor(i/3))%hues.length],delay=(Math.floor(i/8)*.11+(i%4)*.035).toFixed(2),duration=(2.35+(i%5)*.19).toFixed(2),drift=((i%2?1:-1)*(16+(i%7)*7))+'px',rotation=((i%2?1:-1)*(270+(i%6)*115))+'deg',shape=['is-ribbon','is-dot','is-square','is-star'][i%4];return `<i class="pay-success-piece ${shape}" style="left:${left}%;--hue:${hue};--delay:${delay}s;--duration:${duration}s;--drift:${drift};--rot:${rotation}"></i>`;}).join(''),overlay=document.createElement('div'),titleText=isFinal?'تعهدت تسویه شد!':'پرداخت موفق بود!',kicker=isFinal?'<svg class="liho-ui-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v6a4 4 0 0 1-8 0Z"/><path d="M8 6H5a2 2 0 0 0 0 4h3M16 6h3a2 2 0 0 1 0 4h-3M12 14v5M8 20h8"/></svg> یک هدف مالی رو کامل کردی':'<svg class="liho-ui-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5Z"/><path d="m18 15 .8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8Z"/></svg> داری عالی پیش می‌ری',copy=isFinal?`${escapeHtml(title)}   آخرین قسط پرداخت شد؛ این موفقیت مال توئه!`:`${escapeHtml(title)}   قسط ${fmtCount(number)}${total?' از '+fmtCount(total):''} با موفقیت پرداخت شد`,encouragement=isFinal?'این حس خوبِ تموم‌کردن رو نگه دار؛ تو از پسش براومدی.':'هر قسطی که می‌پردازی، یک قدم به آرامش و هدفت نزدیک‌تر می‌شی.';overlay.className='pay-success-overlay';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-label',isFinal?'تبریک بابت تسویه کامل':'تبریک بابت پرداخت قسط');overlay.innerHTML=`${ribbons}<div class="pay-success-ring" aria-hidden="true"></div><section class="pay-success-card"><div class="pay-success-kicker">${kicker}</div><div class="pay-success-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M13 25 20 32 36 15"/><path d="M24 3v5M7 10l4 4m26-4-4 4M4 24h5m30 0h5M8 38l3-3m26 3-3-3"/><circle cx="24" cy="24" r="21" opacity=".24"/></svg></div><b class="pay-success-title">${titleText}</b><small class="pay-success-copy">${copy}</small><div class="pay-reward-amount"><small><svg class="liho-ui-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="10" width="18" height="11" rx="1"/><path d="M2 6h20v4H2zM12 6v15M12 6H8.5a2 2 0 1 1 2-2M12 6h3.5a2 2 0 1 0-2-2"/></svg> مبلغی که امروز پرداخت کردی</small><strong>${fmt(amount)} تومان</strong></div>${total?`<div class="pay-success-progress"><div class="pay-success-progress-head"><span>${isFinal?'مسیرت کامل شد <svg class="liho-ui-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 5-12 7 7Z"/><path d="M14 5l1.5-1.5M18 9l2-.5M16 13l1.5 1.5"/></svg>':'مسیر پرداخت اقساط'}</span><b>${fmtCount(paid)} از ${fmtCount(total)}   ${fmtCount(percent)}٪</b></div><div class="pay-success-progress-track"><div class="pay-success-progress-fill" style="width:${percent}%"></div></div></div>`:''}<div class="pay-success-encouragement"><b>${isFinal?'به خودت افتخار کن! <svg class="liho-ui-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5Z"/><path d="m18 15 .8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8Z"/></svg>':'یک قدم کمتر تا هدفت <svg class="liho-ui-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5Z"/></svg>'}</b><small>${encouragement}${!isFinal&&remaining?`   فقط ${fmtCount(remaining)} قسط دیگه` :''}</small></div><button type="button" class="pay-success-cta">ادامه می‌دم؛ قدم بعدی من <svg class="liho-ui-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5Z"/><path d="m18 15 .8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8Z"/></svg></button><span class="pay-success-hint">هر وقت آماده‌ای، برای ادامه لمس کن</span></section>`;let dismissed=false;const dismiss=()=>{if(dismissed)return;dismissed=true;overlay.classList.add('is-closing');document.removeEventListener('keydown',onKey);setTimeout(()=>overlay.remove(),280);},onKey=e=>{if(e.key==='Escape'||e.key==='Enter'||e.key===' '){e.preventDefault();dismiss();}};overlay.addEventListener('click',dismiss);document.addEventListener('keydown',onKey);document.body.appendChild(overlay);if(navigator.vibrate)navigator.vibrate([35,30,65,30,90]);}
 let pendingPayInstallmentId=null;
@@ -37231,7 +37401,7 @@ function setOfflineStepState(num,badge,done){
   const row=document.getElementById('offlineStep'+num);
   if(!row) return;
   const b=row.querySelector('.offline-step-badge');
-  if(b) b.textContent=badge;
+  if(b) b.innerHTML=badge;
   row.style.background=done?'rgba(16,185,129,.12)':'rgba(148,163,184,.1)';
 }
 function openOfflineSyncModal(runNow){
@@ -37413,10 +37583,10 @@ function updateGreeting(){const now=dateObj(todayStr()),date=document.getElement
 
 function backupSnapshot(){return {...state,backupVersion:2,backupCreatedAt:new Date().toISOString(),appName:'Liho'};}
 function downloadBackup(blob,filename){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);}
-async function saveBackupFile(blob,filename){
+async function saveBackupFile(blob,filename,opts){
   const baseType=(blob.type||'application/octet-stream').split(';')[0],file=new File([blob],filename,{type:baseType});
   if(window.showSaveFilePicker){
-    try{const ext=filename.split('.').pop(),handle=await window.showSaveFilePicker({suggestedName:filename,types:[{description:'فایل Liho',accept:{[baseType]:['.'+ext]}}]}),writable=await handle.createWritable();await writable.write(file);await writable.close();return 'saved';}
+    try{const ext=filename.split('.').pop(),handle=await window.showSaveFilePicker({suggestedName:filename,types:[{description:'فایل Liho',accept:{[baseType]:['.'+ext]}}]}),writable=await handle.createWritable();await writable.write(file);await writable.close();if(opts?.rememberAutoBackupHandle)persistAutoBackupFileHandle(handle).catch(()=>{});return 'saved';}
     catch(err){if(err?.name==='AbortError')return 'cancelled';if(err?.name==='NotAllowedError')return 'needs-gesture';}
   }
   if(navigator.share){
@@ -37430,13 +37600,70 @@ async function saveBackupFile(blob,filename){
 }
 
 const AUTO_BACKUP_DB_NAME='liho-auto-backup-v1',AUTO_BACKUP_STORE='snapshots';let autoBackupWriteChain=Promise.resolve();
-function persistLatestAutoBackup(snapshot){return new Promise((resolve,reject)=>{if(!window.indexedDB){try{localStorage.setItem('liho_auto_backup_latest_v1',JSON.stringify(snapshot));resolve();}catch(error){reject(error);}return;}const request=indexedDB.open(AUTO_BACKUP_DB_NAME,1);request.onupgradeneeded=()=>{const db=request.result;if(!db.objectStoreNames.contains(AUTO_BACKUP_STORE))db.createObjectStore(AUTO_BACKUP_STORE);};request.onerror=()=>reject(request.error||Error('Backup database unavailable'));request.onsuccess=()=>{const db=request.result;let tx;try{tx=db.transaction(AUTO_BACKUP_STORE,'readwrite');tx.objectStore(AUTO_BACKUP_STORE).put(snapshot,'latest');}catch(error){db.close();reject(error);return;}tx.oncomplete=()=>{db.close();resolve();};tx.onerror=()=>{const error=tx.error||Error('Backup write failed');db.close();reject(error);};tx.onabort=()=>{const error=tx.error||Error('Backup write aborted');db.close();reject(error);};};});}
-function autoBackupAfterSave(){if(!autoBackupReady||!currentAccount||!autoBackupEnabled())return;const latest=backupSnapshot();autoBackupWriteChain=autoBackupWriteChain.catch(()=>{}).then(()=>persistLatestAutoBackup(latest)).then(()=>{const status=document.getElementById('autoBackupStatus');if(status)status.textContent=`آخرین نسخهٔ خودکار جایگزین شد   ${faDateWeekdayFirst(todayStr())}`;}).catch(()=>{try{localStorage.setItem('liho_auto_backup_latest_v1',JSON.stringify(latest));const status=document.getElementById('autoBackupStatus');if(status)status.textContent='آخرین نسخه در فضای داخلی مرورگر جایگزین شد.';}catch(error){toast('⚠️ پشتیبان داخلی به‌روز نشد؛ از «پشتیبان JSON دستی» خروجی بگیر.');}});}
+function persistAutoBackupRecord(key,value){return new Promise((resolve,reject)=>{if(!window.indexedDB){reject(Error('IndexedDB unavailable'));return;}const request=indexedDB.open(AUTO_BACKUP_DB_NAME,1);request.onupgradeneeded=()=>{const db=request.result;if(!db.objectStoreNames.contains(AUTO_BACKUP_STORE))db.createObjectStore(AUTO_BACKUP_STORE);};request.onerror=()=>reject(request.error||Error('Backup database unavailable'));request.onsuccess=()=>{const db=request.result;let tx;try{tx=db.transaction(AUTO_BACKUP_STORE,'readwrite');tx.objectStore(AUTO_BACKUP_STORE).put(value,key);}catch(error){db.close();reject(error);return;}tx.oncomplete=()=>{db.close();resolve();};tx.onerror=()=>{const error=tx.error||Error('Backup write failed');db.close();reject(error);};tx.onabort=()=>{const error=tx.error||Error('Backup write aborted');db.close();reject(error);};};});}
+function readAutoBackupRecord(key){return new Promise((resolve)=>{if(!window.indexedDB){resolve(null);return;}try{const request=indexedDB.open(AUTO_BACKUP_DB_NAME,1);request.onupgradeneeded=()=>{if(!request.result.objectStoreNames.contains(AUTO_BACKUP_STORE))request.result.createObjectStore(AUTO_BACKUP_STORE);};request.onerror=()=>resolve(null);request.onsuccess=()=>{const db=request.result;try{const tx=db.transaction(AUTO_BACKUP_STORE,'readonly');const get=tx.objectStore(AUTO_BACKUP_STORE).get(key);get.onsuccess=()=>{const v=get.result||null;db.close();resolve(v);};get.onerror=()=>{db.close();resolve(null);};}catch(_){db.close();resolve(null);}};}catch(_){resolve(null);}});}
+function persistAutoBackupFileHandle(handle){return persistAutoBackupRecord('fileHandle',handle);}
+function readAutoBackupFileHandle(){return readAutoBackupRecord('fileHandle');}
+function persistLatestAutoBackup(snapshot){if(!window.indexedDB){try{localStorage.setItem('liho_auto_backup_latest_v1',JSON.stringify(snapshot));return Promise.resolve();}catch(error){return Promise.reject(error);}}return persistAutoBackupRecord('latest',snapshot);}
+async function syncAutoBackupToManualTarget(rawJson){
+  let linkedFsName='',linkedDiskName='';
+  try{
+    const store=fsLoad();
+    const nowIso=new Date().toISOString();
+    let targetId=localStorage.getItem(AUTO_BACKUP_TARGET_FS_KEY)||'';
+    let idx=targetId?store.items.findIndex(x=>x.id===targetId&&x.type==='file'):-1;
+    if(idx<0){
+      const plainJsonFiles=store.items.filter(x=>x.type==='file'&&/\.json$/i.test(x.name||'')&&!String(x.content||'').includes('"encryption":"AES-GCM"'));
+      const preferred=plainJsonFiles.find(x=>x.parentId==='fs_default_backups'&&x.name==='liho-backup.json')||plainJsonFiles.find(x=>x.name==='liho-backup.json')||plainJsonFiles[0];
+      if(preferred){idx=store.items.findIndex(x=>x.id===preferred.id);if(idx>=0)try{localStorage.setItem(AUTO_BACKUP_TARGET_FS_KEY,preferred.id);}catch(_){}}
+    }
+    if(idx<0){
+      if(!store.items.some(x=>x.id==='fs_default_backups'&&x.type==='folder')){
+        store.items.unshift({id:'fs_default_backups',type:'folder',name:'پشتیبان‌های لیهو',parentId:null,createdAt:nowIso});
+      }
+      const autoEntry={id:'fs_auto_backup_default',type:'file',name:'liho-backup.json',parentId:'fs_default_backups',content:rawJson,size:new Blob([rawJson]).size,mime:'application/json',createdAt:nowIso,updatedAt:nowIso};
+      store.items.unshift(autoEntry);
+      idx=0;
+      try{localStorage.setItem(AUTO_BACKUP_TARGET_FS_KEY,autoEntry.id);}catch(_){}
+    }else{
+      store.items[idx]={...store.items[idx],content:rawJson,size:new Blob([rawJson]).size,mime:'application/json',createdAt:store.items[idx].createdAt||nowIso,updatedAt:nowIso};
+    }
+    fsSaveStore(store);
+    if(document.getElementById('fileSpaceModal')?.classList.contains('open'))renderFileSpace();
+    linkedFsName=store.items[idx]?.name||'liho-backup.json';
+  }catch(_){}
+  try{
+    const handle=await readAutoBackupFileHandle();
+    if(handle&&typeof handle.queryPermission==='function'){
+      const perm=await handle.queryPermission({mode:'readwrite'});
+      if(perm==='granted'){
+        const writable=await handle.createWritable();
+        await writable.write(rawJson);
+        await writable.close();
+        linkedDiskName=handle.name||'فایل دستگاه';
+      }
+    }
+  }catch(_){}
+  return {linkedFsName,linkedDiskName};
+}
+function autoBackupAfterSave(){if(!autoBackupReady||!currentAccount||!autoBackupEnabled())return;const latest=backupSnapshot(),rawJson=JSON.stringify(latest,null,2);autoBackupWriteChain=autoBackupWriteChain.catch(()=>{}).then(async()=>{let usedLocal=false;try{await persistLatestAutoBackup(latest);}catch(_){localStorage.setItem('liho_auto_backup_latest_v1',JSON.stringify(latest));usedLocal=true;}const {linkedFsName,linkedDiskName}=await syncAutoBackupToManualTarget(rawJson);const status=document.getElementById('autoBackupStatus');if(status){const target=linkedFsName||(linkedDiskName||'liho-backup.json');status.textContent=linkedFsName?`در پوشهٔ برنامه ← «${target}» به‌روز شد   ${faDateWeekdayFirst(todayStr())}`:(usedLocal?'آخرین نسخه در فضای داخلی مرورگر جایگزین شد.':`آخرین نسخهٔ خودکار جایگزین شد   ${faDateWeekdayFirst(todayStr())}`);}}).catch(()=>{try{localStorage.setItem('liho_auto_backup_latest_v1',JSON.stringify(latest));const status=document.getElementById('autoBackupStatus');if(status)status.textContent='آخرین نسخه در فضای داخلی مرورگر جایگزین شد.';}catch(error){toast('⚠️ پشتیبان داخلی به‌روز نشد؛ از «پشتیبان JSON دستی» خروجی بگیر.');}});}
+async function openAutoBackupFolder(){
+  if(autoBackupEnabled()&&currentAccount){
+    autoBackupReady=true;
+    autoBackupAfterSave();
+    try{await autoBackupWriteChain;}catch(_){}
+  }
+  const store=fsLoad();
+  const targetId=localStorage.getItem(AUTO_BACKUP_TARGET_FS_KEY)||'';
+  const targetFile=targetId?store.items.find(x=>x.id===targetId&&x.type==='file'):null;
+  const folderId=targetFile?(targetFile.parentId||null):(store.items.some(x=>x.id==='fs_default_backups'&&x.type==='folder')?'fs_default_backups':null);
+  openFileSpaceLoad(folderId);
+}
 function readLatestAutoBackup(){return new Promise((resolve,reject)=>{try{const fallback=()=>{try{const raw=localStorage.getItem('liho_auto_backup_latest_v1');resolve(raw?JSON.parse(raw):null);}catch(error){reject(error);}};if(!window.indexedDB){fallback();return;}const request=indexedDB.open(AUTO_BACKUP_DB_NAME,1);request.onupgradeneeded=()=>{if(!request.result.objectStoreNames.contains(AUTO_BACKUP_STORE))request.result.createObjectStore(AUTO_BACKUP_STORE);};request.onerror=()=>fallback();request.onsuccess=()=>{const db=request.result;let tx;try{tx=db.transaction(AUTO_BACKUP_STORE,'readonly');const get=tx.objectStore(AUTO_BACKUP_STORE).get('latest');get.onsuccess=()=>{const value=get.result;db.close();if(value)resolve(value);else fallback();};get.onerror=()=>{db.close();fallback();};}catch(error){db.close();fallback();}};}catch(error){reject(error);}});}
 async function restoreLatestAutoBackup(){try{await autoBackupWriteChain;const data=await readLatestAutoBackup();if(!data||!Array.isArray(data.txs)||!Array.isArray(data.accounts)){toast('هنوز نسخهٔ پشتیبان داخلی‌ای وجود ندارد.');return;}if(!await window.lihoConfirm(`آخرین نسخهٔ داخلی مربوط به ${data.backupCreatedAt||'زمان نامشخص'} است و داده‌های فعلی را جایگزین می‌کند. ادامه می‌دهی؟`))return;const clean={...data};delete clean.backupVersion;delete clean.backupCreatedAt;delete clean.appName;state=Object.assign(defaultState(),clean);for(const key of ['accounts','txs','people','debts','cheques','installments','reminders','tasks','customCats','recurring','quickTemplates'])if(!Array.isArray(state[key]))state[key]=[];state.debts.forEach(d=>{if(!Array.isArray(d.payments))d.payments=[];});normalizeCustomCategoryColors();if(typeof lihoMigrateCategoryIcons==='function')lihoMigrateCategoryIcons(state);save();renderAll();updateGreeting();toast('✅ آخرین پشتیبان داخلی بازیابی شد');}catch(error){toast('بازیابی پشتیبان داخلی ناموفق بود؛ فایل JSON دستی را امتحان کن.');}}
 
 const FILE_SPACE_KEY='liho_file_space_v1';
-let fsPendingBlob=null,fsPendingName='liho-backup.json',fsPendingText='',fsCurrentFolderId=null,fsMode='save';
+let fsPendingBlob=null,fsPendingName='liho-backup.json',fsPendingText='',fsPendingIsEncrypted=false,fsCurrentFolderId=null,fsMode='save';
 function fsEsc(s){return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function fsLoad(){
   try{
@@ -37504,7 +37731,7 @@ function renderFileSpace(){
     return `<div class="fs-item is-folder" onclick="fsOpenFolder('${fsEsc(f.id)}')"><div class="fs-item-ico"><svg class="liho-ui-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg></div><div class="fs-item-main"><b>${fsEsc(f.name)}</b><small>${fmtCount(count)} مورد</small></div><div class="fs-item-actions" onclick="event.stopPropagation()"><button type="button" class="fs-mini-btn danger" onclick="fsDeleteItem('${fsEsc(f.id)}')">حذف</button></div></div>`;
   }).join('');
   const fileHtml=files.map(f=>{
-    const dt=f.createdAt?faDateShort(String(f.createdAt).slice(0,10)):'';
+    const dt=(f.updatedAt||f.createdAt)?faDateShort(String(f.updatedAt||f.createdAt).slice(0,10)):'';
     return `<div class="fs-item is-file"><div class="fs-item-ico"><svg class="liho-ui-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div><div class="fs-item-main"><b>${fsEsc(f.name)}</b><small>${fsEsc(dt)}${dt?' • ':''}${fsFmtSize(f.size)}</small></div><div class="fs-item-actions"><button type="button" class="fs-mini-btn" onclick="fsRestoreSavedFile('${fsEsc(f.id)}')">بازیابی</button><button type="button" class="fs-mini-btn" onclick="fsExportSavedFile('${fsEsc(f.id)}')">خروجی</button><button type="button" class="fs-mini-btn danger" onclick="fsDeleteItem('${fsEsc(f.id)}')">حذف</button></div></div>`;
   }).join('');
   listEl.innerHTML=folderHtml+fileHtml;
@@ -37512,13 +37739,16 @@ function renderFileSpace(){
 async function fsDeleteItem(id){
   const store=fsLoad(),item=store.items.find(x=>x.id===id);
   if(!item)return;
+  const targetId=localStorage.getItem(AUTO_BACKUP_TARGET_FS_KEY)||'';
   if(item.type==='folder'){
     const hasKids=store.items.some(x=>x.parentId===id);
     if(hasKids&&!await window.lihoConfirm(`پوشهٔ «${item.name}» و محتویات داخلش حذف شوند؟`))return;
     const toRemove=new Set([id]);let changed=true;
     while(changed){changed=false;for(const x of store.items){if(!toRemove.has(x.id)&&toRemove.has(x.parentId)){toRemove.add(x.id);changed=true;}}}
+    if(targetId&&toRemove.has(targetId))try{localStorage.removeItem(AUTO_BACKUP_TARGET_FS_KEY);}catch(_){}
     store.items=store.items.filter(x=>!toRemove.has(x.id));
   }else{
+    if(targetId===id)try{localStorage.removeItem(AUTO_BACKUP_TARGET_FS_KEY);}catch(_){}
     store.items=store.items.filter(x=>x.id!==id);
   }
   fsSaveStore(store);renderFileSpace();toast('🗑️ حذف شد');
@@ -37540,22 +37770,23 @@ async function fsExportSavedFile(id){
   else if(res==='shared')toast('📁 از منوی بازشده «ذخیره در Files» را بزن');
   else if(res==='downloaded')toast('⬇️ فایل دانلود شد');
 }
-function openFileSpaceSave(blob,filename,rawText,title){
+function openFileSpaceSave(blob,filename,rawText,title,isEncrypted){
   fsMode='save';
-  fsPendingBlob=blob;fsPendingName=filename||'liho-backup.json';fsPendingText=rawText||'';
+  fsPendingBlob=blob;fsPendingName=filename||'liho-backup.json';fsPendingText=rawText||'';fsPendingIsEncrypted=!!isEncrypted;
   const titleEl=document.getElementById('fileSpaceTitle'),nameInp=document.getElementById('fsFileName');
-  if(titleEl)titleEl.innerHTML=title?escapeHtml(title):'<svg class="liho-ui-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg> فضای فایل و انتخاب محل ذخیره';
+  if(titleEl)titleEl.innerHTML=title?(/^\s*<svg\b/i.test(String(title))?title:escapeHtml(title)):'<svg class="liho-ui-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg> فضای فایل و انتخاب محل ذخیره';
   if(nameInp)nameInp.value=fsPendingName;
   fsToggleNewFolder(false);
   renderFileSpace();
   document.getElementById('fileSpaceModal')?.classList.add('open');
 }
-function openFileSpaceLoad(){
+async function openFileSpaceLoad(folderId){
+  if(autoBackupEnabled()){try{await autoBackupWriteChain;}catch(_){}}
   fsMode='load';
-  fsPendingBlob=null;fsPendingText='';
-  fsCurrentFolderId=null;
+  fsPendingBlob=null;fsPendingText='';fsPendingIsEncrypted=false;
+  fsCurrentFolderId=folderId||null;
   const titleEl=document.getElementById('fileSpaceTitle');
-  if(titleEl)titleEl.textContent='انتخاب پشتیبان';
+  if(titleEl)titleEl.textContent=folderId?'پوشهٔ پشتیبان‌های برنامه':'انتخاب پشتیبان';
   fsToggleNewFolder(false);
   renderFileSpace();
   document.getElementById('fileSpaceModal')?.classList.add('open');
@@ -37593,31 +37824,37 @@ async function fsSaveToCurrentFolder(){
   const text=fsPendingText||(await fsPendingBlob.text());
   const store=fsLoad();
   const existingIdx=store.items.findIndex(x=>x.type==='file'&&(x.parentId||null)===fsCurrentFolderId&&x.name===name);
-  const entry={id:existingIdx>=0?store.items[existingIdx].id:'fs_file_'+Date.now(),type:'file',name,parentId:fsCurrentFolderId,content:text,size:new Blob([text]).size,mime:fsPendingBlob.type||'application/json',createdAt:new Date().toISOString()};
+  const nowIso=new Date().toISOString();
+  const entry={id:existingIdx>=0?store.items[existingIdx].id:'fs_file_'+Date.now(),type:'file',name,parentId:fsCurrentFolderId,content:text,size:new Blob([text]).size,mime:fsPendingBlob.type||'application/json',createdAt:existingIdx>=0?(store.items[existingIdx].createdAt||nowIso):nowIso,updatedAt:nowIso};
   if(existingIdx>=0)store.items[existingIdx]=entry;else store.items.unshift(entry);
-  fsSaveStore(store);renderFileSpace();toast('✅ فایل «'+name+'» در این پوشه ذخیره شد');
+  fsSaveStore(store);
+  const isPlainJson=!fsPendingIsEncrypted&&/\.json$/i.test(name);
+  if(isPlainJson)try{localStorage.setItem(AUTO_BACKUP_TARGET_FS_KEY,entry.id);}catch(_){}
+  renderFileSpace();
+  toast('✅ فایل «'+name+'» در این پوشه ذخیره شد'+(isPlainJson&&autoBackupEnabled()?' — ذخیرهٔ خودکار به همین فایل متصل شد':''));
 }
 async function fsSaveToDevice(){
   if(!fsPendingBlob)return;
   const nameInp=document.getElementById('fsFileName'),filename=((nameInp?.value||fsPendingName).trim()||'liho-backup.json');
   try{
-    const result=await saveBackupFile(fsPendingBlob,filename);
+    const rememberAutoBackupHandle=!fsPendingIsEncrypted&&/\.json$/i.test(filename);
+    const result=await saveBackupFile(fsPendingBlob,filename,{rememberAutoBackupHandle});
     if(result==='shared')toast('📁 در فهرست بازشده «ذخیره در Files» را بزن تا پوشه دلخواهت را انتخاب کنی یا بسازی');
     else if(result==='downloaded')toast('⬇️ فایل دانلود شد');
-    else if(result==='saved')toast('✅ فایل در محل انتخاب‌شده ذخیره شد');
+    else if(result==='saved')toast('✅ فایل در محل انتخاب‌شده ذخیره شد'+(rememberAutoBackupHandle&&autoBackupEnabled()?' — ذخیرهٔ خودکار به همین فایل متصل شد':''));
   }catch(err){toast('ذخیرهٔ فایل در دستگاه ناموفق بود');}
 }
 
 async function exportData(){
   const filename='liho-backup.json',rawText=JSON.stringify(backupSnapshot(),null,2),blob=new Blob([rawText],{type:'application/json'});
-  openFileSpaceSave(blob,filename,rawText,'<svg class="liho-ui-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg> فضای فایل — ذخیرهٔ پشتیبان دستی');
+  openFileSpaceSave(blob,filename,rawText,'<svg class="liho-ui-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg> فضای فایل — ذخیرهٔ پشتیبان دستی',false);
 }
 let pendingBackupFile=null,pendingBackupName='',pendingSaveCloseExport=false;
 function openPendingBackupSave(blob,filename){pendingBackupFile=blob;pendingBackupName=filename;document.getElementById('backupSaveModal')?.classList.add('open');}
 function cancelPendingBackupSave(){pendingBackupFile=null;pendingBackupName='';closeModal('backupSaveModal');if(pendingSaveCloseExport){pendingSaveCloseExport=false;closePDFReport();}}
 async function confirmPendingBackupSave(){if(!pendingBackupFile)return;const blob=pendingBackupFile,filename=pendingBackupName;pendingBackupFile=null;pendingBackupName='';pendingSaveCloseExport=false;closeModal('backupSaveModal');try{const result=await saveBackupFile(blob,filename);if(result==='shared')toast('📁 از فهرست بازشده «ذخیره در Files» را بزن و پوشه را انتخاب کن');else if(result==='needs-gesture')openPendingBackupSave(blob,filename);else if(result==='downloaded')toast('⬇️ فایل از دانلودها باز می‌شود؛ در صورت نیاز آن را به پوشهٔ دلخواه منتقل کن');else if(result==='saved')toast('✅ فایل در محل انتخاب‌شده ذخیره شد');}catch(err){toast('ذخیرهٔ فایل ناموفق بود');}}
 async function deriveBackupKey(password,salt){const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:310000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);}
-async function exportEncryptedData(){if(!window.crypto?.subtle){toast('برای پشتیبان رمزدار، برنامه را با HTTPS باز کن');return;}const password=await window.lihoPrompt('برای پشتیبان رمزدار، یک عبارت عبور قوی بساز (حداقل ۸ نویسه). آن را جداگانه و امن نگه دار؛ بدون آن بازیابی ممکن نیست.',{type:'password',title:'عبارت عبور پشتیبان',dir:'ltr',okLabel:'ادامه'});if(password===null)return;if(password.length<8){toast('عبارت عبور باید حداقل ۸ نویسه باشد');return;}const confirmPassword=await window.lihoPrompt('عبارت عبور را دوباره وارد کن:',{type:'password',title:'تکرار عبارت عبور',dir:'ltr',okLabel:'ساخت پشتیبان'});if(password!==confirmPassword){toast('عبارت‌های عبور یکسان نیستند');return;}try{const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),key=await deriveBackupKey(password,salt),plain=new TextEncoder().encode(JSON.stringify(backupSnapshot())),cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,plain),to64=x=>{let raw='';for(let i=0;i<x.length;i+=32768)raw+=String.fromCharCode(...x.subarray(i,i+32768));return btoa(raw);};const envelope={appName:'Liho encrypted backup',backupVersion:2,encryption:'AES-GCM',kdf:'PBKDF2-SHA-256',iterations:310000,salt:to64(salt),iv:to64(iv),ciphertext:to64(new Uint8Array(cipher))};const rawText=JSON.stringify(envelope,null,2),encryptedBlob=new Blob([rawText],{type:'application/json'}),encryptedFilename='liho-encrypted-backup.json';openFileSpaceSave(encryptedBlob,encryptedFilename,rawText,'<svg class="liho-ui-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="12" height="9" rx="2"/><path d="M7 11V7a3 3 0 0 1 6 0v4M17 15h4M19 13v4"/></svg> فضای فایل — ذخیرهٔ پشتیبان رمزدار');}catch(err){toast('ساخت پشتیبان رمزدار ناموفق بود');}}
+async function exportEncryptedData(){if(!window.crypto?.subtle){toast('برای پشتیبان رمزدار، برنامه را با HTTPS باز کن');return;}const password=await window.lihoPrompt('برای پشتیبان رمزدار، یک عبارت عبور قوی بساز (حداقل ۸ نویسه). آن را جداگانه و امن نگه دار؛ بدون آن بازیابی ممکن نیست.',{type:'password',title:'عبارت عبور پشتیبان',dir:'ltr',okLabel:'ادامه'});if(password===null)return;if(password.length<8){toast('عبارت عبور باید حداقل ۸ نویسه باشد');return;}const confirmPassword=await window.lihoPrompt('عبارت عبور را دوباره وارد کن:',{type:'password',title:'تکرار عبارت عبور',dir:'ltr',okLabel:'ساخت پشتیبان'});if(password!==confirmPassword){toast('عبارت‌های عبور یکسان نیستند');return;}try{const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),key=await deriveBackupKey(password,salt),plain=new TextEncoder().encode(JSON.stringify(backupSnapshot())),cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,plain),to64=x=>{let raw='';for(let i=0;i<x.length;i+=32768)raw+=String.fromCharCode(...x.subarray(i,i+32768));return btoa(raw);};const envelope={appName:'Liho encrypted backup',backupVersion:2,encryption:'AES-GCM',kdf:'PBKDF2-SHA-256',iterations:310000,salt:to64(salt),iv:to64(iv),ciphertext:to64(new Uint8Array(cipher))};const rawText=JSON.stringify(envelope,null,2),encryptedBlob=new Blob([rawText],{type:'application/json'}),encryptedFilename='liho-encrypted-backup.json';openFileSpaceSave(encryptedBlob,encryptedFilename,rawText,'<svg class="liho-ui-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="12" height="9" rx="2"/><path d="M7 11V7a3 3 0 0 1 6 0v4M17 15h4M19 13v4"/></svg> فضای فایل — ذخیرهٔ پشتیبان رمزدار',true);}catch(err){toast('ساخت پشتیبان رمزدار ناموفق بود');}}
 
 function xmlEscape(value){return String(value??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');}
 function crc32(bytes){let crc=0xffffffff;for(const byte of bytes){crc^=byte;for(let bit=0;bit<8;bit++)crc=(crc>>>1)^((crc&1)?0xedb88320:0);}return(crc^0xffffffff)>>>0;}
@@ -38516,12 +38753,27 @@ function openAuthFromSettings(){
   const ring=document.getElementById('authAvatarRing');
   const title=document.getElementById('authTitle');
   const sub=document.getElementById('authSubtitle');
+  const isUpgradingLocal=!currentAccount||!!currentAccount.localOnly||!currentAccount.passHash||String(currentAccount.id)==='preview-profile';
   if(wiz)wiz.style.display='none';
   if(std)std.style.display='block';
   if(ring)ring.style.display='flex';
   if(title)title.textContent='حسابداری شخصی Liho';
-  if(sub)sub.textContent='مدیریت مالی شخصی — اکانت شما، داده‌های شما';
+  if(sub)sub.textContent=isUpgradingLocal?'نام کاربری و رمز عبور بگذار — همه اطلاعات فعلی‌ات حفظ می‌شود':'مدیریت مالی شخصی — اکانت شما، داده‌های شما';
   if(cancelBtn)cancelBtn.style.display='block';
+  if(isUpgradingLocal&&typeof state==='object'&&state){
+    const regNameEl=document.getElementById('regName');
+    const regLastEl=document.getElementById('regLastName');
+    const regRemEl=document.getElementById('regRememberMe');
+    if(regNameEl&&!regNameEl.value.trim()){
+      const fn=(state.firstName||'').trim()||String(state.name||'').trim().split(/\s+/)[0]||'';
+      if(fn)regNameEl.value=fn;
+    }
+    if(regLastEl&&!regLastEl.value.trim()){
+      const ln=(state.lastName||'').trim()||String(state.name||'').trim().split(/\s+/).slice(1).join(' ')||'';
+      if(ln)regLastEl.value=ln;
+    }
+    if(regRemEl)regRemEl.checked=true;
+  }
   switchAuthTab('register');
   authEl.style.display='flex';
 }
@@ -38565,8 +38817,24 @@ function doRegister(){
   if(pass!==pass2){ toast('⚠️ تکرار رمز مطابقت ندارد'); return; }
   const accounts=getAccounts();
   if(accounts.some(a=>!a.localOnly&&(a.username||a.email||'').toLowerCase()===email)){ toast('⚠️ این یوزرنیم قبلاً ثبت شده — وارد شوید'); switchAuthTab('login'); return; }
-  const acc={id:uid(), name, firstName, lastName, username, email, passHash:hashPw(pass,email), createdAt:todayStr()};
-  accounts.push(acc); saveAccounts(accounts);
+  const isUpgradingLocal=!currentAccount||!!currentAccount.localOnly||!currentAccount.passHash||String(currentAccount.id)==='preview-profile';
+  let acc=null;
+  if(isUpgradingLocal&&currentAccount&&currentAccount.localOnly&&String(currentAccount.id)!=='preview-profile'){
+    acc=accounts.find(a=>String(a.id)===String(currentAccount.id));
+  }
+  if(acc){
+    acc.localOnly=false;
+    acc.name=name;
+    acc.firstName=firstName;
+    acc.lastName=lastName;
+    acc.username=username;
+    acc.email=email;
+    acc.passHash=hashPw(pass,email);
+  }else{
+    acc={id:uid(), name, firstName, lastName, username, email, passHash:hashPw(pass,email), createdAt:todayStr()};
+    accounts.push(acc);
+  }
+  saveAccounts(accounts);
   currentAccount=acc;
   sessionStorage.setItem('malyar_current_account', String(acc.id));
   sessionStorage.setItem('malyar_auth_verified', '1');
@@ -38577,13 +38845,20 @@ function doRegister(){
     localStorage.removeItem('liho_remember_me');
     localStorage.removeItem('liho_remember_account_id');
   }
-  state=defaultState();
+  if(!isUpgradingLocal){
+    state=defaultState();
+  }else if(!state||typeof state!=='object'){
+    state=defaultState();
+  }
   state.name=name;
+  state.firstName=firstName;
+  state.lastName=lastName;
   save();
   document.getElementById('authScreen').style.display='none';
   document.getElementById('todayDate').textContent=faDate(todayStr());
+  if(typeof syncProfileAvatars==='function')syncProfileAvatars();
   updateGreeting(); syncSettingsUI(); renderAll(); checkLock();
-  toast('✅ اکانت ساخته شد — شروع از صفر!');
+  toast(isUpgradingLocal?'✅ حساب کاربری ساخته شد و همه اطلاعاتت حفظ شد!':'✅ اکانت ساخته شد — شروع از صفر!');
 }
 function doLogin(){
   const email=document.getElementById('loginUsername').value.trim().toLowerCase();
@@ -50278,7 +50553,7 @@ window.LIHO_ANALYTICS_DATA = {"meta": {"year": 1405, "month": 9, "day": 1, "days
 
 <script id="lihoToolsDrawerJs">
 (function(){
-  var activeTab='finance';
+  var activeTab=(function(){try{return localStorage.getItem('liho_tools_last_tab')||'finance';}catch(e){return 'finance';}})();
   var SECTION_LABELS={
     security:'امنیت و دسترسی',
     theme:'تم و ظاهر',
@@ -50306,12 +50581,17 @@ window.LIHO_ANALYTICS_DATA = {"meta": {"year": 1405, "month": 9, "day": 1, "days
     var body=drawer.querySelector('.liho-td-body');
     var activeBtn=drawer.querySelector('.liho-td-rail-btn.is-active');
     if(!body||!activeBtn){bridge.style.opacity='0';return;}
-    var bodyRect=body.getBoundingClientRect();
-    var btnRect=activeBtn.getBoundingClientRect();
-    if(!bodyRect.height||!btnRect.height)return;
-    var top=(btnRect.top-bodyRect.top)+(btnRect.height/2)-(bridge.offsetHeight/2||28);
+    var btnTop=0,el=activeBtn;
+    while(el&&el!==body){
+      btnTop+=el.offsetTop||0;
+      el=el.offsetParent;
+    }
+    var btnH=activeBtn.offsetHeight||34;
+    var bridgeH=bridge.offsetHeight||52;
+    if(!btnH)return;
+    var top=btnTop+(btnH/2)-(bridgeH/2);
     bridge.style.top=Math.round(top)+'px';
-    bridge.style.opacity='1';
+    bridge.style.opacity='';
   }
   function syncToolsDrawerActiveView(){
     var drawer=document.getElementById('lihoToolsDrawer');
@@ -50342,7 +50622,7 @@ window.LIHO_ANALYTICS_DATA = {"meta": {"year": 1405, "month": 9, "day": 1, "days
     }
     var searchEl=document.getElementById('lihoTdSearch');
     if(searchEl)searchEl.value='';
-    window.setToolsDrawerTab('finance');
+    window.setToolsDrawerTab(activeTab||'finance');
     syncToolsDrawerActiveView();
     lockToolsBgScroll();
     drawer.classList.add('is-open');
@@ -50364,8 +50644,11 @@ window.LIHO_ANALYTICS_DATA = {"meta": {"year": 1405, "month": 9, "day": 1, "days
     else window.openToolsDrawer();
   };
   window.setToolsDrawerTab=function(tab){
-    activeTab=(!tab||tab==='tools'||tab==='all')?'finance':tab;
     var drawer=document.getElementById('lihoToolsDrawer');
+    var nextTab=(!tab||tab==='tools'||tab==='all')?'finance':tab;
+    if(drawer&&!drawer.querySelector('.liho-td-rail-btn[data-td-tab="'+nextTab+'"]'))nextTab='finance';
+    activeTab=nextTab;
+    try{localStorage.setItem('liho_tools_last_tab',activeTab);}catch(e){}
     if(!drawer)return;
     drawer.querySelectorAll('.liho-td-rail-btn[data-td-tab]').forEach(function(btn){
       btn.classList.toggle('is-active',btn.dataset.tdTab===activeTab);
@@ -50403,23 +50686,72 @@ window.LIHO_ANALYTICS_DATA = {"meta": {"year": 1405, "month": 9, "day": 1, "days
     var group=btn&&btn.closest?btn.closest('.liho-td-group'):null;
     if(group)group.classList.toggle('is-collapsed');
   };
-  window.openToolFromDrawer=function(target){
+  var softNavBusy=false;
+  function shouldSkipSoftAnim(){
+    var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var perf=(typeof isPerfModeActive==='function'&&isPerfModeActive());
+    return Boolean(reduced||perf);
+  }
+  function applySoftViewEnter(){
+    if(shouldSkipSoftAnim())return;
+    var view=document.querySelector('.view.active');
+    if(!view)return;
+    view.classList.remove('liho-soft-exit','liho-soft-enter');
+    void view.offsetWidth;
+    view.classList.add('liho-soft-enter');
+    var clean=function(){view.classList.remove('liho-soft-enter');};
+    view.addEventListener('animationend',clean,{once:true});
+    setTimeout(clean,380);
+  }
+  window.closeOpenedToolPage=function(){
+    if(softNavBusy)return;
+    var closeBtn=document.getElementById('lihoToolCloseBtn');
+    var finishClose=function(){
+      window.__lihoToolOpenedFromDrawer=false;
+      if(closeBtn){closeBtn.hidden=true;closeBtn.tabIndex=-1;}
+      if(typeof goBack==='function')goBack();
+      else if(typeof switchView==='function')switchView('dashboard',true);
+      applySoftViewEnter();
+      softNavBusy=false;
+    };
+    var activeView=document.querySelector('.view.active');
+    if(!activeView||shouldSkipSoftAnim()){
+      finishClose();
+      return;
+    }
+    softNavBusy=true;
+    activeView.classList.remove('liho-soft-enter','liho-soft-exit');
+    void activeView.offsetWidth;
+    activeView.classList.add('liho-soft-exit');
+    setTimeout(function(){
+      activeView.classList.remove('liho-soft-exit');
+      finishClose();
+    },185);
+  };
+  function execOpenToolFromDrawer(target){
     window.closeToolsDrawer();
     if(target==='pdf'){
       if(typeof openPDFRangeModal==='function')openPDFRangeModal('image');
       return;
     }
+    window.__lihoToolOpenedFromDrawer=true;
     if(target==='obligations'){
       if(typeof openObligationsTab==='function')openObligationsTab('loans');
       else if(typeof switchView==='function')switchView('obligations');
+      applySoftViewEnter();
       return;
     }
     if(target==='category-new'){
       if(typeof switchView==='function')switchView('categories');
+      applySoftViewEnter();
       if(typeof openCategoryModal==='function')openCategoryModal();
       return;
     }
     if(typeof switchView==='function')switchView(target);
+    applySoftViewEnter();
+  }
+  window.openToolFromDrawer=function(target){
+    execOpenToolFromDrawer(target);
   };
   window.resetSettingsSectionFilter=function(){
     var view=document.getElementById('view-settings');
@@ -50442,8 +50774,9 @@ window.LIHO_ANALYTICS_DATA = {"meta": {"year": 1405, "month": 9, "day": 1, "days
       }
     });
   };
-  window.openSettingsSection=function(sectionKey,themePartKey){
+  function execOpenSettingsSection(sectionKey,themePartKey){
     window.closeToolsDrawer();
+    window.__lihoToolOpenedFromDrawer=true;
     if(typeof switchView==='function')switchView('settings');
     var view=document.getElementById('view-settings');
     if(!view)return;
@@ -50482,7 +50815,11 @@ window.LIHO_ANALYTICS_DATA = {"meta": {"year": 1405, "month": 9, "day": 1, "days
         }
       });
     }
+    applySoftViewEnter();
     requestAnimationFrame(function(){window.scrollTo({top:0,behavior:'auto'});});
+  }
+  window.openSettingsSection=function(sectionKey,themePartKey){
+    execOpenSettingsSection(sectionKey,themePartKey);
   };
   (function bindToolsScrollGuard(){
     var drawer=document.getElementById('lihoToolsDrawer');
