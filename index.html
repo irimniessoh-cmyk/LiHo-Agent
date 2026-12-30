@@ -11146,7 +11146,7 @@ html body #view-stats .t1-stage .polar-hub .sa-hub-icon { display: none !importa
 </style>
 <!-- LIHO:V18:CSS:END -->
 <!-- LIHO:STEP6:CSS:START -->
-<style id="lihoStep6Styles" data-stitch-css-vh="965dd816d64cb20c===
+<style id="lihoStep6Styles" data-stitch-css-vh="f76f7c4594d07dc7===
 /* ---- prism_materials.css (scoped) ---- */
 #view-stats .t1-stage{
   --prism-v1:#6E4CFF;
@@ -15009,30 +15009,93 @@ body.dark #view-tasks .task-repeat-pill {
   background: color-mix(in srgb, var(--theme-accent, #7c3aed) 28%, transparent);
   color: #e9d5ff;
 }
-#taskModal &gt; .modal.tx-sheet-modal {
-  gap: 16px!important;
+#taskModal &gt; .modal.tx-sheet-modal,
+#taskModal .modal-body-card {
+  display: flex!important;
+  flex-direction: column!important;
+  gap: 14px!important;
+}
+#taskModal &gt; .modal.tx-sheet-modal &gt; *,
+#taskModal .modal-body-card &gt; * {
+  flex-shrink: 0!important;
 }
 #taskModal .tx-card-field {
-  padding: 14px 16px!important;
+  padding: 14px 15px!important;
   gap: 12px!important;
+  border-radius: 18px!important;
+  border: 1px solid color-mix(in srgb, var(--tx-accent) 18%, rgba(148, 163, 184, .3))!important;
+  box-shadow: 0 4px 12px rgba(31, 20, 74, .05)!important;
+}
+body.dark #taskModal .tx-card-field {
+  border-color: rgba(255, 255, 255, .14)!important;
+  box-shadow: 0 6px 16px rgba(4, 2, 16, .34)!important;
 }
 #taskModal .tx-card-field.is-column {
-  gap: 12px!important;
+  gap: 11px!important;
+}
+#taskModal .tx-card-field.is-column &gt; div:first-child,
+#taskModal .tx-card-field.is-column &gt; .tx-field-label:first-child {
+  padding-bottom: 9px;
+  border-bottom: 1px solid color-mix(in srgb, var(--tx-accent) 13%, rgba(148, 163, 184, .2));
+}
+body.dark #taskModal .tx-card-field.is-column &gt; div:first-child,
+body.dark #taskModal .tx-card-field.is-column &gt; .tx-field-label:first-child {
+  border-bottom-color: rgba(255, 255, 255, .1);
 }
 #taskModal .tx-field-body {
   gap: 6px!important;
 }
-#taskModal .tx-field-body label,
+#taskModal .tx-field-body label:not(.switch),
 #taskModal .tx-field-label {
+  display: inline-flex!important;
+  align-items: center!important;
+  gap: 7px!important;
   font-size: 13px!important;
-  font-weight: 850!important;
+  font-weight: 900!important;
   line-height: 1.45!important;
   color: var(--text)!important;
+}
+#taskModal .tx-field-body label:not(.switch)::before,
+#taskModal .tx-field-label::before {
+  content: &#34;&#34;;
+  width: 3.5px;
+  height: 13px;
+  border-radius: 99px;
+  background: var(--tx-accent, #7c3aed);
+  flex: 0 0 auto;
+}
+#taskModal .task-picker-grid {
+  gap: 8px!important;
+  padding: 2px!important;
+}
+#taskModal .task-picker-btn {
+  border: 1px solid color-mix(in srgb, var(--tx-accent) 16%, rgba(148, 163, 184, .26));
+  background: color-mix(in srgb, var(--tx-accent) 4%, rgba(255, 255, 255, .85));
+}
+body.dark #taskModal .task-picker-btn {
+  border-color: rgba(255, 255, 255, .13);
+  background: rgba(255, 255, 255, .05);
+}
+#taskModal .task-picker-btn.is-selected {
+  border-color: var(--tx-accent, #7C3AED);
+  background: color-mix(in srgb, var(--tx-accent, #7C3AED) 15%, transparent);
+}
+#taskModal .task-pill-opt {
+  border: 1px solid color-mix(in srgb, var(--tx-accent) 16%, rgba(148, 163, 184, .28));
+  background: color-mix(in srgb, var(--tx-accent) 4%, rgba(255, 255, 255, .85));
+}
+body.dark #taskModal .task-pill-opt {
+  border-color: rgba(255, 255, 255, .14);
+  background: rgba(255, 255, 255, .05);
+}
+#taskModal .task-pill-opt.is-selected {
+  border-color: var(--tx-accent, #7C3AED);
+  background: linear-gradient(135deg, var(--tx-accent, #7C3AED), var(--tx-accent2, #A855F7));
 }
 #taskModal .tx-datetime-card {
   grid-template-columns: minmax(0, 1fr)!important;
   gap: 14px!important;
-  padding: 15px 16px!important;
+  padding: 15px 15px!important;
 }
 #taskModal .tx-dt-divider {
   width: 100%!important;
@@ -17406,67 +17469,150 @@ body.liho-neon-icons #lihoCatChart .lc-rings &gt; g {
 .neon-custom-trigger:active{transform:scale(.96);}
 .neon-custom-panel{
   margin:10px 0 6px;padding:12px;border-radius:18px;
-  background:color-mix(in srgb,var(--card,#ffffff) 86%,var(--theme-tint,#f3efff));
+  background:color-mix(in srgb,var(--card,#ffffff) 88%,var(--theme-tint,#f3efff));
   border:1px solid color-mix(in srgb,var(--theme-accent,#7252df) 18%,transparent);
   display:none;flex-direction:column;gap:11px;
 }
 .neon-custom-panel.is-open{display:flex;}
 body.dark .neon-custom-panel{
-  background:rgba(15,23,42,.58);border-color:rgba(255,255,255,.1);
+  background:rgba(15,23,42,.64);border-color:rgba(255,255,255,.12);
 }
 .neon-preview-stage{
-  position:relative;border-radius:14px;padding:12px;
+  position:relative;border-radius:15px;padding:12px;
   background:linear-gradient(135deg,#f8fafc,#eef2ff);
-  border:1px solid rgba(15,23,42,.08);
-  display:flex;flex-direction:column;gap:10px;transition:background .2s ease;
+  border:1px solid rgba(15,23,42,.08);color:#0f172a;
+  display:flex;flex-direction:column;gap:10px;transition:background .2s ease,border-color .2s ease,color .2s ease;
 }
 .neon-preview-stage.is-dark{
-  background:linear-gradient(135deg,#0f172a,#1e1b4b);
+  background:linear-gradient(135deg,#0b1120,#1e1b4b);
   border-color:rgba(255,255,255,.12);color:#f8fafc;
 }
 .neon-preview-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;}
 .neon-preview-head b{font-weight:800;}
 .neon-preview-mode-btn{
-  display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:999px;
-  border:1px solid rgba(128,128,140,.25);background:rgba(255,255,255,.65);
+  display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;
+  border:1px solid rgba(128,128,140,.25);background:rgba(255,255,255,.72);
   color:#1e293b;font-size:11px;font-weight:700;cursor:pointer;
 }
 .neon-preview-stage.is-dark .neon-preview-mode-btn{
-  background:rgba(15,23,42,.68);color:#e2e8f0;border-color:rgba(255,255,255,.16);
+  background:rgba(15,23,42,.75);color:#e2e8f0;border-color:rgba(255,255,255,.16);
 }
-.neon-preview-icons{display:flex;align-items:center;justify-content:space-around;gap:8px;padding:4px 0;}
+.neon-preview-icons{display:flex;align-items:center;justify-content:space-around;gap:8px;padding:4px 0 2px;}
 .neon-preview-chip{
-  width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+  width:42px;height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center;
   --stk-c:var(--pv-c,#06b6d4);
   background:color-mix(in srgb,var(--stk-c) 12%,transparent);
-  border:1px solid color-mix(in srgb,var(--stk-c) 72%,var(--pv-border-mix,rgba(255,255,255,.28)));
-  box-shadow:inset 0 0 0 var(--neon-rim-w,0.7px) var(--pv-rim-c,var(--neon-rim-c,rgba(255,255,255,.55))),0 0 var(--neon-box-glow,4.5px) color-mix(in srgb,var(--stk-c) var(--neon-box-alpha,38%),transparent);
+  border:1px solid color-mix(in srgb,var(--stk-c) 72%,var(--pv-border-mix,rgba(255,255,255,.45)));
+  box-shadow:inset 0 0 0 var(--pv-rim-w,0.7px) var(--pv-rim-c,rgba(255,255,255,.65)),0 0 var(--pv-box-glow,4.5px) color-mix(in srgb,var(--stk-c) var(--pv-box-alpha,38%),transparent);
+  transition:box-shadow .15s ease,border-color .15s ease;
 }
 .neon-preview-stage.is-dark .neon-preview-chip{
   background:color-mix(in srgb,var(--stk-c) 18%,transparent);
-  border-color:color-mix(in srgb,var(--stk-c) 86%,var(--pv-border-mix,rgba(0,0,0,.5)));
+  border-color:color-mix(in srgb,var(--stk-c) 80%,var(--pv-border-mix,rgba(0,0,0,.65)));
 }
 .neon-preview-chip svg{
-  width:22px;height:22px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;
-  color:color-mix(in srgb,var(--stk-c) var(--neon-lift,84%),#ffffff);
-  stroke-width:var(--neon-stroke,2.15);
-  filter:saturate(var(--neon-sat,1.68)) contrast(1.08) brightness(var(--neon-bright,1.22)) drop-shadow(0 0 var(--neon-glow-sm,1px) currentColor) drop-shadow(0 0 var(--neon-glow,3px) color-mix(in srgb,var(--stk-c) var(--neon-glow-alpha,85%),transparent));
+  width:21px;height:21px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;
+  color:color-mix(in srgb,var(--stk-c) var(--pv-lift,80%),#ffffff);
+  stroke-width:var(--pv-stroke,2.15);
+  filter:saturate(var(--pv-sat,1.6)) contrast(1.08) brightness(var(--pv-bright,1.12)) drop-shadow(0 0 var(--pv-glow-sm,1px) currentColor) drop-shadow(0 0 var(--pv-glow,2.8px) color-mix(in srgb,var(--stk-c) var(--pv-glow-alpha,85%),transparent));
+}
+.neon-preview-stage.is-off .neon-preview-chip{
+  box-shadow:none;border-color:color-mix(in srgb,var(--stk-c) 24%,transparent);
+}
+.neon-preview-stage.is-off .neon-preview-chip svg,
+.neon-preview-stage.is-off .neon-preview-outline svg,
+.neon-preview-stage.is-off .neon-preview-tri{
+  filter:none !important;color:var(--stk-c,var(--theme-accent,#7c3aed));
+}
+.neon-preview-subrow{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding-top:8px;border-top:1px dashed rgba(128,128,140,.22);
+}
+.neon-preview-task{
+  display:flex;align-items:center;gap:7px;font-size:11px;font-weight:700;
+}
+.neon-preview-task-ico{
+  width:26px;height:26px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;
+  --stk-c:#8b5cf6;
+  background:color-mix(in srgb,var(--stk-c) 12%,transparent);
+  border:1px solid color-mix(in srgb,var(--stk-c) 76%,var(--pv-border-mix,rgba(255,255,255,.45)));
+  box-shadow:inset 0 0 0 var(--pv-rim-w,0.7px) var(--pv-rim-c,rgba(255,255,255,.65)),0 0 var(--pv-box-glow,4.2px) color-mix(in srgb,var(--stk-c) var(--pv-box-alpha,38%),transparent);
+}
+.neon-preview-task-ico svg{
+  width:15px;height:15px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;
+  color:color-mix(in srgb,var(--stk-c) var(--pv-lift,80%),#ffffff);
+  stroke-width:var(--pv-stroke,2.15);
+  filter:saturate(var(--pv-sat,1.6)) contrast(1.08) brightness(var(--pv-bright,1.12)) drop-shadow(0 0 var(--pv-glow-sm,1px) currentColor) drop-shadow(0 0 var(--pv-glow,2.8px) color-mix(in srgb,var(--stk-c) var(--pv-glow-alpha,85%),transparent));
+}
+.neon-preview-stage.is-off .neon-preview-task-ico{box-shadow:none;border-color:color-mix(in srgb,var(--stk-c) 24%,transparent);}
+.neon-preview-stage.is-off .neon-preview-task-ico svg{filter:none;color:var(--stk-c);}
+.neon-preview-tri-wrap{
+  display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;font-weight:800;
+  color:color-mix(in srgb,var(--theme-accent,#7c3aed) 55%,#ffffff);
+  text-shadow:0 0 8px color-mix(in srgb,var(--theme-accent,#7c3aed) 72%,transparent);
+}
+.neon-preview-stage:not(.is-dark) .neon-preview-tri-wrap{
+  color:var(--theme-accent,#7c3aed);
+  text-shadow:0 0 8px color-mix(in srgb,var(--theme-accent,#7c3aed) 45%,transparent);
+}
+.neon-preview-tri{
+  width:11px;height:8px;color:color-mix(in srgb,var(--theme-accent,#7c3aed) var(--pv-lift,42%),#ffffff);
+  filter:saturate(var(--pv-sat,1.6)) brightness(calc(var(--pv-bright,1.12) + 0.1)) drop-shadow(0 0 var(--pv-glow-sm,1.2px) #ffffff) drop-shadow(0 0 calc(var(--pv-glow,2.8px) * 1.2) var(--theme-accent,#7c3aed));
+}
+.neon-preview-outlines{display:flex;align-items:center;gap:10px;}
+.neon-preview-outline{
+  display:inline-flex;align-items:center;justify-content:center;--stk-c:var(--theme-accent,#7c3aed);
+}
+.neon-preview-outline svg{
+  width:19px;height:19px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;
+  color:color-mix(in srgb,var(--stk-c) var(--pv-lift,80%),#ffffff);
+  stroke-width:var(--pv-stroke,2.15);
+  filter:saturate(var(--pv-sat,1.6)) brightness(var(--pv-bright,1.12)) drop-shadow(0 0 var(--pv-glow-sm,0.9px) currentColor) drop-shadow(0 0 var(--pv-glow,2.8px) color-mix(in srgb,var(--stk-c) var(--pv-glow-alpha,85%),transparent));
+}
+.neon-presets-row{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:6px;
+}
+.neon-preset-btn{
+  padding:6px 4px;border-radius:11px;border:1px solid rgba(128,128,140,.22);
+  background:rgba(255,255,255,.58);color:var(--text,#1e293b);
+  font-size:11px;font-weight:700;cursor:pointer;text-align:center;
+  transition:background .16s ease,color .16s ease,border-color .16s ease,transform .12s ease;
+}
+.neon-preset-btn:active{transform:scale(.96);}
+body.dark .neon-preset-btn{background:rgba(30,41,59,.72);color:#e2e8f0;border-color:rgba(255,255,255,.12);}
+.neon-preset-btn.is-active,
+body.dark .neon-preset-btn.is-active{
+  background:var(--theme-accent,#7252df);color:#fff;border-color:transparent;
+  box-shadow:0 3px 10px color-mix(in srgb,var(--theme-accent,#7252df) 36%,transparent);
 }
 .neon-ctrl-grid{display:flex;flex-direction:column;gap:9px;}
 .neon-ctrl-row{display:flex;flex-direction:column;gap:4px;}
 .neon-ctrl-label{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;}
-.neon-ctrl-label span{font-size:11px;font-weight:600;opacity:.72;font-variant-numeric:tabular-nums;}
+.neon-ctrl-label span{
+  font-size:11px;font-weight:700;font-variant-numeric:tabular-nums;
+  padding:1px 7px;border-radius:999px;
+  background:color-mix(in srgb,var(--theme-accent,#7252df) 12%,transparent);
+  color:var(--theme-accent,#7252df);
+}
+body.dark .neon-ctrl-label span{
+  background:color-mix(in srgb,var(--theme-accent,#7252df) 22%,transparent);
+  color:#e2e8f0;
+}
 .neon-ctrl-row input[type=&#34;range&#34;]{width:100%;accent-color:var(--theme-accent,#7252df);cursor:pointer;height:5px;}
 .neon-rim-seg{
   display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:2px;
 }
 .neon-rim-seg button{
   padding:6px 8px;border-radius:10px;border:1px solid rgba(128,128,140,.22);
-  background:rgba(255,255,255,.55);font-size:11.5px;font-weight:700;cursor:pointer;
+  background:rgba(255,255,255,.55);color:var(--text,#1e293b);font-size:11.5px;font-weight:700;cursor:pointer;
+  transition:background .16s ease,color .16s ease,border-color .16s ease,transform .12s ease;
 }
+.neon-rim-seg button:active{transform:scale(.97);}
 body.dark .neon-rim-seg button{background:rgba(30,41,59,.7);color:#e2e8f0;border-color:rgba(255,255,255,.12);}
-.neon-rim-seg button.is-active{
+.neon-rim-seg button.is-active,
+body.dark .neon-rim-seg button.is-active{
   background:var(--theme-accent,#7252df);color:#fff;border-color:transparent;
+  box-shadow:0 3px 10px color-mix(in srgb,var(--theme-accent,#7252df) 38%,transparent);
 }
 .neon-custom-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:2px;}
 .neon-reset-btn{
@@ -17483,9 +17629,6 @@ body.dark .neon-rim-seg button{background:rgba(30,41,59,.7);color:#e2e8f0;border
 }
 body.dark .neon-mode-check{background:rgba(30,41,59,.68);border-color:rgba(255,255,255,.12);}
 .neon-mode-check input{accent-color:var(--theme-accent,#7252df);width:15px;height:15px;cursor:pointer;margin:0;}
-.neon-preview-chip{
-  box-shadow:inset 0 0 0 var(--pv-rim-w,var(--neon-rim-w,0.7px)) var(--pv-rim-c,var(--neon-rim-c,rgba(255,255,255,.55))),0 0 var(--neon-box-glow,4.5px) color-mix(in srgb,var(--stk-c) var(--neon-box-alpha,38%),transparent);
-}
 
 
 /* ---------- Smooth Scroll Optimizations (#view-dashboard &amp; #view-stats) ---------- */
@@ -21594,30 +21737,93 @@ body.dark #view-tasks .task-repeat-pill {
   background: color-mix(in srgb, var(--theme-accent, #7c3aed) 28%, transparent);
   color: #e9d5ff;
 }
-#taskModal > .modal.tx-sheet-modal {
-  gap: 16px!important;
+#taskModal > .modal.tx-sheet-modal,
+#taskModal .modal-body-card {
+  display: flex!important;
+  flex-direction: column!important;
+  gap: 14px!important;
+}
+#taskModal > .modal.tx-sheet-modal > *,
+#taskModal .modal-body-card > * {
+  flex-shrink: 0!important;
 }
 #taskModal .tx-card-field {
-  padding: 14px 16px!important;
+  padding: 14px 15px!important;
   gap: 12px!important;
+  border-radius: 18px!important;
+  border: 1px solid color-mix(in srgb, var(--tx-accent) 18%, rgba(148, 163, 184, .3))!important;
+  box-shadow: 0 4px 12px rgba(31, 20, 74, .05)!important;
+}
+body.dark #taskModal .tx-card-field {
+  border-color: rgba(255, 255, 255, .14)!important;
+  box-shadow: 0 6px 16px rgba(4, 2, 16, .34)!important;
 }
 #taskModal .tx-card-field.is-column {
-  gap: 12px!important;
+  gap: 11px!important;
+}
+#taskModal .tx-card-field.is-column > div:first-child,
+#taskModal .tx-card-field.is-column > .tx-field-label:first-child {
+  padding-bottom: 9px;
+  border-bottom: 1px solid color-mix(in srgb, var(--tx-accent) 13%, rgba(148, 163, 184, .2));
+}
+body.dark #taskModal .tx-card-field.is-column > div:first-child,
+body.dark #taskModal .tx-card-field.is-column > .tx-field-label:first-child {
+  border-bottom-color: rgba(255, 255, 255, .1);
 }
 #taskModal .tx-field-body {
   gap: 6px!important;
 }
-#taskModal .tx-field-body label,
+#taskModal .tx-field-body label:not(.switch),
 #taskModal .tx-field-label {
+  display: inline-flex!important;
+  align-items: center!important;
+  gap: 7px!important;
   font-size: 13px!important;
-  font-weight: 850!important;
+  font-weight: 900!important;
   line-height: 1.45!important;
   color: var(--text)!important;
+}
+#taskModal .tx-field-body label:not(.switch)::before,
+#taskModal .tx-field-label::before {
+  content: "";
+  width: 3.5px;
+  height: 13px;
+  border-radius: 99px;
+  background: var(--tx-accent, #7c3aed);
+  flex: 0 0 auto;
+}
+#taskModal .task-picker-grid {
+  gap: 8px!important;
+  padding: 2px!important;
+}
+#taskModal .task-picker-btn {
+  border: 1px solid color-mix(in srgb, var(--tx-accent) 16%, rgba(148, 163, 184, .26));
+  background: color-mix(in srgb, var(--tx-accent) 4%, rgba(255, 255, 255, .85));
+}
+body.dark #taskModal .task-picker-btn {
+  border-color: rgba(255, 255, 255, .13);
+  background: rgba(255, 255, 255, .05);
+}
+#taskModal .task-picker-btn.is-selected {
+  border-color: var(--tx-accent, #7C3AED);
+  background: color-mix(in srgb, var(--tx-accent, #7C3AED) 15%, transparent);
+}
+#taskModal .task-pill-opt {
+  border: 1px solid color-mix(in srgb, var(--tx-accent) 16%, rgba(148, 163, 184, .28));
+  background: color-mix(in srgb, var(--tx-accent) 4%, rgba(255, 255, 255, .85));
+}
+body.dark #taskModal .task-pill-opt {
+  border-color: rgba(255, 255, 255, .14);
+  background: rgba(255, 255, 255, .05);
+}
+#taskModal .task-pill-opt.is-selected {
+  border-color: var(--tx-accent, #7C3AED);
+  background: linear-gradient(135deg, var(--tx-accent, #7C3AED), var(--tx-accent2, #A855F7));
 }
 #taskModal .tx-datetime-card {
   grid-template-columns: minmax(0, 1fr)!important;
   gap: 14px!important;
-  padding: 15px 16px!important;
+  padding: 15px 15px!important;
 }
 #taskModal .tx-dt-divider {
   width: 100%!important;
@@ -23991,67 +24197,150 @@ body.liho-neon-icons #lihoCatChart .lc-rings > g {
 .neon-custom-trigger:active{transform:scale(.96);}
 .neon-custom-panel{
   margin:10px 0 6px;padding:12px;border-radius:18px;
-  background:color-mix(in srgb,var(--card,#ffffff) 86%,var(--theme-tint,#f3efff));
+  background:color-mix(in srgb,var(--card,#ffffff) 88%,var(--theme-tint,#f3efff));
   border:1px solid color-mix(in srgb,var(--theme-accent,#7252df) 18%,transparent);
   display:none;flex-direction:column;gap:11px;
 }
 .neon-custom-panel.is-open{display:flex;}
 body.dark .neon-custom-panel{
-  background:rgba(15,23,42,.58);border-color:rgba(255,255,255,.1);
+  background:rgba(15,23,42,.64);border-color:rgba(255,255,255,.12);
 }
 .neon-preview-stage{
-  position:relative;border-radius:14px;padding:12px;
+  position:relative;border-radius:15px;padding:12px;
   background:linear-gradient(135deg,#f8fafc,#eef2ff);
-  border:1px solid rgba(15,23,42,.08);
-  display:flex;flex-direction:column;gap:10px;transition:background .2s ease;
+  border:1px solid rgba(15,23,42,.08);color:#0f172a;
+  display:flex;flex-direction:column;gap:10px;transition:background .2s ease,border-color .2s ease,color .2s ease;
 }
 .neon-preview-stage.is-dark{
-  background:linear-gradient(135deg,#0f172a,#1e1b4b);
+  background:linear-gradient(135deg,#0b1120,#1e1b4b);
   border-color:rgba(255,255,255,.12);color:#f8fafc;
 }
 .neon-preview-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;}
 .neon-preview-head b{font-weight:800;}
 .neon-preview-mode-btn{
-  display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:999px;
-  border:1px solid rgba(128,128,140,.25);background:rgba(255,255,255,.65);
+  display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;
+  border:1px solid rgba(128,128,140,.25);background:rgba(255,255,255,.72);
   color:#1e293b;font-size:11px;font-weight:700;cursor:pointer;
 }
 .neon-preview-stage.is-dark .neon-preview-mode-btn{
-  background:rgba(15,23,42,.68);color:#e2e8f0;border-color:rgba(255,255,255,.16);
+  background:rgba(15,23,42,.75);color:#e2e8f0;border-color:rgba(255,255,255,.16);
 }
-.neon-preview-icons{display:flex;align-items:center;justify-content:space-around;gap:8px;padding:4px 0;}
+.neon-preview-icons{display:flex;align-items:center;justify-content:space-around;gap:8px;padding:4px 0 2px;}
 .neon-preview-chip{
-  width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+  width:42px;height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center;
   --stk-c:var(--pv-c,#06b6d4);
   background:color-mix(in srgb,var(--stk-c) 12%,transparent);
-  border:1px solid color-mix(in srgb,var(--stk-c) 72%,var(--pv-border-mix,rgba(255,255,255,.28)));
-  box-shadow:inset 0 0 0 var(--neon-rim-w,0.7px) var(--pv-rim-c,var(--neon-rim-c,rgba(255,255,255,.55))),0 0 var(--neon-box-glow,4.5px) color-mix(in srgb,var(--stk-c) var(--neon-box-alpha,38%),transparent);
+  border:1px solid color-mix(in srgb,var(--stk-c) 72%,var(--pv-border-mix,rgba(255,255,255,.45)));
+  box-shadow:inset 0 0 0 var(--pv-rim-w,0.7px) var(--pv-rim-c,rgba(255,255,255,.65)),0 0 var(--pv-box-glow,4.5px) color-mix(in srgb,var(--stk-c) var(--pv-box-alpha,38%),transparent);
+  transition:box-shadow .15s ease,border-color .15s ease;
 }
 .neon-preview-stage.is-dark .neon-preview-chip{
   background:color-mix(in srgb,var(--stk-c) 18%,transparent);
-  border-color:color-mix(in srgb,var(--stk-c) 86%,var(--pv-border-mix,rgba(0,0,0,.5)));
+  border-color:color-mix(in srgb,var(--stk-c) 80%,var(--pv-border-mix,rgba(0,0,0,.65)));
 }
 .neon-preview-chip svg{
-  width:22px;height:22px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;
-  color:color-mix(in srgb,var(--stk-c) var(--neon-lift,84%),#ffffff);
-  stroke-width:var(--neon-stroke,2.15);
-  filter:saturate(var(--neon-sat,1.68)) contrast(1.08) brightness(var(--neon-bright,1.22)) drop-shadow(0 0 var(--neon-glow-sm,1px) currentColor) drop-shadow(0 0 var(--neon-glow,3px) color-mix(in srgb,var(--stk-c) var(--neon-glow-alpha,85%),transparent));
+  width:21px;height:21px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;
+  color:color-mix(in srgb,var(--stk-c) var(--pv-lift,80%),#ffffff);
+  stroke-width:var(--pv-stroke,2.15);
+  filter:saturate(var(--pv-sat,1.6)) contrast(1.08) brightness(var(--pv-bright,1.12)) drop-shadow(0 0 var(--pv-glow-sm,1px) currentColor) drop-shadow(0 0 var(--pv-glow,2.8px) color-mix(in srgb,var(--stk-c) var(--pv-glow-alpha,85%),transparent));
+}
+.neon-preview-stage.is-off .neon-preview-chip{
+  box-shadow:none;border-color:color-mix(in srgb,var(--stk-c) 24%,transparent);
+}
+.neon-preview-stage.is-off .neon-preview-chip svg,
+.neon-preview-stage.is-off .neon-preview-outline svg,
+.neon-preview-stage.is-off .neon-preview-tri{
+  filter:none !important;color:var(--stk-c,var(--theme-accent,#7c3aed));
+}
+.neon-preview-subrow{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding-top:8px;border-top:1px dashed rgba(128,128,140,.22);
+}
+.neon-preview-task{
+  display:flex;align-items:center;gap:7px;font-size:11px;font-weight:700;
+}
+.neon-preview-task-ico{
+  width:26px;height:26px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;
+  --stk-c:#8b5cf6;
+  background:color-mix(in srgb,var(--stk-c) 12%,transparent);
+  border:1px solid color-mix(in srgb,var(--stk-c) 76%,var(--pv-border-mix,rgba(255,255,255,.45)));
+  box-shadow:inset 0 0 0 var(--pv-rim-w,0.7px) var(--pv-rim-c,rgba(255,255,255,.65)),0 0 var(--pv-box-glow,4.2px) color-mix(in srgb,var(--stk-c) var(--pv-box-alpha,38%),transparent);
+}
+.neon-preview-task-ico svg{
+  width:15px;height:15px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;
+  color:color-mix(in srgb,var(--stk-c) var(--pv-lift,80%),#ffffff);
+  stroke-width:var(--pv-stroke,2.15);
+  filter:saturate(var(--pv-sat,1.6)) contrast(1.08) brightness(var(--pv-bright,1.12)) drop-shadow(0 0 var(--pv-glow-sm,1px) currentColor) drop-shadow(0 0 var(--pv-glow,2.8px) color-mix(in srgb,var(--stk-c) var(--pv-glow-alpha,85%),transparent));
+}
+.neon-preview-stage.is-off .neon-preview-task-ico{box-shadow:none;border-color:color-mix(in srgb,var(--stk-c) 24%,transparent);}
+.neon-preview-stage.is-off .neon-preview-task-ico svg{filter:none;color:var(--stk-c);}
+.neon-preview-tri-wrap{
+  display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;font-weight:800;
+  color:color-mix(in srgb,var(--theme-accent,#7c3aed) 55%,#ffffff);
+  text-shadow:0 0 8px color-mix(in srgb,var(--theme-accent,#7c3aed) 72%,transparent);
+}
+.neon-preview-stage:not(.is-dark) .neon-preview-tri-wrap{
+  color:var(--theme-accent,#7c3aed);
+  text-shadow:0 0 8px color-mix(in srgb,var(--theme-accent,#7c3aed) 45%,transparent);
+}
+.neon-preview-tri{
+  width:11px;height:8px;color:color-mix(in srgb,var(--theme-accent,#7c3aed) var(--pv-lift,42%),#ffffff);
+  filter:saturate(var(--pv-sat,1.6)) brightness(calc(var(--pv-bright,1.12) + 0.1)) drop-shadow(0 0 var(--pv-glow-sm,1.2px) #ffffff) drop-shadow(0 0 calc(var(--pv-glow,2.8px) * 1.2) var(--theme-accent,#7c3aed));
+}
+.neon-preview-outlines{display:flex;align-items:center;gap:10px;}
+.neon-preview-outline{
+  display:inline-flex;align-items:center;justify-content:center;--stk-c:var(--theme-accent,#7c3aed);
+}
+.neon-preview-outline svg{
+  width:19px;height:19px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;
+  color:color-mix(in srgb,var(--stk-c) var(--pv-lift,80%),#ffffff);
+  stroke-width:var(--pv-stroke,2.15);
+  filter:saturate(var(--pv-sat,1.6)) brightness(var(--pv-bright,1.12)) drop-shadow(0 0 var(--pv-glow-sm,0.9px) currentColor) drop-shadow(0 0 var(--pv-glow,2.8px) color-mix(in srgb,var(--stk-c) var(--pv-glow-alpha,85%),transparent));
+}
+.neon-presets-row{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:6px;
+}
+.neon-preset-btn{
+  padding:6px 4px;border-radius:11px;border:1px solid rgba(128,128,140,.22);
+  background:rgba(255,255,255,.58);color:var(--text,#1e293b);
+  font-size:11px;font-weight:700;cursor:pointer;text-align:center;
+  transition:background .16s ease,color .16s ease,border-color .16s ease,transform .12s ease;
+}
+.neon-preset-btn:active{transform:scale(.96);}
+body.dark .neon-preset-btn{background:rgba(30,41,59,.72);color:#e2e8f0;border-color:rgba(255,255,255,.12);}
+.neon-preset-btn.is-active,
+body.dark .neon-preset-btn.is-active{
+  background:var(--theme-accent,#7252df);color:#fff;border-color:transparent;
+  box-shadow:0 3px 10px color-mix(in srgb,var(--theme-accent,#7252df) 36%,transparent);
 }
 .neon-ctrl-grid{display:flex;flex-direction:column;gap:9px;}
 .neon-ctrl-row{display:flex;flex-direction:column;gap:4px;}
 .neon-ctrl-label{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;}
-.neon-ctrl-label span{font-size:11px;font-weight:600;opacity:.72;font-variant-numeric:tabular-nums;}
+.neon-ctrl-label span{
+  font-size:11px;font-weight:700;font-variant-numeric:tabular-nums;
+  padding:1px 7px;border-radius:999px;
+  background:color-mix(in srgb,var(--theme-accent,#7252df) 12%,transparent);
+  color:var(--theme-accent,#7252df);
+}
+body.dark .neon-ctrl-label span{
+  background:color-mix(in srgb,var(--theme-accent,#7252df) 22%,transparent);
+  color:#e2e8f0;
+}
 .neon-ctrl-row input[type="range"]{width:100%;accent-color:var(--theme-accent,#7252df);cursor:pointer;height:5px;}
 .neon-rim-seg{
   display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:2px;
 }
 .neon-rim-seg button{
   padding:6px 8px;border-radius:10px;border:1px solid rgba(128,128,140,.22);
-  background:rgba(255,255,255,.55);font-size:11.5px;font-weight:700;cursor:pointer;
+  background:rgba(255,255,255,.55);color:var(--text,#1e293b);font-size:11.5px;font-weight:700;cursor:pointer;
+  transition:background .16s ease,color .16s ease,border-color .16s ease,transform .12s ease;
 }
+.neon-rim-seg button:active{transform:scale(.97);}
 body.dark .neon-rim-seg button{background:rgba(30,41,59,.7);color:#e2e8f0;border-color:rgba(255,255,255,.12);}
-.neon-rim-seg button.is-active{
+.neon-rim-seg button.is-active,
+body.dark .neon-rim-seg button.is-active{
   background:var(--theme-accent,#7252df);color:#fff;border-color:transparent;
+  box-shadow:0 3px 10px color-mix(in srgb,var(--theme-accent,#7252df) 38%,transparent);
 }
 .neon-custom-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:2px;}
 .neon-reset-btn{
@@ -24068,9 +24357,6 @@ body.dark .neon-rim-seg button{background:rgba(30,41,59,.7);color:#e2e8f0;border
 }
 body.dark .neon-mode-check{background:rgba(30,41,59,.68);border-color:rgba(255,255,255,.12);}
 .neon-mode-check input{accent-color:var(--theme-accent,#7252df);width:15px;height:15px;cursor:pointer;margin:0;}
-.neon-preview-chip{
-  box-shadow:inset 0 0 0 var(--pv-rim-w,var(--neon-rim-w,0.7px)) var(--pv-rim-c,var(--neon-rim-c,rgba(255,255,255,.55))),0 0 var(--neon-box-glow,4.5px) color-mix(in srgb,var(--stk-c) var(--neon-box-alpha,38%),transparent);
-}
 
 
 /* ---------- Smooth Scroll Optimizations (#view-dashboard & #view-stats) ---------- */
@@ -25622,6 +25908,700 @@ body.liho-perf.dark .phone .menu-tile,
 body.liho-perf.dark .phone .goal-card,
 body.liho-perf.dark .phone .settings-card{
   background:var(--card,#1a1c30)!important;
+}
+
+/* Redesigned Task Card (Liho Tasks View) */
+#view-tasks .task-item {
+  position: relative!important;
+  display: flex!important;
+  flex-direction: column!important;
+  align-items: stretch!important;
+  gap: 10px!important;
+  padding: 15px 16px 13px!important;
+  margin: 0 0 14px!important;
+  border-radius: 26px!important;
+  border: 1px solid color-mix(in srgb, var(--theme-accent, #7c3aed) 11%, rgba(255,255,255,.92))!important;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--card, #ffffff) 97%, #f9f7ff), color-mix(in srgb, var(--card, #ffffff) 90%, var(--theme-soft, #f4f0ff)))!important;
+  box-shadow: 0 16px 40px color-mix(in srgb, var(--theme-accent, #7c3aed) 13%, rgba(31, 20, 74, .07)), 0 3px 12px rgba(15, 23, 42, .03)!important;
+  overflow: visible!important;
+}
+body.dark #view-tasks .task-item {
+  background: linear-gradient(160deg, color-mix(in srgb, var(--theme-accent, #7c3aed) 16%, rgba(26, 24, 46, .9)), rgba(18, 17, 34, .92))!important;
+  border-color: color-mix(in srgb, var(--theme-accent, #7c3aed) 28%, rgba(255,255,255,.12))!important;
+  box-shadow: 0 16px 36px rgba(6, 4, 20, .52)!important;
+}
+#view-tasks .task-item.is-done {
+  opacity: .84!important;
+}
+#view-tasks .task-item.is-done::after {
+  display: none!important;
+  content: none!important;
+}
+#view-tasks .task-item.is-done .task-title,
+#view-tasks .task-item.is-done .task-wd-pill,
+#view-tasks .task-item.is-done .task-assignee-pill span,
+#view-tasks .task-item.is-done .task-note-box span,
+#view-tasks .task-item.is-done .task-card-foot span {
+  text-decoration: line-through!important;
+  text-decoration-color: #ef4444!important;
+  text-decoration-thickness: 1.8px!important;
+}
+#view-tasks .task-card-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+#view-tasks .task-card-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+#view-tasks .task-card-ico {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  display: inline-grid;
+  place-items: center;
+  color: var(--theme-accent, #7c3aed);
+}
+#view-tasks .task-card-ico svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#view-tasks .task-title {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--text, #1f1b38);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#view-tasks .task-num-badge {
+  justify-self: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 12.5px;
+  font-weight: 800;
+  background: color-mix(in srgb, var(--theme-accent, #7c3aed) 15%, transparent);
+  color: var(--theme-accent, #7c3aed);
+  border: 1px solid color-mix(in srgb, var(--theme-accent, #7c3aed) 22%, transparent);
+}
+body.dark #view-tasks .task-num-badge {
+  background: color-mix(in srgb, var(--theme-accent, #7c3aed) 26%, transparent);
+  color: color-mix(in srgb, var(--theme-accent, #7c3aed) 40%, #fff);
+}
+#view-tasks .task-more-wrap {
+  justify-self: end;
+  position: relative;
+}
+#view-tasks .task-more-btn {
+  height: 26px;
+  min-width: 36px;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--theme-accent, #7c3aed) 14%, rgba(255,255,255,.9));
+  background: #ffffff;
+  color: var(--text, #1f1b38);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--theme-accent, #7c3aed) 14%, rgba(15, 23, 42, .08));
+}
+body.dark #view-tasks .task-more-btn {
+  background: rgba(255,255,255,.1);
+  border-color: rgba(255,255,255,.16);
+  color: #f5f3ff;
+}
+#view-tasks .task-more-btn svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+#view-tasks .task-more-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 25;
+  min-width: 112px;
+  padding: 5px;
+  border-radius: 14px;
+  background: var(--card, #ffffff);
+  border: 1px solid color-mix(in srgb, var(--theme-accent, #7c3aed) 20%, rgba(148,163,184,.25));
+  box-shadow: 0 12px 28px rgba(15, 23, 42, .16);
+  display: none;
+  flex-direction: column;
+  gap: 3px;
+}
+body.dark #view-tasks .task-more-menu {
+  background: #1f1c36;
+  border-color: rgba(255,255,255,.15);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .45);
+}
+#view-tasks .task-more-wrap.is-open .task-more-menu {
+  display: flex;
+}
+#view-tasks .task-more-menu button {
+  border: 0;
+  background: transparent;
+  color: var(--text, #1f1b38);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  text-align: right;
+}
+#view-tasks .task-more-menu button:hover {
+  background: color-mix(in srgb, var(--theme-accent, #7c3aed) 12%, transparent);
+}
+#view-tasks .task-more-menu button.is-danger,
+body.dark #view-tasks .task-more-menu button.is-danger {
+  color: #ef4444;
+}
+#view-tasks .task-more-menu button.is-danger:hover,
+body.dark #view-tasks .task-more-menu button.is-danger:hover {
+  background: rgba(239, 68, 68, .12);
+}
+#view-tasks .task-more-menu svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* Global Compact Edit/Delete Pill & Floating Mini Menu */
+html body .has-item-options .item-options-trigger {
+  height: 26px!important;
+  min-width: 36px!important;
+  width: auto!important;
+  padding: 0 8px!important;
+  border-radius: 999px!important;
+  border: 1px solid color-mix(in srgb, var(--theme-accent, #7c3aed) 14%, rgba(255,255,255,.9))!important;
+  background: #ffffff!important;
+  color: var(--text, #1f1b38)!important;
+  display: inline-flex!important;
+  align-items: center!important;
+  justify-content: center!important;
+  flex: 0 0 auto!important;
+  cursor: pointer;
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--theme-accent, #7c3aed) 14%, rgba(15, 23, 42, .08))!important;
+  transition: transform .16s ease, box-shadow .16s ease, background .16s ease;
+}
+html body.dark .has-item-options .item-options-trigger {
+  background: rgba(255,255,255,.1)!important;
+  border-color: rgba(255,255,255,.16)!important;
+  color: #f5f3ff!important;
+}
+html body .has-item-options .item-options-trigger:active {
+  transform: scale(.92);
+}
+html body .has-item-options .item-options-trigger svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+.liho-mini-more-menu {
+  position: fixed;
+  z-index: 12050;
+  min-width: 118px;
+  padding: 5px;
+  border-radius: 14px;
+  background: var(--card, #ffffff);
+  border: 1px solid color-mix(in srgb, var(--theme-accent, #7c3aed) 20%, rgba(148,163,184,.25));
+  box-shadow: 0 12px 28px rgba(15, 23, 42, .16);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  animation: lihoMiniMenuIn .16s cubic-bezier(.22,1,.36,1) both;
+}
+body.dark .liho-mini-more-menu {
+  background: #1f1c36;
+  border-color: rgba(255,255,255,.15);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .45);
+}
+.liho-mini-more-menu.is-closing {
+  opacity: 0;
+  transform: scale(.95);
+  transition: opacity .12s ease, transform .12s ease;
+}
+.liho-mini-more-menu button {
+  border: 0;
+  background: transparent;
+  color: var(--text, #1f1b38);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  text-align: right;
+  white-space: nowrap;
+}
+body.dark .liho-mini-more-menu button {
+  color: #f5f3ff;
+}
+.liho-mini-more-menu button:hover {
+  background: color-mix(in srgb, var(--theme-accent, #7c3aed) 12%, transparent);
+}
+.liho-mini-more-menu button.is-danger,
+body.dark .liho-mini-more-menu button.is-danger {
+  color: #ef4444;
+}
+.liho-mini-more-menu button.is-danger:hover,
+body.dark .liho-mini-more-menu button.is-danger:hover {
+  background: rgba(239, 68, 68, .12);
+}
+.liho-mini-more-menu button:disabled {
+  opacity: .38;
+  cursor: not-allowed;
+}
+.liho-mini-more-menu svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+@keyframes lihoMiniMenuIn {
+  from { opacity: 0; transform: translateY(-4px) scale(.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+#view-tasks .task-card-divider {
+  height: 1px;
+  width: 100%;
+  background: color-mix(in srgb, var(--theme-accent, #7c3aed) 14%, rgba(148,163,184,.18));
+}
+#view-tasks .task-weekdays-strip {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: clamp(4px, 1.5vw, 8px);
+  padding: 6px 0 2px;
+  margin: 0 -4px;
+}
+#view-tasks .task-wd-cell {
+  flex: 1 1 auto;
+  min-width: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 18px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#view-tasks .task-wd-pill {
+  font-size: clamp(9.2px, 2.5vw, 10.2px);
+  font-weight: 700;
+  color: var(--text, #2d264b);
+  padding: 4px 2px;
+  border-radius: 999px;
+  white-space: nowrap;
+  position: relative;
+  z-index: 2;
+  transition: color .3s cubic-bezier(.22,1,.36,1), opacity .3s cubic-bezier(.22,1,.36,1), background .32s cubic-bezier(.22,1,.36,1), box-shadow .32s cubic-bezier(.22,1,.36,1), transform .25s ease;
+}
+body.dark #view-tasks .task-wd-pill {
+  color: rgba(226, 232, 240, .62);
+}
+#view-tasks .task-wd-cell.is-dim .task-wd-pill {
+  opacity: .24;
+  font-weight: 500;
+  color: #64748b;
+}
+body.dark #view-tasks .task-wd-cell.is-dim .task-wd-pill {
+  opacity: .18;
+  color: #94a3b8;
+}
+#view-tasks .task-wd-cell.is-near:not(.is-today-on) .task-wd-pill {
+  opacity: .48;
+}
+#view-tasks .task-wd-cell.is-dim.is-near .task-wd-pill {
+  opacity: .28;
+}
+#view-tasks .task-wd-cell.is-selected .task-wd-pill {
+  opacity: .66;
+  font-weight: 700;
+  color: var(--text, #1f1b38);
+}
+body.dark #view-tasks .task-wd-cell.is-selected .task-wd-pill {
+  opacity: .56;
+  color: #cbd5e1;
+}
+#view-tasks .task-wd-cell.is-today-on .task-wd-pill {
+  opacity: 1;
+  font-weight: 800;
+  border: 0;
+  box-shadow: none;
+  text-shadow: none;
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--theme-accent, #7c3aed) 35%, #ffffff) 0%,
+    color-mix(in srgb, var(--theme-accent, #7c3aed) 72%, #ffffff) 30%,
+    var(--theme-accent, #7c3aed) 68%,
+    var(--theme-accent, #7c3aed) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter:
+    drop-shadow(0 -1px 1px rgba(15, 23, 42, .18))
+    drop-shadow(0 1px 2px rgba(255, 255, 255, .95))
+    drop-shadow(0 2px 7px color-mix(in srgb, var(--theme-accent, #7c3aed) 52%, transparent));
+}
+body.dark #view-tasks .task-wd-cell.is-today-on .task-wd-pill {
+  opacity: 1;
+  border: 0;
+  box-shadow: none;
+  text-shadow: none;
+  background: linear-gradient(
+    to top,
+    #ffffff 0%,
+    color-mix(in srgb, var(--theme-accent, #7c3aed) 38%, #ffffff) 26%,
+    color-mix(in srgb, var(--theme-accent, #7c3aed) 84%, #ffffff) 58%,
+    var(--theme-accent, #7c3aed) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter:
+    drop-shadow(0 -1px 1.2px rgba(0, 0, 0, .92))
+    drop-shadow(0 -2.2px 3px rgba(0, 0, 0, .82))
+    drop-shadow(0 1px 2px rgba(255, 255, 255, .48))
+    drop-shadow(0 2px 11px color-mix(in srgb, var(--theme-accent, #7c3aed) 85%, transparent));
+}
+body.liho-neon-icons #view-tasks .task-wd-cell.is-today-on .task-wd-pill {
+  filter:
+    saturate(1.18)
+    brightness(1.06)
+    drop-shadow(0 -1px 1px rgba(15, 23, 42, .22))
+    drop-shadow(0 1px 2px rgba(255, 255, 255, .96))
+    drop-shadow(0 2px 9px color-mix(in srgb, var(--theme-accent, #7c3aed) 64%, transparent));
+}
+body.dark.liho-neon-icons #view-tasks .task-wd-cell.is-today-on .task-wd-pill {
+  filter:
+    saturate(1.22)
+    brightness(1.08)
+    drop-shadow(0 -1px 1.2px rgba(0, 0, 0, .92))
+    drop-shadow(0 -2.2px 3px rgba(0, 0, 0, .84))
+    drop-shadow(0 1px 2px rgba(255, 255, 255, .58))
+    drop-shadow(0 2px 13px var(--theme-accent, #7c3aed));
+}
+#view-tasks .task-wd-cell.is-today-off .task-wd-pill {
+  opacity: .32;
+  font-weight: 500;
+}
+#view-tasks .task-wd-beacon {
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 68px;
+  height: 48px;
+  pointer-events: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 1;
+  transition: opacity .32s ease, transform .32s cubic-bezier(.22,1,.36,1);
+}
+#view-tasks .task-wd-beam {
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 58px;
+  height: 36px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .3s cubic-bezier(.22,1,.36,1);
+}
+#view-tasks .task-wd-beam::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    conic-gradient(from 323deg at 50% 97%,
+      transparent 0deg,
+      color-mix(in srgb, var(--theme-accent, #7c3aed) 16%, transparent) 10deg,
+      color-mix(in srgb, var(--theme-accent, #7c3aed) 40%, transparent) 24deg,
+      color-mix(in srgb, var(--theme-accent, #7c3aed) 56%, #ffffff) 37deg,
+      color-mix(in srgb, var(--theme-accent, #7c3aed) 40%, transparent) 50deg,
+      color-mix(in srgb, var(--theme-accent, #7c3aed) 16%, transparent) 64deg,
+      transparent 74deg);
+  -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,.92) 0%, rgba(0,0,0,.76) 46%, rgba(0,0,0,.22) 84%, transparent 100%);
+  mask-image: linear-gradient(to top, rgba(0,0,0,.92) 0%, rgba(0,0,0,.76) 46%, rgba(0,0,0,.22) 84%, transparent 100%);
+  filter: blur(2px);
+}
+#view-tasks .task-wd-cell.is-today-on .task-wd-beam {
+  opacity: 1;
+}
+body.dark #view-tasks .task-wd-cell.is-today-on .task-wd-beam::before {
+  background:
+    conic-gradient(from 323deg at 50% 97%,
+      transparent 0deg,
+      color-mix(in srgb, var(--theme-accent, #7c3aed) 24%, transparent) 10deg,
+      color-mix(in srgb, var(--theme-accent, #7c3aed) 60%, transparent) 24deg,
+      color-mix(in srgb, var(--theme-accent, #7c3aed) 74%, #ffffff) 37deg,
+      color-mix(in srgb, var(--theme-accent, #7c3aed) 60%, transparent) 50deg,
+      color-mix(in srgb, var(--theme-accent, #7c3aed) 24%, transparent) 64deg,
+      transparent 74deg);
+  filter: blur(2.1px) brightness(1.06);
+}
+body.liho-neon-icons #view-tasks .task-wd-cell.is-today-on .task-wd-beam::before {
+  filter: blur(2px) brightness(1.1);
+}
+#view-tasks .task-wd-tri-svg {
+  width: 12px;
+  height: 9px;
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+  transition: color .28s ease, filter .28s ease, opacity .28s ease;
+}
+#view-tasks .task-wd-cell.is-today-on .task-wd-tri-svg {
+  color: var(--theme-accent, #7c3aed);
+  filter:
+    drop-shadow(0 1.5px 2.5px rgba(15, 23, 42, .2))
+    drop-shadow(0 0 5px color-mix(in srgb, var(--theme-accent, #7c3aed) 65%, transparent));
+}
+body.dark #view-tasks .task-wd-cell.is-today-on .task-wd-tri-svg {
+  color: color-mix(in srgb, var(--theme-accent, #7c3aed) 82%, #ffffff);
+  filter:
+    drop-shadow(0 2px 4px rgba(0, 0, 0, .65))
+    drop-shadow(0 0 4px color-mix(in srgb, var(--theme-accent, #7c3aed) 70%, #ffffff))
+    drop-shadow(0 0 9px color-mix(in srgb, var(--theme-accent, #7c3aed) 85%, transparent));
+}
+body.liho-neon-icons #view-tasks .task-wd-cell.is-today-on .task-wd-tri-svg {
+  color: color-mix(in srgb, var(--theme-accent, #7c3aed) 40%, #ffffff);
+  filter:
+    saturate(var(--neon-sat, 1.65))
+    contrast(1.12)
+    brightness(calc(var(--neon-bright, 1.12) + 0.12))
+    drop-shadow(0 0 var(--neon-glow-sm, 1.4px) #ffffff)
+    drop-shadow(0 0 calc(var(--neon-glow, 2.8px) * 1.25) var(--theme-accent, #7c3aed))
+    drop-shadow(0 0 calc(var(--neon-glow, 2.8px) * 2.4) color-mix(in srgb, var(--theme-accent, #7c3aed) var(--neon-glow-alpha, 90%), transparent)) !important;
+}
+body.liho-neon-icons #view-tasks .task-wd-cell.is-today-on .task-wd-tri-svg path {
+  stroke: color-mix(in srgb, var(--theme-accent, #7c3aed) 65%, #ffffff);
+  stroke-width: 0.9px;
+  stroke-linejoin: round;
+}
+body.dark.liho-neon-icons #view-tasks .task-wd-cell.is-today-on .task-wd-tri-svg {
+  color: color-mix(in srgb, var(--theme-accent, #7c3aed) 28%, #ffffff);
+  filter:
+    saturate(calc(var(--neon-sat, 1.65) + 0.1))
+    contrast(1.15)
+    brightness(calc(var(--neon-bright, 1.12) + 0.18))
+    drop-shadow(0 0 calc(var(--neon-glow-sm, 1.4px) + 0.4px) #ffffff)
+    drop-shadow(0 0 calc(var(--neon-glow, 2.8px) * 1.45) var(--theme-accent, #7c3aed))
+    drop-shadow(0 0 calc(var(--neon-glow, 2.8px) * 2.8) color-mix(in srgb, var(--theme-accent, #7c3aed) var(--neon-glow-alpha, 94%), transparent)) !important;
+}
+body.liho-neon-icons #view-tasks .task-card-ico {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  border-radius: 10px;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+  border: 1px solid color-mix(in srgb, currentColor 76%, var(--neon-border-mix, rgba(255, 255, 255, 0.45)));
+  box-shadow: inset 0 0 0 var(--neon-rim-w, 0.7px) var(--neon-rim-c, rgba(255, 255, 255, 0.65)), 0 0 var(--neon-box-glow, 4.2px) color-mix(in srgb, currentColor var(--neon-box-alpha, 38%), transparent);
+}
+body.dark.liho-neon-icons #view-tasks .task-card-ico {
+  background: color-mix(in srgb, currentColor 18%, transparent);
+  border-color: color-mix(in srgb, currentColor 82%, var(--neon-border-mix, rgba(0, 0, 0, 0.65)));
+  box-shadow: inset 0 0 0 var(--neon-rim-w, 0.7px) var(--neon-rim-c, rgba(0, 0, 0, 0.7)), 0 0 calc(var(--neon-box-glow, 4.2px) + 0.5px) color-mix(in srgb, currentColor calc(var(--neon-box-alpha, 38%) + 8%), transparent);
+}
+body.liho-neon-icons #view-tasks .task-card-ico svg {
+  width: 17px;
+  height: 17px;
+  color: color-mix(in srgb, currentColor var(--neon-lift, 82%), #ffffff) !important;
+  stroke-width: var(--neon-stroke, 2.15) !important;
+  filter: saturate(var(--neon-sat, 1.55)) contrast(1.1) brightness(var(--neon-bright, 1.15)) drop-shadow(0 0 var(--neon-glow-sm, 0.9px) currentColor) drop-shadow(0 0 var(--neon-glow, 2.8px) color-mix(in srgb, currentColor var(--neon-glow-alpha, 85%), transparent)) !important;
+}
+body.dark.liho-neon-icons #view-tasks .task-card-ico svg {
+  color: color-mix(in srgb, currentColor 74%, #ffffff) !important;
+  filter: saturate(calc(var(--neon-sat, 1.55) + 0.08)) contrast(1.1) brightness(calc(var(--neon-bright, 1.15) + 0.08)) drop-shadow(0 0 var(--neon-glow-sm, 1px) currentColor) drop-shadow(0 0 calc(var(--neon-glow, 2.8px) + 0.6px) color-mix(in srgb, currentColor var(--neon-glow-alpha, 88%), transparent)) !important;
+}
+#view-tasks .task-dn-svg {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 17px;
+  overflow: visible;
+}
+body.liho-neon-icons #view-tasks .task-assignee-pill svg,
+body.liho-neon-icons #view-tasks .task-note-box svg,
+body.liho-neon-icons #view-tasks .task-card-foot svg:not(.task-dn-svg) {
+  stroke-width: var(--neon-stroke, 2.15) !important;
+  filter: saturate(var(--neon-sat, 1.55)) contrast(1.1) brightness(var(--neon-bright, 1.1)) drop-shadow(0 0 var(--neon-glow-sm, 0.9px) currentColor) drop-shadow(0 0 var(--neon-glow, 2.6px) color-mix(in srgb, currentColor var(--neon-glow-alpha, 82%), transparent)) !important;
+}
+body.liho-neon-icons #view-tasks .task-dn-svg {
+  filter: saturate(1.2) drop-shadow(0 0 4px color-mix(in srgb, currentColor 65%, transparent));
+}
+body.dark.liho-neon-icons #view-tasks .task-assignee-pill svg,
+body.dark.liho-neon-icons #view-tasks .task-note-box svg,
+body.dark.liho-neon-icons #view-tasks .task-card-foot svg:not(.task-dn-svg) {
+  filter: saturate(calc(var(--neon-sat, 1.55) + 0.08)) contrast(1.1) brightness(calc(var(--neon-bright, 1.1) + 0.08)) drop-shadow(0 0 var(--neon-glow-sm, 1px) currentColor) drop-shadow(0 0 calc(var(--neon-glow, 2.6px) + 0.6px) color-mix(in srgb, currentColor var(--neon-glow-alpha, 86%), transparent)) !important;
+}
+#view-tasks .task-wd-cell.is-today-off .task-wd-tri-svg {
+  color: rgba(100, 116, 139, .38);
+  filter: none !important;
+  opacity: .68;
+}
+body.dark #view-tasks .task-wd-cell.is-today-off .task-wd-tri-svg {
+  color: rgba(148, 163, 184, .24);
+}
+#view-tasks .task-card-mid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+#view-tasks .task-assignee-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: color-mix(in srgb, var(--theme-accent, #7c3aed) 13%, transparent);
+  color: var(--theme-accent, #7c3aed);
+}
+body.dark #view-tasks .task-assignee-pill {
+  background: color-mix(in srgb, var(--theme-accent, #7c3aed) 24%, transparent);
+  color: color-mix(in srgb, var(--theme-accent, #7c3aed) 45%, #fff);
+}
+#view-tasks .task-assignee-pill svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#view-tasks .task-check {
+  position: relative!important;
+  width: 25px!important;
+  height: 25px!important;
+  flex: 0 0 25px!important;
+  border-radius: 50%!important;
+  border: 2px solid var(--theme-accent, #7c3aed)!important;
+  background: transparent!important;
+  color: #22c55e;
+  display: grid!important;
+  place-items: center!important;
+  overflow: visible!important;
+  cursor: pointer;
+}
+#view-tasks .task-item.is-done .task-check {
+  border-color: #22c55e!important;
+  background: rgba(34, 197, 94, .14)!important;
+  box-shadow: 0 0 12px rgba(34, 197, 94, .28)!important;
+}
+#view-tasks .task-item.is-done .task-check svg {
+  width: 28px!important;
+  height: 28px!important;
+  stroke: #22c55e!important;
+  stroke-width: 2.9!important;
+  fill: none!important;
+  stroke-linecap: round!important;
+  stroke-linejoin: round!important;
+  transform: translate(3px, -4px);
+  filter: drop-shadow(0 2px 5px rgba(34, 197, 94, .35));
+  pointer-events: none;
+}
+#view-tasks .task-note-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--theme-accent, #7c3aed) 6%, rgba(148, 163, 184, .11));
+  color: var(--muted, #64748b);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+body.dark #view-tasks .task-note-box {
+  background: rgba(255, 255, 255, .06);
+  color: rgba(245, 243, 255, .72);
+}
+#view-tasks .task-note-box svg {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: .85;
+}
+#view-tasks .task-card-foot {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text, #1f1b38);
+  padding-top: 2px;
+}
+#view-tasks .task-foot-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  justify-self: start;
+}
+#view-tasks .task-foot-freq {
+  justify-self: center;
+  text-align: center;
+  white-space: nowrap;
+}
+#view-tasks .task-foot-time {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  justify-self: end;
+}
+#view-tasks .task-foot-date svg,
+#view-tasks .task-foot-time svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: .85;
 }
 </style>
 </head>
@@ -27778,18 +28758,42 @@ body.liho-perf.dark .phone .settings-card{
                   <label class="liho-td-switch" aria-label="آیکن‌های نئونی"><input type="checkbox" id="tdNeonIconsToggle" onchange="setNeonIcons(this.checked)"><span class="liho-td-switch-track"></span></label>
                 </div>
               </div>
-              <div class="neon-custom-panel" id="neonCustomPanel" data-td-search="آیکن‌های نئونی تنظیم دستی هاله شفافیت براقیت">
+              <div class="neon-custom-panel" id="neonCustomPanel" data-td-search="آیکن‌های نئونی تنظیم دستی هاله شفافیت براقیت اشباع مغز نئون پریست">
                 <div class="neon-preview-stage" id="neonPreviewStage">
                   <div class="neon-preview-head">
-                    <b>پیش‌نمایش زنده نئون <small id="neonPreviewStatus" style="font-weight:600;opacity:.7"></small></b>
+                    <b>پیش‌نمایش زنده نئون <small id="neonPreviewStatus" style="font-weight:600;opacity:.75"></small></b>
                     <button type="button" class="neon-preview-mode-btn" id="neonPreviewModeBtn" onclick="toggleNeonPreviewDark()">حالت شب</button>
                   </div>
                   <div class="neon-preview-icons" id="neonPreviewIcons">
                     <span class="neon-preview-chip" style="--pv-c:#06b6d4" title="آبی فیروزه‌ای"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18"></path><path d="m17 8-5-5-5 5"></path><path d="M4 17h16"></path></svg></span>
                     <span class="neon-preview-chip" style="--pv-c:#ec4899" title="صورتی سرخابی"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"></path></svg></span>
                     <span class="neon-preview-chip" style="--pv-c:#f59e0b" title="کهربایی"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7Z"></path></svg></span>
-                    <span class="neon-preview-chip" style="--pv-c:#312e81" title="رنگ تیره"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="3"></rect><path d="M4 10h16"></path></svg></span>
+                    <span class="neon-preview-chip" style="--pv-c:#10b981" title="زمردی"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="3"></rect><path d="M4 10h16"></path></svg></span>
                   </div>
+                  <div class="neon-preview-subrow">
+                    <div class="neon-preview-task">
+                      <span class="neon-preview-task-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.1 5.6L20 10l-5.9 1.4L12 17l-2.1-5.6L4 10l5.9-1.4Z"></path></svg></span>
+                      <span>کارت وظیفه</span>
+                    </div>
+                    <div class="neon-preview-tri-wrap">
+                      <span>چهارشنبه</span>
+                      <svg class="neon-preview-tri" viewBox="0 0 12 9" aria-hidden="true"><path d="M6 1.5L10.5 8H1.5Z" fill="currentColor"></path></svg>
+                    </div>
+                    <div class="neon-preview-outlines">
+                      <span class="neon-preview-outline" title="نوار پایین"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 10v10h14V10"></path></svg></span>
+                      <span class="neon-preview-outline" title="آیکون خطی"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M12 8v4l3 2"></path></svg></span>
+                    </div>
+                  </div>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;font-weight:700;opacity:.82;padding:0 2px">
+                  <span id="neonEditModeLabel">در حال تنظیم: حالت روز</span>
+                  <button type="button" onclick="toggleNeonPreviewDark()" id="neonEditModeSwitchBtn" style="border:0;background:transparent;color:var(--theme-accent,#7252df);font-size:11px;font-weight:800;cursor:pointer;padding:0">تغییر به حالت شب</button>
+                </div>
+                <div class="neon-presets-row" id="neonPresetsRow" role="group" aria-label="پریست‌های سریع نئون">
+                  <button type="button" class="neon-preset-btn" data-preset="soft" onclick="applyNeonPreset(&#39;soft&#39;)">ملایم</button>
+                  <button type="button" class="neon-preset-btn" data-preset="balanced" onclick="applyNeonPreset(&#39;balanced&#39;)">متعادل</button>
+                  <button type="button" class="neon-preset-btn" data-preset="ultra" onclick="applyNeonPreset(&#39;ultra&#39;)">فوق‌نئون</button>
+                  <button type="button" class="neon-preset-btn" data-preset="glass" onclick="applyNeonPreset(&#39;glass&#39;)">شیشه‌ای</button>
                 </div>
                 <div class="neon-mode-checks">
                   <label class="neon-mode-check"><input type="checkbox" id="neonCtrlEnableLight" checked onchange="updateNeonConfig(&#39;enableLight&#39;,this.checked)"><span>در حالت روز</span></label>
@@ -27797,24 +28801,32 @@ body.liho-perf.dark .phone .settings-card{
                 </div>
                 <div class="neon-ctrl-grid">
                   <div class="neon-ctrl-row">
-                    <div class="neon-ctrl-label"><b>هاله نئون</b><span id="neonValGlow">2.8px</span></div>
-                    <input type="range" id="neonCtrlGlow" min="0" max="8" step="0.5" value="2.8" oninput="updateNeonConfig(&#39;glow&#39;,this.value)">
+                    <div class="neon-ctrl-label"><b>وسعت هاله نئون</b><span id="neonValGlow">2.8px</span></div>
+                    <input type="range" id="neonCtrlGlow" min="0" max="12" step="0.25" value="2.8" oninput="updateNeonConfig(&#39;glow&#39;,this.value)">
                   </div>
                   <div class="neon-ctrl-row">
-                    <div class="neon-ctrl-label"><b>شفافیت هاله و کادر</b><span id="neonValAlpha">85%</span></div>
-                    <input type="range" id="neonCtrlAlpha" min="20" max="100" step="5" value="85" oninput="updateNeonConfig(&#39;alpha&#39;,this.value)">
+                    <div class="neon-ctrl-label"><b>شدت و شفافیت هاله</b><span id="neonValAlpha">85%</span></div>
+                    <input type="range" id="neonCtrlAlpha" min="10" max="100" step="1" value="85" oninput="updateNeonConfig(&#39;alpha&#39;,this.value)">
                   </div>
                   <div class="neon-ctrl-row">
-                    <div class="neon-ctrl-label"><b>براقیت و نور رنگ</b><span id="neonValBright">110%</span></div>
-                    <input type="range" id="neonCtrlBright" min="90" max="160" step="2" value="110" oninput="updateNeonConfig(&#39;bright&#39;,this.value)">
+                    <div class="neon-ctrl-label"><b>درخشندگی و نور رنگ</b><span id="neonValBright">112%</span></div>
+                    <input type="range" id="neonCtrlBright" min="85" max="180" step="1" value="112" oninput="updateNeonConfig(&#39;bright&#39;,this.value)">
+                  </div>
+                  <div class="neon-ctrl-row">
+                    <div class="neon-ctrl-label"><b>اشباع و زنده بودن رنگ</b><span id="neonValSat">160%</span></div>
+                    <input type="range" id="neonCtrlSat" min="100" max="230" step="5" value="160" oninput="updateNeonConfig(&#39;sat&#39;,this.value)">
+                  </div>
+                  <div class="neon-ctrl-row">
+                    <div class="neon-ctrl-label"><b>سفیدی و درخشش مغز نئون</b><span id="neonValCoreLift">20%</span></div>
+                    <input type="range" id="neonCtrlCoreLift" min="0" max="60" step="2" value="20" oninput="updateNeonConfig(&#39;coreLift&#39;,this.value)">
                   </div>
                   <div class="neon-ctrl-row">
                     <div class="neon-ctrl-label"><b>ضخامت خط آیکون</b><span id="neonValStroke">2.15</span></div>
-                    <input type="range" id="neonCtrlStroke" min="1.2" max="3" step="0.05" value="2.15" oninput="updateNeonConfig(&#39;stroke&#39;,this.value)">
+                    <input type="range" id="neonCtrlStroke" min="1" max="3.4" step="0.05" value="2.15" oninput="updateNeonConfig(&#39;stroke&#39;,this.value)">
                   </div>
                   <div class="neon-ctrl-row">
                     <div class="neon-ctrl-label"><b>ضخامت لاین دور کادر</b><span id="neonValRimW">0.7px</span></div>
-                    <input type="range" id="neonCtrlRimW" min="0" max="1.8" step="0.1" value="0.7" oninput="updateNeonConfig(&#39;rimWidth&#39;,this.value)">
+                    <input type="range" id="neonCtrlRimW" min="0" max="2.4" step="0.05" value="0.7" oninput="updateNeonConfig(&#39;rimWidth&#39;,this.value)">
                   </div>
                   <div class="neon-ctrl-row">
                     <div class="neon-ctrl-label"><b>لاین دور کادر در حالت روز</b><span id="neonValRimLight">سفید</span></div>
@@ -36617,8 +37629,54 @@ function taskCatById(id){
   return cats.find(c=>c.id===id)||cats[0];
 }
 function clearTaskDate(){clearDateValue('taskDate');}
+function faTime12(value){
+  const parts=String(value||'').split(':');
+  const h=parseInt(parts[0],10),m=parseInt(parts[1],10);
+  if(!Number.isFinite(h)||!Number.isFinite(m))return faTime(value);
+  const h12=((h%12)||12);
+  const txt=`${String(h12).padStart(2,'0')}:${String(m).padStart(2,'0')}`;
+  return txt.replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
+}
+function renderDayNightMorphSvg(value){
+  const parts=String(value||'').split(':');
+  const h=parseInt(parts[0],10),m=parseInt(parts[1],10)||0;
+  if(!Number.isFinite(h))return '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+  const hr=((h%24)+24)%24 + m/60;
+  const smooth=(e0,e1,x)=>{const t=Math.max(0,Math.min(1,(x-e0)/(e1-e0)));return t*t*(3-2*t);};
+  let sun=0;
+  if(hr>=5&&hr<12) sun=smooth(5,8,hr);
+  else if(hr>=12&&hr<20) sun=1-smooth(16,19,hr);
+  const moon=1-sun;
+  const coreColor=sun>0.65?'#f59e0b':(sun>0.2?'#fb923c':'#818cf8');
+  const mid=++window.__lihoDnMaskId||(window.__lihoDnMaskId=1);
+  const maskId='dnM'+mid;
+  const cutCx=(23.5-moon*7.6).toFixed(2);
+  const cutCy=(4.5+moon*4.2).toFixed(2);
+  const cutR=(moon*5.5).toFixed(2);
+  const discR=(5.2+sun*0.3).toFixed(2);
+  const rayOp=(Math.max(0,(sun-0.25)/0.75)).toFixed(2);
+  const starOp=(Math.max(0,(moon-0.35)/0.65)).toFixed(2);
+  const rays=[[12,2.2,12,4.1],[12,19.9,12,21.8],[2.2,12,4.1,12],[19.9,12,21.8,12],[5.1,5.1,6.5,6.5],[17.5,17.5,18.9,18.9],[18.9,5.1,17.5,6.5],[6.5,17.5,5.1,18.9]]
+    .map(([x1,y1,x2,y2])=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${coreColor}" stroke-width="1.9" stroke-linecap="round"/>`).join('');
+  return `<svg class="task-dn-svg" viewBox="0 0 24 24" aria-hidden="true" style="color:${coreColor};stroke:none;fill:none"><defs><mask id="${maskId}"><rect width="24" height="24" fill="#fff"/><circle cx="${cutCx}" cy="${cutCy}" r="${cutR}" fill="#000"/></mask></defs><g opacity="${rayOp}">${rays}</g><circle cx="12" cy="12" r="${discR}" fill="${coreColor}" mask="url(#${maskId})"/><path d="M18.6 5.2l.55 1.35 1.35.55-1.35.55-.55 1.35-.55-1.35-1.35-.55 1.35-.55Z" fill="${coreColor}" opacity="${starOp}"/></svg>`;
+}
+function applyColorToTaskIconSvg(svgHtml,colorVal,gradKey){
+  const col=String(colorVal||'').trim();
+  if(!col||!col.includes('gradient'))return svgHtml;
+  const hexes=(typeof extractHexColors==='function'?extractHexColors(col):col.match(/#[0-9a-f]{3,8}/gi))||[];
+  if(hexes.length<2)return svgHtml;
+  const gid='tIcoG_'+String(gradKey||((window.__lihoTaskGradId=(window.__lihoTaskGradId||0)+1))).replace(/[^a-zA-Z0-9_-]/g,'');
+  const stops=hexes.map((hx,i)=>`<stop offset="${Math.round((i/(hexes.length-1))*100)}%" stop-color="${hx}"/>`).join('');
+  const defs=`<defs><linearGradient id="${gid}" x1="0%" y1="0%" x2="100%" y2="100%">${stops}</linearGradient></defs>`;
+  return String(svgHtml||'').replace(/<svg\b([^>]*)>/i,(_,attrs)=>`<svg${attrs} style="stroke:url(#${gid})">${defs}`);
+}
 function syncTimePickerDisplay(id,value){const display=document.getElementById(id+'Display');if(!display)return;if(!value){display.textContent='انتخاب ساعت';return;}const [hour,minute]=value.split(':');display.textContent=`${hour}:${minute}`.replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[Number(d)]);}
-function syncTaskTimeDisplay(value){syncTimePickerDisplay('taskTime',value);}
+function syncTaskTimeDisplay(value){
+  const display=document.getElementById('taskTimeDisplay');
+  if(!display)return;
+  if(!value){display.textContent='انتخاب ساعت';return;}
+  display.innerHTML=`<span style="display:inline-flex;align-items:center;gap:6px">${renderDayNightMorphSvg(value)}<span>${faTime12(value)}</span></span>`;
+}
 
 function inferTaskCategory(title){
   const s=String(title||'');
@@ -37187,6 +38245,41 @@ function syncRepeatingTasks(allTasks){
   });
   if(changed)save();
 }
+function toggleTaskMoreMenu(btn,ev){
+  if(ev)ev.stopPropagation();
+  const wrap=btn?.closest('.task-more-wrap');
+  if(!wrap)return;
+  const willOpen=!wrap.classList.contains('is-open');
+  document.querySelectorAll('#view-tasks .task-more-wrap.is-open').forEach(w=>w.classList.remove('is-open'));
+  if(willOpen)wrap.classList.add('is-open');
+}
+window.previewTaskWeekday=function(cell){
+  const strip=cell?.closest('.task-weekdays-strip');
+  if(!strip)return;
+  const targetIdx=Number(cell.dataset.wdIdx);
+  const beacon=strip.querySelector('.task-wd-beacon');
+  const cells=[...strip.querySelectorAll('.task-wd-cell')];
+  cells.forEach(c=>{
+    const idx=Number(c.dataset.wdIdx);
+    const isSel=c.dataset.selected==='1';
+    c.classList.remove('is-today-on','is-today-off','is-selected','is-dim','is-near');
+    if(idx===targetIdx){
+      c.classList.add(isSel?'is-today-on':'is-today-off');
+      if(beacon)c.appendChild(beacon);
+    }else{
+      c.classList.add(isSel?'is-selected':'is-dim');
+      if(Math.abs(idx-targetIdx)===1)c.classList.add('is-near');
+    }
+  });
+};
+if(!window.__lihoTaskMenuCloser){
+  window.__lihoTaskMenuCloser=true;
+  document.addEventListener('click',e=>{
+    if(!e.target||!e.target.closest||!e.target.closest('.task-more-wrap')){
+      document.querySelectorAll('#view-tasks .task-more-wrap.is-open').forEach(w=>w.classList.remove('is-open'));
+    }
+  });
+}
 function renderTasks(){
   const el=document.getElementById('taskList');if(!el)return;
   const cats=ensureTaskCategories();
@@ -37200,9 +38293,10 @@ function renderTasks(){
   const svgAll='<svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>';
   const svgCal='<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg>';
   const svgClock='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
-  const svgRepeat='<svg viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>';
   const svgTrash='<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-13"/></svg>';
-  const svgNote='<svg viewBox="0 0 24 24"><path d="M4 4h16v12l-4 4H4zM16 20v-4h4M8 9h8M8 13h5"/></svg>';
+  const svgNote='<svg viewBox="0 0 24 24"><path d="M11 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-6"/><path d="M18.5 2.5a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>';
+  const svgMore='<svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="18" cy="12" r="1.8"/></svg>';
+  const svgEdit='<svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
   const svgTarget='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>';
   const svgChart='<svg viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5M12 16V7M17 16v-8"/></svg>';
   const assignees=[...new Set(['خودم',...allTasks.map(t=>t.assignee||'خودم')])];
@@ -37219,12 +38313,16 @@ function renderTasks(){
     catStrip.innerHTML=`<button type="button" class="cl-filter-chip${taskViewState.category==='all'?' is-active':''}" onclick="setTaskCategoryFilter('all')">${svgAll}<span>همه دسته‌ها</span></button>`
       +cats.map(c=>{
         const active=taskViewState.category===c.id;
-        const chipStyle=(active&&c.color)?` style="border-color:${escapeHtml(c.color)};background:${softBgFromHex(c.color)};color:${escapeHtml(c.color)}"`:'';
-        const icoWrap=c.color?`<span style="display:inline-flex;color:${escapeHtml(c.color)}">${c.svg}</span>`:c.svg;
+        const chipStyle=(active&&c.color)?` style="border-color:${escapeHtml(solidColorFromValue(c.color))};background:${softBgFromHex(c.color)};color:${escapeHtml(solidColorFromValue(c.color))}"`:'';
+        const icoWrap=c.color?`<span style="display:inline-flex;color:${escapeHtml(solidColorFromValue(c.color))}">${applyColorToTaskIconSvg(c.svg,c.color,'cat_'+c.id)}</span>`:c.svg;
         return `<button type="button" class="cl-filter-chip${active?' is-active':''}"${chipStyle} onclick="setTaskCategoryFilter('${escapeHtml(c.id).replace(/'/g,"\\'")}')">${icoWrap}<span>${escapeHtml(c.label)}</span></button>`;
       }).join('');
   }
   renderTaskPresetsDrawer();
+  const taskOrderMap=new Map();
+  allTasks.slice().sort((a,b)=>(Number(a.createdAt)||Number(a.id)||0)-(Number(b.createdAt)||Number(b.id)||0)).forEach((item,idx)=>{
+    taskOrderMap.set(item.id,idx+1);
+  });
   let filtered=allTasks.slice();
   if(taskViewState.mode==='week'){
     const hasWeekItems=filtered.some(t=>getTaskWeekdays(t).length>0||!!t.date||!!t.repeat);
@@ -37236,35 +38334,72 @@ function renderTasks(){
   if(taskViewState.category!=='all'){
     filtered=filtered.filter(t=>(t.category||inferTaskCategory(t.title))===taskViewState.category);
   }
-  const sort=(a,b)=>(Number(b.createdAt)||Number(b.id)||0)-(Number(a.createdAt)||Number(a.id)||0);
+  const sort=(a,b)=>(Number(b.createdAt)||Number(a.id)||0)-(Number(a.createdAt)||Number(a.id)||0);
   const pending=filtered.filter(t=>!t.done).sort(sort),done=filtered.filter(t=>!!t.done).sort(sort);
   const todayEl=document.getElementById('clTodayLabel'),remEl=document.getElementById('clRemainingLabel'),allDoneEl=document.getElementById('clAllDoneBanner');
   if(todayEl)todayEl.innerHTML=`${svgCal}<span>امروز ${escapeHtml(faDate(todayStr()))}</span>`;
   if(remEl)remEl.textContent=pending.length?`${fmtCount(pending.length)} کار باقی‌مانده`:'همهٔ کارها انجام شده';
   if(allDoneEl)allDoneEl.style.display=(filtered.length>0&&pending.length===0)?'flex':'none';
-  const renderCard=t=>{
+  const weekDaysList=['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنج‌شنبه','جمعه'];
+  const persianNums=['','یک','دو','سه','چهار','پنج','شش'];
+  let todayWd='';
+  try{todayWd=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{weekday:'long'}).format(dateObj(todayStr())).replace(/\u200c/g,'').trim();}catch(_e){}
+  const renderCard=(t,idx)=>{
     const cat=taskCatById(t.category||inferTaskCategory(t.title));
-    const icoSvg=t.icon?getTaskIconSvg(t.icon):cat.svg;
+    const rawIcoSvg=t.icon?getTaskIconSvg(t.icon):cat.svg;
     const accentCol=t.color||cat.color||'';
+    const solidAccentCol=accentCol?solidColorFromValue(accentCol,''):'';
+    const icoSvg=accentCol?applyColorToTaskIconSvg(rawIcoSvg,accentCol,'tsk_'+(t.id||idx)):rawIcoSvg;
     const ass=t.assignee||'خودم';
     const days=getTaskWeekdays(t);
-    const dayTag=days.length===1?days[0]:(days.length===7?'هر روز':(days.length>1?`${fmtCount(days.length)} روز`:(t.date?faDateShort(t.date):'')));
-    return `<article class="task-item card ${t.done?'is-done':''}">
-      ${dayTag?`<span class="task-day-pill">${svgCal}<span>${escapeHtml(dayTag)}</span></span>`:''}
-      <span class="task-ico-badge" aria-hidden="true"${accentCol?` style="color:${escapeHtml(accentCol)};background:${softBgFromHex(accentCol)}"`:''}>${icoSvg}</span>
-      <div class="task-content">
-        <div class="task-title">${escapeHtml(t.title)}</div>
-        ${t.note?`<div class="task-note">${svgNote}<span>${escapeHtml(t.note)}</span></div>`:''}
-        <div class="task-badges-row">
-          <span class="task-assignee-pill">${ass==='خودم'?svgUser:svgUsers}<span>${escapeHtml(ass)}</span></span>
-          <span class="task-cat-pill"${cat.color?` style="color:${escapeHtml(cat.color)};background:${softBgFromHex(cat.color)}"`:''}>${cat.svg}<span>${escapeHtml(cat.label)}</span></span>
-          ${days.length>1?`<span class="task-cat-pill">${svgCal}<span>${escapeHtml(days.join('، '))}</span></span>`:''}
-          ${t.repeat?`<span class="task-repeat-pill">${svgRepeat}<span>تکرار</span></span>`:''}
-          ${t.time?`<span class="task-cat-pill">${svgClock}<span>${escapeHtml(faTime(t.time))}</span></span>`:''}
+    const activeDaySet=new Set(days.map(d=>d.replace(/\u200c/g,'').trim()));
+    const taskNum=taskOrderMap.get(t.id)||(idx+1);
+    const freqLabel=days.length===7?'هر روز هفته':(days.length>0?`${persianNums[days.length]||fmtCount(days.length)} روز در هفته`:(t.repeat?'تکرار روزانه':'یک‌بار'));
+    const dateLabel=t.date?faDateShort(t.date):'تاریخ';
+    const timeLabel=t.time?faTime12(t.time):'ساعت';
+    const timeIcoSvg=t.time?renderDayNightMorphSvg(t.time):svgClock;
+    const noteText=t.note?`توضیحات: ${escapeHtml(t.note)}`:'توضیحات:';
+    const beaconSvg='<span class="task-wd-beacon" aria-hidden="true"><span class="task-wd-beam"></span><svg class="task-wd-tri-svg" viewBox="0 0 16 11"><path fill="currentColor" d="M6.4 1.6a2 2 0 0 1 3.2 0l4.9 6.6A1.7 1.7 0 0 1 13.1 11H2.9a1.7 1.7 0 0 1-1.4-2.8Z"/></svg></span>';
+    const focusIdx=weekDaysList.findIndex(w=>w.replace(/\u200c/g,'').trim()===todayWd);
+    const weekdaysHtml=weekDaysList.map((wd,wdIdx)=>{
+      const wdNorm=wd.replace(/\u200c/g,'').trim();
+      const isSel=activeDaySet.has(wdNorm);
+      const isToday=!!todayWd&&wdNorm===todayWd;
+      const isNear=focusIdx>=0&&Math.abs(wdIdx-focusIdx)===1;
+      const cls=(isToday?(isSel?' is-today-on':' is-today-off'):(isSel?' is-selected':' is-dim'))+(isNear?' is-near':'');
+      return `<div class="task-wd-cell${cls}" data-wd-idx="${wdIdx}" data-selected="${isSel?'1':'0'}" onclick="if(window.previewTaskWeekday)previewTaskWeekday(this)">
+        <span class="task-wd-pill">${wd}</span>
+        ${isToday?beaconSvg:''}
+      </div>`;
+    }).join('');
+    return `<article class="task-item card ${t.done?'is-done':''}" data-no-item-options="1">
+      <div class="task-card-top">
+        <div class="task-card-title-wrap">
+          <span class="task-card-ico" aria-hidden="true"${solidAccentCol?` style="color:${escapeHtml(solidAccentCol)}"`:''}>${icoSvg}</span>
+          <div class="task-title">${escapeHtml(t.title)}</div>
+        </div>
+        <span class="task-num-badge" title="شماره کار">${fmtCount(taskNum)}</span>
+        <div class="task-more-wrap">
+          <button type="button" class="task-more-btn" aria-label="گزینه‌ها" onclick="toggleTaskMoreMenu(this,event)">${svgMore}</button>
+          <div class="task-more-menu" role="menu">
+            <button type="button" role="menuitem" onclick="openTaskModal(${t.id})">${svgEdit}<span>ویرایش</span></button>
+            <button type="button" role="menuitem" class="is-danger" onclick="deleteTask(${t.id})">${svgTrash}<span>حذف</span></button>
+          </div>
         </div>
       </div>
-      <div class="task-actions"><button class="budget-edit" aria-label="ویرایش" onclick="openTaskModal(${t.id})">ویرایش</button><button class="tx-del" aria-label="حذف" onclick="deleteTask(${t.id})">${svgTrash}</button></div>
-      <button class="task-check" aria-label="${t.done?'علامت‌گذاری به‌عنوان انجام‌نشده':'علامت‌گذاری به‌عنوان انجام‌شده'}" onclick="toggleTask(${t.id})">${t.done?'<svg class="liho-ui-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':''}</button>
+      <div class="task-card-divider"></div>
+      <div class="task-weekdays-strip">${weekdaysHtml}</div>
+      <div class="task-card-mid">
+        <span class="task-assignee-pill">${ass==='خودم'?svgUser:svgUsers}<span>${escapeHtml(ass)}</span></span>
+        <button class="task-check" aria-label="${t.done?'علامت‌گذاری به‌عنوان انجام‌نشده':'علامت‌گذاری به‌عنوان انجام‌شده'}" onclick="toggleTask(${t.id})">${t.done?'<svg class="liho-ui-svg" viewBox="0 0 24 24" overflow="visible" aria-hidden="true"><path d="M5 13l4.2 4.2L21 5.5"/></svg>':''}</button>
+      </div>
+      <div class="task-note-box">${svgNote}<span>${noteText}</span></div>
+      <div class="task-card-divider"></div>
+      <div class="task-card-foot">
+        <span class="task-foot-date">${svgCal}<span>${escapeHtml(dateLabel)}</span></span>
+        <span class="task-foot-freq">${escapeHtml(freqLabel)}</span>
+        <span class="task-foot-time"><span>${escapeHtml(timeLabel)}</span>${timeIcoSvg}</span>
+      </div>
     </article>`;
   };
   const group=(title,items,cls)=>`<section class="task-group ${cls}"><div class="task-group-heading"><b>${title}</b><span>${fmtCount(items.length)}</span></div>${items.length?items.map(renderCard).join(''):`<div class="task-group-empty">${cls==='is-pending'?'کاری برای انجام باقی نمانده.':'هنوز کاری انجام‌شده‌ای نیست.'}</div>`}</section>`;
@@ -37742,56 +38877,99 @@ function setPerfMode(mode){
   applyPerfMode();
   toast(mode==='on'?'⚡ حالت سریع و سبک روشن شد':mode==='off'?'✨ حالت کامل گرافیکی فعال شد':'⚡ حالت سریع روی تشخیص خودکار قرار گرفت');
 }
-const NEON_CONFIG_DEFAULTS={glow:2.8,alpha:85,bright:110,stroke:2.15,rimWidth:0.7,rimLight:'white',rimDark:'black',enableLight:true,enableDark:true};
+const NEON_CONFIG_DEFAULTS={glow:2.8,alpha:85,bright:112,sat:160,coreLift:20,stroke:2.15,rimWidth:0.7,rimLight:'white',rimDark:'black',enableLight:true,enableDark:true};
+const NEON_DARK_DEFAULTS={glow:3.4,alpha:90,bright:118,sat:170,coreLift:24,stroke:2.15,rimWidth:0.7};
+const NEON_NUMERIC_KEYS=['glow','alpha','bright','sat','coreLift','stroke','rimWidth'];
+const NEON_PRESETS={
+  soft:{glow:1.6,alpha:65,bright:105,sat:135,coreLift:12,stroke:1.9,rimWidth:0.5},
+  balanced:{glow:2.8,alpha:85,bright:112,sat:160,coreLift:20,stroke:2.15,rimWidth:0.7},
+  ultra:{glow:6.5,alpha:100,bright:142,sat:205,coreLift:38,stroke:2.45,rimWidth:1.2},
+  glass:{glow:3.4,alpha:92,bright:124,sat:170,coreLift:28,stroke:1.75,rimWidth:1.5}
+};
 let neonPreviewDark=false;
+function clampNeonMode(raw,fb){
+  const src=(raw&&typeof raw==='object')?raw:{};
+  return {
+    glow:Math.min(12,Math.max(0,Number(src.glow??fb.glow))),
+    alpha:Math.min(100,Math.max(10,Number(src.alpha??fb.alpha))),
+    bright:Math.min(180,Math.max(85,Number(src.bright??fb.bright))),
+    sat:Math.min(230,Math.max(100,Number(src.sat??fb.sat))),
+    coreLift:Math.min(60,Math.max(0,Number(src.coreLift??fb.coreLift))),
+    stroke:Math.min(3.4,Math.max(1,Number(src.stroke??fb.stroke))),
+    rimWidth:Math.min(2.4,Math.max(0,Number(src.rimWidth??fb.rimWidth)))
+  };
+}
 function getNeonConfig(){
   const raw=(state&&state.neonConfig&&typeof state.neonConfig==='object')?state.neonConfig:{};
   const validRim=(v,fb)=>['white','black','none'].includes(v)?v:fb;
+  const legacyFlat=NEON_NUMERIC_KEYS.some(k=>raw[k]!==undefined)?raw:null;
+  const light=clampNeonMode(raw.light||legacyFlat,NEON_CONFIG_DEFAULTS);
+  const dark=clampNeonMode(raw.dark||legacyFlat,NEON_DARK_DEFAULTS);
   return {
-    glow:Math.min(8,Math.max(0,Number(raw.glow??NEON_CONFIG_DEFAULTS.glow))),
-    alpha:Math.min(100,Math.max(20,Number(raw.alpha??NEON_CONFIG_DEFAULTS.alpha))),
-    bright:Math.min(160,Math.max(90,Number(raw.bright??NEON_CONFIG_DEFAULTS.bright))),
-    stroke:Math.min(3,Math.max(1.2,Number(raw.stroke??NEON_CONFIG_DEFAULTS.stroke))),
-    rimWidth:Math.min(1.8,Math.max(0,Number(raw.rimWidth??NEON_CONFIG_DEFAULTS.rimWidth))),
+    light,
+    dark,
     rimLight:validRim(raw.rimLight,raw.rimMode==='black'?'black':'white'),
     rimDark:validRim(raw.rimDark,raw.rimMode==='white'?'white':'black'),
     enableLight:raw.enableLight!==undefined?!!raw.enableLight:true,
     enableDark:raw.enableDark!==undefined?!!raw.enableDark:true
   };
 }
+function ensureNeonConfigState(){
+  const cfg=getNeonConfig();
+  state.neonConfig={
+    light:{...cfg.light},
+    dark:{...cfg.dark},
+    rimLight:cfg.rimLight,
+    rimDark:cfg.rimDark,
+    enableLight:cfg.enableLight,
+    enableDark:cfg.enableDark
+  };
+  return state.neonConfig;
+}
 function applyNeonConfig(){
   const cfg=getNeonConfig();
   const root=document.body.style;
   const isDark=document.body.classList.contains('dark');
+  const m=isDark?cfg.dark:cfg.light;
   const activeRim=isDark?cfg.rimDark:cfg.rimLight;
-  const rimAlpha=Math.min(0.95,Math.max(0.25,(cfg.alpha/100)*0.72)).toFixed(2);
-  root.setProperty('--neon-glow',cfg.glow+'px');
-  root.setProperty('--neon-glow-sm',Math.max(0.4,cfg.glow*0.32).toFixed(2)+'px');
-  root.setProperty('--neon-box-glow',(cfg.glow*1.5).toFixed(1)+'px');
-  root.setProperty('--neon-glow-alpha',cfg.alpha+'%');
-  root.setProperty('--neon-box-alpha',Math.round(cfg.alpha*0.48)+'%');
-  root.setProperty('--neon-bright',(cfg.bright/100).toFixed(2));
-  root.setProperty('--neon-sat',Math.max(1.2,1.45+(cfg.bright-100)*0.015).toFixed(2));
-  root.setProperty('--neon-lift',cfg.bright<=120?'100%':Math.max(78,Math.round(100-(cfg.bright-120)*0.45))+'%');
-  root.setProperty('--neon-stroke',String(cfg.stroke));
-  root.setProperty('--neon-rim-w',activeRim==='none'?'0px':cfg.rimWidth+'px');
+  const rimAlpha=Math.min(0.98,Math.max(0.28,(m.alpha/100)*0.88)).toFixed(2);
+  root.setProperty('--neon-glow',m.glow+'px');
+  root.setProperty('--neon-glow-sm',Math.max(0.4,m.glow*0.32).toFixed(2)+'px');
+  root.setProperty('--neon-box-glow',(m.glow*1.55).toFixed(1)+'px');
+  root.setProperty('--neon-glow-alpha',m.alpha+'%');
+  root.setProperty('--neon-box-alpha',Math.min(92,Math.round(m.alpha*0.52))+'%');
+  root.setProperty('--neon-bright',(m.bright/100).toFixed(2));
+  root.setProperty('--neon-sat',(m.sat/100).toFixed(2));
+  root.setProperty('--neon-lift',Math.max(40,100-m.coreLift)+'%');
+  root.setProperty('--neon-stroke',String(m.stroke));
+  root.setProperty('--neon-rim-w',activeRim==='none'?'0px':m.rimWidth+'px');
   root.setProperty('--neon-rim-c',activeRim==='none'?'transparent':activeRim==='black'?`rgba(0, 0, 0, ${rimAlpha})`:`rgba(255, 255, 255, ${rimAlpha})`);
-  root.setProperty('--neon-border-mix',activeRim==='black'?'rgba(0, 0, 0, 0.5)':'rgba(255, 255, 255, 0.28)');
+  root.setProperty('--neon-border-mix',activeRim==='none'?'transparent':activeRim==='black'?'rgba(0, 0, 0, 0.72)':'rgba(255, 255, 255, 0.78)');
   syncNeonCustomizerUI(cfg);
 }
 function syncNeonCustomizerUI(cfg=getNeonConfig()){
   const set=(id,val)=>{const el=document.getElementById(id);if(el)el.value=val;};
   const txt=(id,val)=>{const el=document.getElementById(id);if(el)el.textContent=val;};
   const rimLabel=v=>v==='white'?'سفید':v==='black'?'مشکی':'بدون لاین';
-  set('neonCtrlGlow',cfg.glow); txt('neonValGlow',cfg.glow+'px');
-  set('neonCtrlAlpha',cfg.alpha); txt('neonValAlpha',cfg.alpha+'%');
-  set('neonCtrlBright',cfg.bright); txt('neonValBright',cfg.bright+'%');
-  set('neonCtrlStroke',cfg.stroke); txt('neonValStroke',String(cfg.stroke));
-  set('neonCtrlRimW',cfg.rimWidth); txt('neonValRimW',cfg.rimWidth+'px');
+  const pm=neonPreviewDark?cfg.dark:cfg.light;
+  set('neonCtrlGlow',pm.glow); txt('neonValGlow',pm.glow+'px');
+  set('neonCtrlAlpha',pm.alpha); txt('neonValAlpha',pm.alpha+'%');
+  set('neonCtrlBright',pm.bright); txt('neonValBright',pm.bright+'%');
+  set('neonCtrlSat',pm.sat); txt('neonValSat',pm.sat+'%');
+  set('neonCtrlCoreLift',pm.coreLift); txt('neonValCoreLift',pm.coreLift+'%');
+  set('neonCtrlStroke',pm.stroke); txt('neonValStroke',String(pm.stroke));
+  set('neonCtrlRimW',pm.rimWidth); txt('neonValRimW',pm.rimWidth+'px');
   txt('neonValRimLight',rimLabel(cfg.rimLight));
   txt('neonValRimDark',rimLabel(cfg.rimDark));
+  txt('neonEditModeLabel',neonPreviewDark?'در حال تنظیم: حالت شب':'در حال تنظیم: حالت روز');
+  txt('neonEditModeSwitchBtn',neonPreviewDark?'تغییر به حالت روز':'تغییر به حالت شب');
   const cbL=document.getElementById('neonCtrlEnableLight'); if(cbL)cbL.checked=cfg.enableLight;
   const cbD=document.getElementById('neonCtrlEnableDark'); if(cbD)cbD.checked=cfg.enableDark;
+  document.querySelectorAll('#neonPresetsRow .neon-preset-btn').forEach(btn=>{
+    const p=NEON_PRESETS[btn.dataset.preset];
+    const match=!!p&&Object.keys(p).every(k=>Math.abs(Number(pm[k])-Number(p[k]))<0.01);
+    btn.classList.toggle('is-active',match);
+  });
   document.querySelectorAll('#neonRimLightSeg button').forEach(btn=>{
     btn.classList.toggle('is-active',btn.dataset.rim===cfg.rimLight);
   });
@@ -37803,15 +38981,35 @@ function syncNeonCustomizerUI(cfg=getNeonConfig()){
     stage.classList.toggle('is-dark',neonPreviewDark);
     const pvRim=neonPreviewDark?cfg.rimDark:cfg.rimLight;
     const pvEnabled=neonPreviewDark?cfg.enableDark:cfg.enableLight;
-    const pvAlpha=Math.min(0.95,Math.max(0.25,(cfg.alpha/100)*0.72)).toFixed(2);
-    stage.style.setProperty('--pv-rim-w',pvRim==='none'?'0px':cfg.rimWidth+'px');
+    stage.classList.toggle('is-off',!pvEnabled);
+    const pvAlpha=Math.min(0.98,Math.max(0.28,(pm.alpha/100)*0.88)).toFixed(2);
+    stage.style.setProperty('--pv-glow',pm.glow+'px');
+    stage.style.setProperty('--pv-glow-sm',Math.max(0.4,pm.glow*0.32).toFixed(2)+'px');
+    stage.style.setProperty('--pv-box-glow',(pm.glow*1.55).toFixed(1)+'px');
+    stage.style.setProperty('--pv-glow-alpha',pm.alpha+'%');
+    stage.style.setProperty('--pv-box-alpha',Math.min(92,Math.round(pm.alpha*0.52))+'%');
+    stage.style.setProperty('--pv-bright',(pm.bright/100).toFixed(2));
+    stage.style.setProperty('--pv-sat',(pm.sat/100).toFixed(2));
+    stage.style.setProperty('--pv-lift',Math.max(40,100-pm.coreLift)+'%');
+    stage.style.setProperty('--pv-stroke',String(pm.stroke));
+    stage.style.setProperty('--pv-rim-w',pvRim==='none'?'0px':pm.rimWidth+'px');
     stage.style.setProperty('--pv-rim-c',pvRim==='none'?'transparent':pvRim==='black'?`rgba(0,0,0,${pvAlpha})`:`rgba(255,255,255,${pvAlpha})`);
-    stage.style.setProperty('--pv-border-mix',pvRim==='black'?'rgba(0,0,0,.5)':'rgba(255,255,255,.28)');
+    stage.style.setProperty('--pv-border-mix',pvRim==='none'?'transparent':pvRim==='black'?'rgba(0,0,0,.72)':'rgba(255,255,255,.78)');
     const st=document.getElementById('neonPreviewStatus');
     if(st)st.textContent=pvEnabled?'':'(در این حالت خاموش)';
   }
   const modeBtn=document.getElementById('neonPreviewModeBtn');
   if(modeBtn)modeBtn.textContent=neonPreviewDark?'حالت روز':'حالت شب';
+}
+function applyNeonPreset(key){
+  const p=NEON_PRESETS[key];
+  if(!p)return;
+  const nc=ensureNeonConfigState();
+  const target=neonPreviewDark?nc.dark:nc.light;
+  Object.assign(target,p);
+  state.neonIcons=true;
+  save();
+  applyNeonIcons();
 }
 function toggleNeonCustomizer(forceOpen){
   const panel=document.getElementById('neonCustomPanel');
@@ -37833,13 +39031,15 @@ function toggleNeonPreviewDark(){
   syncNeonCustomizerUI();
 }
 function updateNeonConfig(key,val){
-  if(!state.neonConfig||typeof state.neonConfig!=='object')state.neonConfig={...NEON_CONFIG_DEFAULTS};
+  const nc=ensureNeonConfigState();
   if(key==='enableLight'||key==='enableDark'){
-    state.neonConfig[key]=!!val;
+    nc[key]=!!val;
   }else if(key==='rimLight'||key==='rimDark'){
-    state.neonConfig[key]=val;
-  }else{
-    state.neonConfig[key]=Number(val);
+    nc[key]=val;
+    neonPreviewDark=(key==='rimDark');
+  }else if(NEON_NUMERIC_KEYS.includes(key)){
+    const target=neonPreviewDark?nc.dark:nc.light;
+    target[key]=Number(val);
   }
   if(!state.neonIcons&&key!=='enableLight'&&key!=='enableDark'){
     state.neonIcons=true;
@@ -37848,10 +39048,17 @@ function updateNeonConfig(key,val){
   applyNeonIcons();
 }
 function resetNeonConfig(){
-  state.neonConfig={...NEON_CONFIG_DEFAULTS};
+  const nc=ensureNeonConfigState();
+  if(neonPreviewDark){
+    nc.dark={...NEON_DARK_DEFAULTS};
+    nc.rimDark='black';
+  }else{
+    nc.light={glow:NEON_CONFIG_DEFAULTS.glow,alpha:NEON_CONFIG_DEFAULTS.alpha,bright:NEON_CONFIG_DEFAULTS.bright,sat:NEON_CONFIG_DEFAULTS.sat,coreLift:NEON_CONFIG_DEFAULTS.coreLift,stroke:NEON_CONFIG_DEFAULTS.stroke,rimWidth:NEON_CONFIG_DEFAULTS.rimWidth};
+    nc.rimLight='white';
+  }
   save();
   applyNeonIcons();
-  toast('تنظیمات نئون به حالت پیش‌فرض برگشت');
+  toast(neonPreviewDark?'تنظیمات نئون حالت شب به پیش‌فرض برگشت':'تنظیمات نئون حالت روز به پیش‌فرض برگشت');
 }
 function applyNeonIcons(){
   const cfg=getNeonConfig();
@@ -39440,11 +40647,12 @@ function lihoFindOptionRecord(node){for(let el=node;el&&el!==document.body;el=el
 function lihoGetDeleteCode(record){const direct=record?.getAttribute('data-lp-delete');if(direct)return direct;const button=record?.querySelector('button.tx-del,button[onclick*="delete"],button[onclick*="Delete"]');if(!button)return '';button.setAttribute('data-item-delete-btn','');return button.getAttribute('onclick')||'';}
 function lihoParseDelete(code){const m=String(code||'').trim().match(/^(deleteTx|deleteAccount|deleteCategory|deleteInstallment|deleteBudget|deleteTask|deleteGoal|deletePerson|deleteDebt|deleteCheque|deleteRecurring|deleteReminder)\((.*)\)\s*;?$/);if(!m)return null;const raw=m[2].trim();let arg;if(/^-?\d+(?:\.\d+)?$/.test(raw))arg=Number(raw);else if((raw.startsWith("'")&&raw.endsWith("'"))||(raw.startsWith('"')&&raw.endsWith('"')))arg=raw.slice(1,-1).replace(/\\(['"\\])/g,'$1');else return null;return{name:m[1],arg};}
 function lihoRunDirectEdit(record){const code=record?.getAttribute('data-lp-action')||'',m=code.match(/^openEditInstallmentModal\((\d+)\)$/);if(m)openEditInstallmentModal(Number(m[1]));}
-function lihoCloseItemOptions(){document.removeEventListener('keydown',lihoItemOptionsEscape);if(!lihoActiveOptions)return;const overlay=lihoActiveOptions;lihoActiveOptions=null;overlay.classList.add('is-closing');setTimeout(()=>overlay.remove(),170);}
-function lihoOpenItemOptions(record,trigger){if(!record)return;if(lihoActiveOptions)lihoCloseItemOptions();const editButton=record.querySelector('[data-item-edit-btn]'),direct=record.hasAttribute('data-lp-action'),deleteSpec=lihoParseDelete(lihoGetDeleteCode(record)),title=record.querySelector('.tx-title,h2,h3,.budget-head b,.loan-card-title')?.textContent?.trim()||'مورد انتخاب‌شده',overlay=document.createElement('div');overlay.className='item-options-backdrop';overlay.setAttribute('role','presentation');overlay.innerHTML=`<section class="item-options-panel" role="dialog" aria-modal="true" aria-label="گزینه‌های مورد"><div class="item-options-heading"><b>گزینه‌های مورد</b><small>${escapeHtml(title)}</small></div><div class="item-options-actions"><button type="button" class="item-options-action" data-action="edit" ${editButton||direct?'':'disabled'}>ویرایش</button><button type="button" class="item-options-action is-delete" data-action="delete" ${deleteSpec?'':'disabled'}>حذف</button></div><button type="button" class="item-options-cancel" data-action="cancel">انصراف</button></section>`;const panel=overlay.querySelector('.item-options-panel');panel.addEventListener('click',e=>e.stopPropagation());overlay.addEventListener('click',e=>{if(e.target===overlay)lihoCloseItemOptions();});overlay.querySelector('[data-action="cancel"]').addEventListener('click',lihoCloseItemOptions);overlay.querySelector('[data-action="edit"]').addEventListener('click',()=>{if(!editButton&&!direct)return;lihoCloseItemOptions();setTimeout(()=>{if(editButton)editButton.click();else if(direct)lihoRunDirectEdit(record);},120);});overlay.querySelector('[data-action="delete"]').addEventListener('click',()=>{if(!deleteSpec)return;lihoCloseItemOptions();setTimeout(()=>{if(typeof window[deleteSpec.name]==='function')window[deleteSpec.name](deleteSpec.arg);},100);});document.addEventListener('keydown',lihoItemOptionsEscape,{once:true});document.body.appendChild(overlay);lihoActiveOptions=overlay;}
+function lihoItemOptionsOutsideClick(e){if(!lihoActiveOptions)return;if(lihoActiveOptions.contains(e.target)||(lihoActiveOptions._trigger&&lihoActiveOptions._trigger.contains(e.target)))return;lihoCloseItemOptions();}
+function lihoCloseItemOptions(){document.removeEventListener('keydown',lihoItemOptionsEscape);document.removeEventListener('click',lihoItemOptionsOutsideClick,true);window.removeEventListener('scroll',lihoCloseItemOptions,true);if(!lihoActiveOptions)return;const menu=lihoActiveOptions;lihoActiveOptions=null;menu.classList.add('is-closing');setTimeout(()=>menu.remove(),130);}
+function lihoOpenItemOptions(record,trigger){if(!record)return;if(lihoActiveOptions){const same=lihoActiveOptions._trigger===trigger;lihoCloseItemOptions();if(same)return;}const editButton=record.querySelector('[data-item-edit-btn]'),direct=record.hasAttribute('data-lp-action'),deleteSpec=lihoParseDelete(lihoGetDeleteCode(record));const svgEdit='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';const svgTrash='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-13"/></svg>';const menu=document.createElement('div');menu.className='liho-mini-more-menu';menu.setAttribute('role','menu');menu._trigger=trigger;menu.innerHTML=`<button type="button" role="menuitem" data-action="edit" ${editButton||direct?'':'disabled'}>${svgEdit}<span>ویرایش</span></button><button type="button" role="menuitem" class="is-danger" data-action="delete" ${deleteSpec?'':'disabled'}>${svgTrash}<span>حذف</span></button>`;menu.addEventListener('click',e=>e.stopPropagation());menu.querySelector('[data-action="edit"]').addEventListener('click',()=>{if(!editButton&&!direct)return;lihoCloseItemOptions();setTimeout(()=>{if(editButton)editButton.click();else if(direct)lihoRunDirectEdit(record);},50);});menu.querySelector('[data-action="delete"]').addEventListener('click',()=>{if(!deleteSpec)return;lihoCloseItemOptions();setTimeout(()=>{if(typeof window[deleteSpec.name]==='function')window[deleteSpec.name](deleteSpec.arg);},50);});document.body.appendChild(menu);const rect=trigger?trigger.getBoundingClientRect():{left:16,right:52,top:80,bottom:106};const mw=menu.offsetWidth||118,mh=menu.offsetHeight||76;const top=(rect.bottom+6+mh>window.innerHeight-14&&rect.top-mh-6>12)?(rect.top-mh-6):(rect.bottom+6);let left=rect.left;if(left+mw>window.innerWidth-12)left=window.innerWidth-mw-12;if(left<12)left=12;menu.style.top=Math.round(top)+'px';menu.style.left=Math.round(left)+'px';lihoActiveOptions=menu;document.addEventListener('keydown',lihoItemOptionsEscape,{once:true});setTimeout(()=>{if(lihoActiveOptions===menu){document.addEventListener('click',lihoItemOptionsOutsideClick,true);window.addEventListener('scroll',lihoCloseItemOptions,true);}},0);}
 function lihoItemOptionsEscape(event){if(event.key==='Escape')lihoCloseItemOptions();}
-function lihoEnsureItemOptions(record){if(!record||record.dataset.itemOptionsReady==='1')return;record.dataset.itemOptionsReady='1';record.classList.add('has-item-options');const trigger=document.createElement('button');trigger.type='button';trigger.className='item-options-trigger';trigger.textContent='⋮';trigger.setAttribute('aria-label','ویرایش یا حذف');trigger.setAttribute('title','ویرایش یا حذف');trigger.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();lihoOpenItemOptions(record,trigger);});const editButton=record.querySelector('[data-item-edit-btn]'),deleteButton=record.querySelector('[data-item-delete-btn]'),slot=record.querySelector('.tx-actions,.account-actions');if(slot)slot.appendChild(trigger);else if(editButton?.parentElement)editButton.parentElement.insertBefore(trigger,editButton.nextSibling);else if(deleteButton?.parentElement)deleteButton.parentElement.insertBefore(trigger,deleteButton.nextSibling);else record.appendChild(trigger);lihoGetDeleteCode(record);}
-function lihoMarkItemOptionsButton(button){const code=button.getAttribute('onclick')||'',isEdit=/(?:editAccount|editTransaction|openEditCategoryModal|openEditInstallmentModal|editBudget|openTaskModal)\s*\(/.test(code),isDelete=/delete(?:Tx|Account|Category|Installment|Budget|Task|Goal|Person|Debt|Cheque|Recurring|Reminder)\s*\(/.test(code);if(!isEdit&&!isDelete)return;button.setAttribute(isEdit?'data-item-edit-btn':'data-item-delete-btn','');const record=lihoFindOptionRecord(button.parentElement);if(record)lihoEnsureItemOptions(record);}
+function lihoEnsureItemOptions(record){if(!record||record.dataset.itemOptionsReady==='1')return;record.dataset.itemOptionsReady='1';record.classList.add('has-item-options');const trigger=document.createElement('button');trigger.type='button';trigger.className='item-options-trigger';trigger.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="18" cy="12" r="1.8"/></svg>';trigger.setAttribute('aria-label','ویرایش یا حذف');trigger.setAttribute('title','ویرایش یا حذف');trigger.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();lihoOpenItemOptions(record,trigger);});const editButton=record.querySelector('[data-item-edit-btn]'),deleteButton=record.querySelector('[data-item-delete-btn]'),slot=record.querySelector('.tx-actions,.account-actions');if(slot)slot.appendChild(trigger);else if(editButton?.parentElement)editButton.parentElement.insertBefore(trigger,editButton.nextSibling);else if(deleteButton?.parentElement)deleteButton.parentElement.insertBefore(trigger,deleteButton.nextSibling);else record.appendChild(trigger);lihoGetDeleteCode(record);}
+function lihoMarkItemOptionsButton(button){const code=button.getAttribute('onclick')||'',isEdit=/(?:editAccount|editTransaction|openEditCategoryModal|openEditInstallmentModal|editBudget|editTaskCategory|openTaskModal)\s*\(/.test(code),isDelete=/delete(?:Tx|Account|Category|Installment|Budget|Task|Goal|Person|Debt|Cheque|Recurring|Reminder)\s*\(/.test(code);if(!isEdit&&!isDelete)return;button.setAttribute(isEdit?'data-item-edit-btn':'data-item-delete-btn','');const record=lihoFindOptionRecord(button.parentElement);if(record)lihoEnsureItemOptions(record);}
 function installItemOptions(){if(lihoItemOptionsObserver)return;const scan=root=>{const selector='button[onclick], [role="button"][onclick]';if(root.matches?.(selector))lihoMarkItemOptionsButton(root);root.querySelectorAll?.(selector).forEach(lihoMarkItemOptionsButton);if(root.matches?.('[data-lp-action]'))lihoEnsureItemOptions(root);root.querySelectorAll?.('[data-lp-action]').forEach(lihoEnsureItemOptions);};scan(document);lihoItemOptionsObserver=new MutationObserver(records=>records.forEach(r=>r.addedNodes.forEach(node=>{if(node.nodeType===1)scan(node);})));lihoItemOptionsObserver.observe(document.body,{childList:true,subtree:true});}
 
 // ---------- Clean initial state: start with zero/empty data unless restored from localStorage ----------
