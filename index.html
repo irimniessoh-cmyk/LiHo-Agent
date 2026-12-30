@@ -42311,7 +42311,7 @@ function installItemOptions(){if(lihoItemOptionsObserver)return;const scan=root=
       var rowY = lastRow - spacing * i;
       var name = iso(esc(c.name));
       var pv = c.amount / total * 100;
-      var pct = iso((pv < 1 ? '&lt;۱' : fa(Math.round(pv))) + '٪');
+      var pct = iso((pv < 1 ? fa(Math.max(0.1, Math.min(0.9, Math.round(pv * 10) / 10)).toFixed(1).replace('.', '/')) : fa(Math.round(pv))) + '٪');
       var full = c.mask ? iso(MASK + ' ' + esc(unit)) : iso(fa(commas(c.amount)) + ' ' + esc(unit));
       var id = pre + 'f' + i;
 
@@ -42795,7 +42795,8 @@ function installItemOptions(){if(lihoItemOptionsObserver)return;const scan=root=
       n.share=totalExpense>0?n.amount/totalExpense:0;
       n.exactPct=n.share*100;
       n.pct=pcts[i];
-      n.pctLabel=n.pct===0&&n.amount>0?'<۱٪':count(n.pct)+'٪';
+      const sub1=(n.pct===0&&n.amount>0&&totalExpense>0)?Math.max(0.1,Math.min(0.9,Math.round((n.amount/totalExpense)*1000)/10)).toFixed(1).replace('.','/').replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[+d])+'٪':null;
+      n.pctLabel=sub1||(count(n.pct)+'٪');
       n.stroke=totalExpense>0&&maxShare>0?clamp(4,18*Math.pow(n.share/maxShare,.65),18):0;
     });
     const dailyAverage=mode==='future'?0:totalExpense/avgDivisor;
@@ -42966,7 +42967,7 @@ function installItemOptions(){if(lihoItemOptionsObserver)return;const scan=root=
       let glows='',pearls='',pills='',hits='';
       m.nodes.forEach((n,i)=>{
         const b=g.branches[i],y=b.y,d=branchPath(g,b),ink=darkInk(n.color);
-        const pw=n.pctLabel.length>3?30:(n.pct>=10?30:28),ph=n.pct>=10?16:15;
+        const pw=n.pctLabel.length>3?32:(n.pct>=10?30:28),ph=n.pct>=10?16:15;
         const pearl=pearlPoint(g,b,.33),pr=clamp(1.5,n.stroke*.15,2.2);
         const dotX=b.xMid-b.dir*Math.min(14,b.span*.12);
         glows+='<g class="liho-river-visual" data-rv-visual="'+esc(n.id)+'">'+
@@ -43155,7 +43156,9 @@ function installItemOptions(){if(lihoItemOptionsObserver)return;const scan=root=
       }
       const pcts=largestRemainder(m.entries.map(e=>e.amount));
       legend.innerHTML=m.entries.map((e,i)=>{
-        const pct=pcts[i],label=pct===0&&e.amount>0?'<۱٪':count(pct)+'٪';
+        const pct=pcts[i];
+        const rawSub=(pct===0&&e.amount>0&&m.totalExpense>0)?Math.max(0.1,Math.min(0.9,Math.round((e.amount/m.totalExpense)*1000)/10)).toFixed(1).replace('.', '/'):null;
+        const label=rawSub?count(0).replace('۰',rawSub.replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[+d]))+'٪':count(pct)+'٪';
         return '<div class="legend-item" data-liho-stat-cat="'+esc(e.id)+'" role="button" tabindex="0" style="--lc:'+e.color+'" '+
           'title="مشاهدهٔ تراکنش‌های '+esc(e.title)+'" aria-label="'+esc(e.title+'، '+money(e.amount)+' '+u+'، '+label+'؛ مشاهدهٔ تراکنش‌ها')+'">'+
           '<span class="dot" style="background:'+e.color+'"></span>'+categoryIconSvg(e.cat)+
@@ -44386,7 +44389,11 @@ window.LIHO_ANALYTICS_DATA = {"meta": {"year": 1405, "month": 9, "day": 1, "days
   const dataKey = () => (M.dataVersion || 0) + ':' + M.S.period;
   const srcRows = () => (M.S.period === 30 ? D.rows : ((D.periods.catRows && D.periods.catRows[M.S.period]) || D.rows));
   const OTHER_ID = '__liho_other__';
-  const pctHtmlOf = s => (s.pct === 0 && s.amt > 0 ? '<bdi dir="ltr">&lt;۱٪</bdi>' : faRaw(s.pct) + '٪');
+  const sub1Fa = (amt, tot) => {
+    const v = tot > 0 ? Math.max(0.1, Math.min(0.9, Math.round((amt / tot) * 1000) / 10)) : 0.1;
+    return faRaw(v.toFixed(1).replace('.', '/')) + '٪';
+  };
+  const pctHtmlOf = s => (s.pct === 0 && s.amt > 0 ? sub1Fa(s.amt, total) : faRaw(s.pct) + '٪');
   function computeSegs() {
     rows = srcRows().filter(r => r.amt > 0);
     total = rows.reduce((s, r) => s + r.amt, 0) || 0;
@@ -44400,7 +44407,7 @@ window.LIHO_ANALYTICS_DATA = {"meta": {"year": 1405, "month": 9, "day": 1, "days
     segs = oRows.map((r, i) => {
       const pct = pcts[i] ?? 0, frac = total > 0 ? r.amt / total : 0, a0 = acc * 360; acc += frac;
       const a1 = acc * 360, opt = r.id === OTHER_ID ? null : (OPTICS[r.id] || window.lihoStep6?.opticsFor?.(r.id, r.bar, r.ink) || optOf(r));
-      return { ...r, i, pct, frac, a0, a1, mid: (a0 + a1) / 2, span: a1 - a0, opt: opt || fallbackOpt(r), pctTxt: (pct === 0 && r.amt > 0 ? '<۱' : faRaw(pct)) + '٪' };
+      return { ...r, i, pct, frac, a0, a1, mid: (a0 + a1) / 2, span: a1 - a0, opt: opt || fallbackOpt(r), pctTxt: (pct === 0 && r.amt > 0 ? sub1Fa(r.amt, total) : faRaw(pct) + '٪') };
     });
     top3 = rows.slice(0, 3).reduce((s, r) => s + r.pct, 0);
     builtVer = M.dataVersion || 0; builtKey = dataKey();
@@ -45150,7 +45157,7 @@ window.LIHO_ANALYTICS_DATA = {"meta": {"year": 1405, "month": 9, "day": 1, "days
       const pTop = diamond(cx, VB.plinthTop, a, b);
       const pBot = diamond(cx, VB.plinthTop + plH, a, b);
       const val = mdl.vals[i], ratio = d.future ? 0 : Math.min(1, val / mdl.maxVal);
-      const pct = val <= 0 ? '۰' : (Math.round(ratio * 100) === 0 ? '<۱' : faRaw(Math.round(ratio * 100)));
+      const pct = val <= 0 ? '۰' : (Math.round(ratio * 100) === 0 ? faRaw(Math.max(0.1, Math.min(0.9, Math.round(ratio * 1000) / 10)).toFixed(1).replace('.', '/')) : faRaw(Math.round(ratio * 100)));
       const jewel = jewelOf(d.domId || (mdl.cum ? 'prism_teal' : 'prism_violet'));
       const kLiq = Math.max(.72, 1 - Math.max(1.0, W * .055) / (W / 2));
       const liqProbe = diamond(cx, 0, a, b, kLiq);
@@ -46427,9 +46434,8 @@ window.LIHO_ANALYTICS_DATA = {"meta": {"year": 1405, "month": 9, "day": 1, "days
     for (let k = 0; k < order.length && left > 0; k++, left--) base[order[k].i]++;
     return base;
   }
-  const pctLabel = (pct, amt) => (pct === 0 && amt > 0 ? '<۱٪' : faRaw(pct) + '٪');
-  // In RTL flow bare '<۱٪' mirrors to '۱٪>'; isolate '<۱٪' as LTR while keeping textContent === '<۱٪'.
-  const pctHtml = (pct, amt) => (pct === 0 && amt > 0 ? '<bdi dir="ltr">&lt;۱٪</bdi>' : faRaw(pct) + '٪');
+  const pctLabel = (pct, amt) => (pct === 0 && amt > 0 ? '۰/۱٪' : faRaw(pct) + '٪');
+  const pctHtml = (pct, amt) => (pct === 0 && amt > 0 ? '۰/۱٪' : faRaw(pct) + '٪');
   const rampOf = id => 'ramp-' + (['shopping','sport','food','transport','preview_cafe'].includes(id) ? id : 'violet');
 
 
@@ -47084,6 +47090,7 @@ window.LIHO_ANALYTICS_DATA = {"meta": {"year": 1405, "month": 9, "day": 1, "days
         legend.removeAttribute('data-liho-exact');
       }
       const maxAmt = Math.max(1, ...items.map(r => r.amt));
+      const totalAmt = items.reduce((s, r) => s + (r.amt || 0), 0);
       if (!items.length) {
         const m = M.model();
         legend.innerHTML = `<div class="t2-empty">هنوز هزینه‌ای در ${esc(m.kind)} ثبت نشده است.</div>`;
@@ -47092,8 +47099,11 @@ window.LIHO_ANALYTICS_DATA = {"meta": {"year": 1405, "month": 9, "day": 1, "days
           const cp = D.catMeta[r.id] || r, o = cp.opt || opticsFor(r.id, r.bar, r.ink);
           const knownRamp = ['shopping','sport','food','transport','preview_cafe'].includes(r.id);
           const rampStyle = `--pf1:${o.edge};--pf2:${o.mid}`;
-          const lbl = r.pct === 0 && r.amt > 0 ? '<bdi dir="ltr">&lt;۱٪</bdi>' : count(r.pct) + '٪';
-          const lblTxt = r.pct === 0 && r.amt > 0 ? '<۱٪' : count(r.pct) + '٪';
+          const sub1 = (r.pct === 0 && r.amt > 0 && totalAmt > 0)
+            ? Math.max(0.1, Math.min(0.9, Math.round((r.amt / totalAmt) * 1000) / 10)).toFixed(1).replace('.', '/').replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[+d]) + '٪'
+            : null;
+          const lbl = sub1 || (count(r.pct) + '٪');
+          const lblTxt = lbl;
           const svg = window.lihoStep3?.categoryIconSvg ? window.lihoStep3.categoryIconSvg(r.cat || catById(r.id)) : (r.svg || '');
           return `<button type="button" class="cat-row legend-item" data-liho-stat-cat="${esc(r.id)}" data-cat="${esc(r.id)}" data-title="${esc(r.title)}" data-pct="${r.pct}" data-amt="${r.amt}"
             role="button" tabindex="0" style="--cb:${r.bar};--ci:${r.ink};--cs:${r.soft};--lc:${r.bar};--t2-rim:${o.rimL};--t2-rim-d:${o.rimD};--t2-glow:${o.glow};--t2-soft-d:${o.softD};--t2-ink-d:${o.hot}"
@@ -50094,7 +50104,10 @@ window.LIHO_ANALYTICS_DATA = {"meta": {"year": 1405, "month": 9, "day": 1, "days
       /* «سایر» stays a single word on the bar — the member count ("۳ دسته") is carried by
          the tooltip and aria-label, where there is room to spell it out. */
       const title = r.id === OTHER_ID ? 'سایر' : (r.title || r.id);
-      const pctNum = pct === 0 && r.amt > 0 ? '<۱' : faRaw(pct);
+      const sub1 = (pct === 0 && r.amt > 0 && total > 0)
+        ? faRaw(Math.max(0.1, Math.min(0.9, Math.round((r.amt / total) * 1000) / 10)).toFixed(1).replace('.', '/'))
+        : null;
+      const pctNum = sub1 || faRaw(pct);
       const txNote = r.id === OTHER_ID && !(count > 0)
         ? faRaw(r.restCount || 0) + ' دسته'
         : count > 0 ? faRaw(count) + ' تراکنش' : 'سهم هزینه';
@@ -50623,7 +50636,7 @@ window.LIHO_ANALYTICS_DATA = {"meta": {"year": 1405, "month": 9, "day": 1, "days
       const s = segs[lg.ring];
       if (!s) return '';
       const i = lg.ring, col = resolved[i];
-      const pctHtml = s.pct === 0 && s.amt > 0 ? '<bdi dir="ltr">&lt;۱٪</bdi>' : esc(s.pctTxt);
+      const pctHtml = esc(s.pctTxt);
       const sideCls = lg.side === 'l' ? 'side-l' : 'side-r';
       return `<button type="button" class="sa-legend-row polar-callout sa-bar ${sideCls}" data-t2-cat="${esc(s.id)}" data-sa-leg="${esc(s.id)}" aria-pressed="false"
         title="${esc(titleFor(s))}" aria-label="${esc(ariaFor(s))}"
